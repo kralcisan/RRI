@@ -22,11 +22,11 @@ export const HEAL_AMOUNT = 5;
 export const POINTS_PER_KILL = 10;
 export const FIRST_WAVE = 5;
 export const WAVE_GROWTH = 2;
-export const FAST_WAVE = 3;
+export const FAST_WAVE = 2;
 export const STRONG_WAVE = 6;
 const BASE_HP = 2;
 export const KINDS = {
-  walker: { w: 28, h: 28, speed: 76, hp: BASE_HP, color: "#fb7185" },
-  runner: { w: 22, h: 22, speed: 144, hp: 1, color: "#fbbf24" },
-  strong: { w: 36, h: 36, speed: 48, hp: BASE_HP * 3, color: "#c084fc" },
+  walker: { w: 28, h: 28, speed: 76, hp: BASE_HP, points: 10, color: "#fb7185" },
+  runner: { w: 22, h: 22, speed: 144, hp: 1, points: 15, color: "#fbbf24" },
+  strong: { w: 36, h: 36, speed: 48, hp: BASE_HP * 3, points: 30, color: "#c084fc" },
 };

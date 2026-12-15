@@ -121,9 +121,10 @@ const {updateEnemy}=await import('../starter/js/enemies.js');
 const {KINDS}=await import('../starter/js/config.js');
 for(let n=1;n<=10;n++){
   spawnWave(n);
-  check(w.enemies.some(e=>e.kind==='runner')===(n>=3),'runner');
+  check(w.enemies.some(e=>e.kind==='runner')===(n>=2),'runner');
   check(w.enemies.some(e=>e.kind==='strong')===(n>=6),'strong');
   check(w.enemies.every(e=>e.hp===({walker:2,runner:1,strong:6})[e.kind]),'hp');
+  check(w.enemies.every(e=>e.points===({walker:10,runner:15,strong:30})[e.kind]),'points by type');
 }
 for(const spec of Object.values(KINDS)){
   for(const fps of [30,60,120]){
@@ -163,6 +164,6 @@ for(let i=0;i<18000 && w.wave<7 && w.state==='PLAYING';i++){
   update(1/60);
 }
 parent.report('Val '+w.wave+', rezultat '+w.score);
-check(w.wave===7 && w.score===600,'full cycle');
+check(w.wave===7 && w.score===710,'full cycle');
 pass(8);
 parent.report("DONE");})().catch(e=>parent.report("FAIL "+e+" "+e.stack));

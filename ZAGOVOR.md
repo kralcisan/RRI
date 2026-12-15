@@ -67,13 +67,13 @@ Najprej odgovori brez lista. Nato odpri povezavo in pokaži del kode. Številke 
 | Kdaj pride naslednji val? | Ko po obdelavi ostane enemies.length enak nič, pokličemo spawnWave s številko plus ena. | [update](starter/js/game.js#L29) |
 | Koliko zombijev je v šestem valu? | 5 + 2 × 5 = 15. Posebni tipi so del teh petnajstih. | [spawnWave](starter/js/enemies.js#L28) |
 | Kako je izbrano varno mesto? | Največji okvir mora biti zunaj zidu in njegovo središče več kot 150 px od središča igralca. | [edgeSpots](starter/js/enemies.js#L7) |
-| Kaj pomeni i % 4 === 1? | Ostanek pri deljenju je 1 na indeksih 1, 5, 9 in tako naprej. Od tretjega vala tam nastane hitri. | [spawnWave](starter/js/enemies.js#L28) |
+| Kaj pomeni i % 4 === 1? | Ostanek pri deljenju je 1 na indeksih 1, 5, 9 in tako naprej. Od drugega vala tam nastane hitri. | [spawnWave](starter/js/enemies.js#L28) |
 | Zakaj ima močni šest HP? | Osnovni ima 2, novi tip ima BASE_HP × 3. Pojavi se od šestega vala. | [KINDS](starter/js/config.js#L28) |
 | Zakaj odštejemo središči? | Liki imajo različne mere. Razlika središč usmeri sovražnika proti sredini igralca. | [updateEnemy](starter/js/enemies.js#L44) |
 | Zakaj Math.min pri koraku? | Zadnji korak ne sme preseči preostale razdalje. S tem preprečimo nihanje okoli cilja. | [updateEnemy](starter/js/enemies.js#L44) |
 | Kakšna je širina pri 15 HP? | 160 × 15 / 30 = 80 px. HUD podatke samo bere. | [drawHud](starter/js/render.js#L60) |
 | Zakaj zombi kdaj stoji? | Pozna smer do cilja, zid pa to smer zapre. Ni načrta poti okoli ovire. | [updateEnemy](starter/js/enemies.js#L44) |
 
-**Sprememba v živo** — Spremeni FAST_WAVE na 4 in preveri tretji ter četrti val. Nato spremembo vrni.
+**Sprememba v živo** — Spremeni FAST_WAVE na 4 in preveri drugi, tretji ter četrti val. Nato spremembo vrni.
 
 **Pogosta napaka** — Ne prištevaj točk pri vsakem zadetku. Seek ne pomeni iskanja poti.

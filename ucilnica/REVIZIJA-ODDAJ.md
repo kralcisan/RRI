@@ -1,0 +1,53 @@
+# RRI — končna revizija vseh oddaj
+
+16. 12. 2026 · Veja oddaje-rri-2026 · izhodišče f3ed23e717f5838bd23484fce1d815e3eb70258a.
+Izvirni profesorjev repo: [rpritr/RRI pri 76c0971](https://github.com/rpritr/RRI/tree/76c09719a856bc741ef0cddfcb5aaf1b3561ced0). Vseh osem labXX/README.md ima isti Git blob kot v študentskem repozitoriju. Projektna merila so obravnavana v [SKLADNOST.md](../evakuacija/SKLADNOST.md).
+
+## Celovitost in zagon
+
+Vseh 9 prvotnih ZIP-ov je bilo razširjenih z validacijo CRC32 in varnih relativnih poti, njihov SHA256 se ujema s prvotnim manifestom. Vsak osvežen laboratorijski ZIP je ponovno razširjen in primerjan z vsemi izvirnimi ali popravljenimi datotekami. Preverjeni so relativni JS uvozi ter lokalni HTML src/href in dinamični poti testov v igralnem iframe. Projektni ZIP ni spremenjen; vsebuje 43 datotek. Vsi paketi vsebujejo samostojen README in lokalne teste, brez JS knjižnic iz spleta. Laboratorijski zagon: razširi ZIP, v mapi LAB0X poženi python -m http.server 8080 --bind 127.0.0.1, odpri /starter/ in /tests/check.html. Projekt: python zagon.py iz evakuacija.
+
+| Paket | Datotek | Kumulativne skupine testov (3 ponovitve) | SHA256 |
+|---|---:|---:|---|
+| RRI-LAB01.zip | 13 | 3/3 | `97c0fabe8680d26db23184af41d896222be0677c8994304caf2f2222f5eaf26b` |
+| RRI-LAB02.zip | 17 | 6/6 | `62e54589ee212885daf5b89cfe00117b42b060493808803d20c4f3e412106074` |
+| RRI-LAB03.zip | 15 | 9/9 | `7d90296ccef194a18a78ac393c98fcfa0a522074cd8e85493c06e9fcd09f7abc` |
+| RRI-LAB04.zip | 17 | 12/12 | `43c4032d98e323fb16724d6cc85e80bae40db14b779c2d01e4b74fe25dfcea18` |
+| RRI-LAB05.zip | 18 | 15/15 | `9463bb4ae4d029c853c627cfd08824f36b08a945b4d548a6076a1ae4e4cbbc3f` |
+| RRI-LAB06.zip | 18 | 18/18 | `2024fba275bef3dac7396d85896cbe6ddc38a2d66b8a1807b611559cb25e21e4` |
+| RRI-LAB07.zip | 18 | 21/21 | `6aaf7089c59ff365094a50ab46a015e82b27ab47f23ef96a0a7513accc16ce10` |
+| RRI-LAB08.zip | 25 | 24/24 | `d3a498c980eb79b3084d6d69f223f616b452b1433c8061cd9a1d609c73ce6b86` |
+| RRI-PROJEKT-Evakuacija.zip | 43 | 87 pravil × 10; 44/48 kampanj (prejšnja faza iste kode) | `b7d401f9a49d7398bbe8956e63c25bc9be7765912d92c9d24d789e59cb8163a5` |
+
+Skupaj: 184 datotek v devetih paketih. Laboratoriji: 24 izvedbe paketnih testov, 108/108 kumulativnih skupin PASS. Pred posegi je vsak paket enkrat prestal isti simulirani test. Testi se izvajajo nad kodo iz ZIP-a v izoliranem JavaScript okolju z nadomestnimi DOM, dogodki, Canvas pravokotniki in requestAnimationFrame; semena 1–3. Ne dokazujejo dejanskega prikaza, merjenja FPS ali združljivosti Windows. Prejšnjih realnih Qt testov ne predstavljamo kot nove. Aktualni projektni paket je nespremenjen od pregleda skladnosti; v tem koraku njegovih igralnih testov nismo ponovno poganjali.
+
+## Tedenska merila in dokaz
+
+| Teden | Izpolnjena tehnična merila | Dokaz / osebne obveznosti |
+|---|---|---|
+| [LAB01](../lab01/README.md) | WASD, clamp, dt, zavestna sprememba barve in hitrosti, pitch in GDD ≥4 mehanike | starter/game.js, docs/moj-GDD.md, oddaje/teden_1; prvotna refleksija ostane, osebna potrditev potrebna |
+| [LAB02](../lab02/README.md) | Šest modulov, normalizacija, puščice, sprint, meje, README, gitignore | starter/js; commiti 63a011d, 43f9b97, db5d0b8, ff4eedb; lokalni git status in osebni preizkus odprta |
+| [LAB03](../lab03/README.md) | update/draw/rAF, dt v sekundah in meja 0,05, MENU/PLAYING/PAUSED | game.js, world.js, input.js, test 0/10000 in visibility; osebna korekcija in razlaga odprti |
+| [LAB04](../lab04/README.md) | AABB, ovire, osi, dummy v enemies.js brez seek, meje in drsenje | collision.js, enemies.js, world.js, render.js, test štirih strani; osebna sprememba ovire odprta |
+| [LAB05](../lab05/README.md) | Miška, pretvorba merila, smer, dt, despawn, cooldown | input.js, bullets.js, test ničelne smeri, kratek klik in rob; osebna sprememba parametra odprta |
+| [LAB06](../lab06/README.md) | HP palica, 5 škode, hurtTimer, GAME_OVER, R in nov dummy | player.js, game.js, render.js, test škode, premora in reseta; osebna sprememba številk odprta |
+| [LAB07](../lab07/README.md) | Score, val 1 → 2, rast, HUD, restart, GDD | bullets.js, enemies.js, 160 preizkusov spawna, 20 resetov v vsakem kumulativnem sklopu; osebna sprememba krivulje odprta |
+| [LAB08](../lab08/README.md) | Seek, hitri od vala 2, trije tipi z različnimi points, HP in hitrostmi, palice, skupna baza, pot A | config.js, enemies.js, bullets.js, render.js, test pragov, score in poti do vala 7; osebna sprememba in realni 2–3-minutni preizkus odprta |
+
+LAB08 sedaj uporablja nagrade 10/15/30, zato po šestih valovih pričakujemo 710 točk. Starejši dokumentirani rezultat 600 je iz prejšnje kode. Projekt Evakuacija ostaja pri lastnih pravilih in prej preverjenem ravnovesju. LAB04–06 imajo dummy v ločenem modulu, LAB06 ga ponastavi pri R. GDD vsakega tedna jasno loči izvedene funkcije od načrta. Dodani so .gitignore, prenosljiva navodila za zagon in zapisi revizije. LAB08 je usklajen s trenutno skupno kodo v starter/ in tests/. Izvirne refleksije prvih dveh tednov so ohranjene. Revizijski commit ni dokaz, da je študent vsa tedenska dela opravil pravočasno ali samostojno.
+
+## Spremembe paketov
+
+- RRI-LAB01.zip: README.md, docs/moj-GDD.md, oddaje/teden_1/lab01.md, .gitignore.
+- RRI-LAB02.zip: README.md, docs/moj-GDD.md, oddaje/teden_2/lab02.md, .gitignore.
+- RRI-LAB03.zip: README.md, docs/moj-GDD.md, oddaje/teden_3/lab03.md, .gitignore.
+- RRI-LAB04.zip: README.md, docs/moj-GDD.md, oddaje/teden_4/lab04.md, starter/js/world.js, .gitignore, starter/js/enemies.js.
+- RRI-LAB05.zip: README.md, docs/moj-GDD.md, oddaje/teden_5/lab05.md, starter/js/world.js, .gitignore, starter/js/enemies.js.
+- RRI-LAB06.zip: README.md, docs/moj-GDD.md, oddaje/teden_6/lab06.md, starter/js/game.js, starter/js/world.js, tests/check.js, .gitignore, starter/js/enemies.js.
+- RRI-LAB07.zip: README.md, docs/moj-GDD.md, oddaje/teden_7/lab07.md, .gitignore.
+- RRI-LAB08.zip: PRIPRAVA-NA-PROJEKT.md, README.md, ZAGOVOR.md, docs/moj-GDD.md, oddaje/teden_8/lab08.md, starter/README.md, starter/js/bullets.js, starter/js/config.js, tests/check.js, .gitignore.
+- Projekt: ZIP in kontrolna vsota sta ostala nespremenjena.
+
+## Pred dejansko oddajo
+
+Za vsak ZIP odpri lokalni README, preveri zagon v pravem brskalniku in konzolo, odigraj zahtevano vajo ter opravi lastno spremembo in razlago. Pri projektu potrdi še licenco, osebno refleksijo, preizkus sošolca in zagovor. Preveri roke ter dejanski način oddaje v Arnes učilnici. Dostopa do učilnice in potrdila oddaje nimamo. Tehnično pripravljeni paketi niso dokaz opravljenega predmeta. Ne izmišljaj osebnih rezultatov. Če osebno spremeniš kodo, osveži njen GDD/test in ponovno sestavi isti ZIP ter SHA256.

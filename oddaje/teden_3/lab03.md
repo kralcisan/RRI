@@ -29,3 +29,9 @@ AI je pripravil prilagoditve, opisane zgoraj, napisal test in ta povzetek. Osebn
 Nariši zanko, preveri razlago ob kodi in preizkusi mejo 0,03. Učinek opiši v treh stavkih.
 
 **Dopolnim sam** — sprememba in razlog ___ / kaj sem opazil ___ / kako to razložim ___.
+
+
+## Končna revizija 16. 12. 2026
+
+Loop, update/draw, dt največ 0,05 s, MENU/PLAYING/PAUSED, Enter/P, izguba fokusa; ohranjeno gibanje. Starejši PASS zapisi so zgodovinski. AI-podprta revizija ne nadomešča osebne spremembe, razlage ali novega preizkusa v pravem brskalniku. Osebni izid: ___; lastni commit: ___.
+Tehnični preizkus končne vsebine paketa: 3 × 3 kumulativnih skupin PASS in DONE v izoliranem JS okolju z nadomestnimi dogodki/Canvas (semena 1–3). To ni nov preizkus v pravem brskalniku.

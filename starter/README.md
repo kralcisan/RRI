@@ -2,14 +2,13 @@
 
 Nik Kralj · RRI · skupna osnova
 
-Preživi čim več valov. Začneš s 30 HP in petimi zombiji. Vsak premagani zombi prinese 10 točk, naslednji val doda dva nasprotnika. Hiter rumeni zombi se pojavi od tretjega vala, počasnejši vijolični od šestega. Če se sovražnik ustavi za zidom, se premakni v prehod.
+Preživi čim več valov. Začneš s 30 HP in petimi zombiji. Običajni zombi prinese 10, hitri 15 in močni 30 točk, naslednji val doda dva nasprotnika. Hiter rumeni zombi se pojavi od drugega vala, počasnejši vijolični od šestega. Če se sovražnik ustavi za zidom, se premakni v prehod.
 
 ## Zagon v PowerShellu
 
-    Set-Location 'D:\velenje\2. letnik\RRI\RRI'
     python -m http.server 8080 --bind 127.0.0.1
 
-Odpri [igro](http://127.0.0.1:8080/starter/). Pri razpakirani kopiji začni v mapi, kjer so starter, docs in tests. Če uporabljaš zaganjalnik Python, deluje tudi ukaz py namesto python. Strežnik ustaviš s Ctrl+C. Dvoklik HTML lahko blokira module.
+Ukaz izvedi v korenu repozitorija ali razpakirani mapi LAB08, kjer so starter/, docs/ in tests/. Odpri [igro](http://127.0.0.1:8080/starter/). Pri razpakirani kopiji začni v mapi, kjer so starter, docs in tests. Če uporabljaš zaganjalnik Python, deluje tudi ukaz py namesto python. Strežnik ustaviš s Ctrl+C. Dvoklik HTML lahko blokira module.
 
 | Vhod | Dejanje |
 |---|---|

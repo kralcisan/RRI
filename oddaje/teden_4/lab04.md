@@ -29,3 +29,9 @@ AI je pripravil prilagoditve, opisane zgoraj, napisal test in ta povzetek. Osebn
 Premakni prvo steno za 20 px, preizkusi vogal in v 3–5 stavkih loči zaznavo od razrešitve.
 
 **Dopolnim sam** — sprememba in razlog ___ / kaj sem opazil ___ / kako to razložim ___.
+
+
+## Končna revizija 16. 12. 2026
+
+AABB, štiri ovire, osno razreševanje in mirujoči dummy. Brez seek, škode in strelov. Mirujoči dummy je sedaj v lastnem modulu enemies.js. Starejši PASS zapisi so zgodovinski. AI-podprta revizija ne nadomešča osebne spremembe, razlage ali novega preizkusa v pravem brskalniku. Osebni izid: ___; lastni commit: ___.
+Tehnični preizkus končne vsebine paketa: 3 × 4 kumulativnih skupin PASS in DONE v izoliranem JS okolju z nadomestnimi dogodki/Canvas (semena 1–3). To ni nov preizkus v pravem brskalniku.

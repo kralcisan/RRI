@@ -48,7 +48,7 @@ export function updateBullets(dt) {
     enemy.hp--;
     enemy.flash = 0.14;
     if (enemy.hp === 0) {
-      world.score += POINTS_PER_KILL;
+      world.score += enemy.points ?? POINTS_PER_KILL;
       world.enemies.splice(j, 1);
     }
     bullets.splice(i, 1);

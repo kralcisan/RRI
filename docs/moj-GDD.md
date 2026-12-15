@@ -1,3 +1,11 @@
+<!-- Končna revizija paketa 16. 12. 2026; prvotni načrt je spodaj ohranjen. -->
+
+## Stanje izvedbe v LAB08
+
+Seek, trije tipi, hitri od vala 2 in močni od vala 6, nagrade 10/15/30 točk, celotna skupna baza.
+
+To je skupna baza, ne projekt Evakuacija; projekt ima ločena pravila in ločen ZIP.
+
 # Last One Alive · Game Design Document
 
 ## 1. Osnovni podatki
@@ -22,7 +30,7 @@ V temni areni vidiš nevarnosti z vseh strani. Z zidovi lahko upočasniš zasled
 | Poškodba | Prekrivanje z zombijem | −5 HP, 1 s zaščite | Utrip in krajša palica |
 | Zdravljenje | Dotik paketa | +5 HP do 30, pri polnem HP ostane | Križec izgine ob porabi, palica zraste |
 | Val | Zadnji zombi izgine | Naslednji val ima 2 več | Nova številka in skupina na robovih |
-| Točke | Zombi izgubi zadnji HP | +10 enkrat | Rezultat se poveča |
+| Točke | Zombi izgubi zadnji HP | +10/15/30 glede na tip, enkrat | Rezultat se poveča |
 
 ## 5. Igralec
 
@@ -33,14 +41,14 @@ Zelen pravokotnik z očmi meri 32 × 32 px. Začne na (464, 254) s 30 od 30 HP. 
 | Tip | Prvi val | HP | px/s | Stranica | Barva | Točke |
 |---|---:|---:|---:|---:|---|---:|
 | walker · običajni | 1 | 2 | 76 | 28 px | rožnata | 10 |
-| runner · hitri | 3 | 1 | 144 | 22 px | rumena | 10 |
-| strong · močni | 6 | 6 | 48 | 36 px | vijolična | 10 |
+| runner · hitri | 2 | 1 | 144 | 22 px | rumena | 15 |
+| strong · močni | 6 | 6 | 48 | 36 px | vijolična | 30 |
 
 Vsi sledijo središču igralca. Štiri pravokotne stene so v [config.js](../starter/js/config.js). Platno meri 960 × 540 px. Mesta ob robovih se preverijo s kvadratom 36 × 36 in razdaljo njegovega središča več kot 150 px od središča igralca. Zombiji med seboj ne trčijo.
 
 ## 7. Napredek in težavnost
 
-Prvi val vsebuje 5 zombijev. Val n ima 5 + 2 × (n − 1) zombijev. Od tretjega vala je hiter vsak četrti, začenši z drugim. Od šestega je močan vsak deseti, začenši s prvim. V šestem je skupaj 15 zombijev, od tega 4 hitri, 2 močna in 9 običajnih. Prazen seznam takoj sproži nov val. Končne zmage ni. Pri 0 HP je igre konec.
+Prvi val vsebuje 5 zombijev. Val n ima 5 + 2 × (n − 1) zombijev. Od drugega vala je hiter vsak četrti, začenši z drugim. Od šestega je močan vsak deseti, začenši s prvim. V šestem je skupaj 15 zombijev, od tega 4 hitri, 2 močna in 9 običajnih. Prazen seznam takoj sproži nov val. Končne zmage ni. Pri 0 HP je igre konec.
 
 ## 8. Stanja igre
 
@@ -77,3 +85,5 @@ Za občutek težavnosti so potrebne človeške seje. Če zmanjka časa, izpusti 
 | 26. 10. 2026 | Teden 1: pripravljen začetni GDD za igro »Last one alive«. Opisani cilj igre, osnovne mehanike ter napredovanje po valovih. Dodana zamisel močnega zombija in razdelana pravila ter povratne informacije za igralca. V začetni igri spremenjena hitrost igralca na 320 px/s in barva na zeleno. Spremembe shranjene v Git in objavljene na GitHubu. |
 | 27. 10. 2026 | Teden 2: koda razdeljena v šest modulov, dodane smerne puščice in sprint ×2. Osnovna hitrost je 320 px/s, sprint 640 px/s. Posodobljena dokumentacija in ločene izvedene ter načrtovane mehanike. |
 | 15. 12. 2026 | LAB03–08 s pomočjo AI. Usklajeni čas, stanja, ovire, projektili, HP, paket in tipi. Velja neomejen sprint iz drugega tedna. Po aktualnem navodilu ima močan zombi 3× osnovni HP, starejša refleksija je omenjala 4×. |
+
+16. 12. 2026 · Revizija po izvirnem LAB08: runner od vala 2 in nagrada points v KINDS. To je AI-podprta uskladitev; osebna sprememba ostaja odprta.
