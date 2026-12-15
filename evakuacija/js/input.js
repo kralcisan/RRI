@@ -32,7 +32,17 @@ function pause() {
   }
 }
 
-export function bindControls(resetGame) {
+export function bindControls(resetGame, choose) {
+  world.canvas.addEventListener("click", e => {
+    if (world.state !== "UPGRADE") return;
+    mouseOnCanvas(e);
+    const {x,y} = world.mouse;
+    if (y < 185 || y > 360) return;
+    for (let i=0; i<3; i++) {
+      const left = 44 + i*296;
+      if (x >= left && x <= left+280) choose(i);
+    }
+  });
   window.addEventListener("blur", pause);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) pause();
@@ -42,6 +52,7 @@ export function bindControls(resetGame) {
     if (e.key.toLowerCase() === "m") toggleSound();
     if (e.target.tagName === "BUTTON" && e.key === "Enter") return;
     const k = e.key.toLowerCase();
+    if (world.state === "UPGRADE" && ["1","2","3"].includes(k)) choose(Number(k)-1);
     if (k === "enter" && world.state === "MENU") resetGame();
     if (k === "r" && ["GAME_OVER", "WON"].includes(world.state)) resetGame();
     if (k === "b") toggleMusic();

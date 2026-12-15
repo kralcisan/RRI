@@ -1,3 +1,4 @@
+import { has } from "./upgrades.js";
 import { play } from "./audio.js";
 import { burst, reward } from "./effects.js";
 /**
@@ -26,8 +27,10 @@ export function shoot() {
     h: BULLET_SIZE,
     vx: dx,
     vy: dy,
+    hit: [],
+    limit: has("pierce") ? 2 : 1,
   });
-  world.shotTimer = BULLET_COOLDOWN;
+  world.shotTimer = BULLET_COOLDOWN * (has("rapid") ? 0.8 : 1);
   play("shot");
   burst(cx + dx*16, cy + dy*16, "#ffe798", 6, 70);
 }
@@ -47,20 +50,23 @@ export function updateBullets(dt) {
       continue;
     }
 
-    const j = world.enemies.findIndex(e => aabbOverlap(b, e));
+    const j = world.enemies.findIndex(e => !b.hit.includes(e) && aabbOverlap(b, e));
     if (j === -1) continue;
     const enemy = world.enemies[j];
-    enemy.hp--;
+    b.hit.push(enemy);
+    enemy.hp = Math.max(0, enemy.hp - (has("power") ? 2 : 1));
     enemy.flash = 0.14;
     const x = enemy.x + enemy.w/2;
     const y = enemy.y + enemy.h/2;
     play(enemy.hp === 0 ? "kill" : "hit");
     burst(x, y, enemy.color, enemy.hp === 0 ? 18 : 5, 120);
     if (enemy.hp === 0) {
-      world.score += POINTS_PER_KILL;
-      reward(x, y, "+" + POINTS_PER_KILL, "#ffe28a");
+      const points = enemy.kind === "boss" ? 500 : POINTS_PER_KILL;
+      if (enemy.kind === "boss") world.bossDefeated = true;
+      world.score += points;
+      reward(x, y, "+" + points, "#ffe28a");
       world.enemies.splice(j, 1);
     }
-    bullets.splice(i, 1);
+    if (b.hit.length >= b.limit) bullets.splice(i, 1);
   }
 }

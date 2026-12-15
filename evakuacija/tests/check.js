@@ -1,3 +1,6 @@
+import { applyPerk, offerPerks, has } from "../js/upgrades.js";
+import { spawnWave } from "../js/enemies.js";
+import { hurtPlayer } from "../js/player.js";
 import {shoot,updateBullets} from "../js/bullets.js";
 import {fx} from "../js/effects.js";
 import {KINDS} from "../js/config.js";
@@ -87,9 +90,10 @@ try{
     check(w.delivered===i-1,"pred pragom "+i);
     tick(1);draw();check(w.delivered===i && w.score===i*100 && !w.carrying,"priklop "+i);
   }
-  const time=w.remaining;tick(300);
-  check(w.state==="WON" && time===w.remaining,"zmaga");
-  key("r");check(w.state==="PLAYING" && w.remaining===120 && !w.score && !w.carrying && w.cells.length===3,"R po zmagi");
+  tick(90);
+  check(w.unlocked && w.state==="PLAYING" && w.door===1,"vrata zahtevajo prehod");
+  resetGame();
+  check(w.state==="PLAYING" && w.remaining===120 && !w.score && !w.carrying && w.cells.length===3,"nov začetek");
   pickup();w.remaining=.01;tick(1);draw();check(w.state==="GAME_OVER" && w.remaining===0,"čas");
   key("r");pickup();place(880,245);w.remaining=3;
   for(const e of w.enemies)e.speed=0;
@@ -108,7 +112,7 @@ try{
     [76,272],[76,448,"e"],[76,272],[872,272,"wait"],
     [76,272],[76,70,"e"],[76,272],[872,272,"wait"]];
   let index=0,steps=0;
-  while(w.state==="PLAYING" && steps++<7201){
+  while(w.state==="PLAYING" && !w.unlocked && steps++<7201){
     const [x,y,action]=route[index];
     const distance=e=>Math.hypot(e.x-p.x,e.y-p.y);
     const target=w.enemies.reduce((a,b)=>distance(a)<distance(b)?a:b);
@@ -127,9 +131,70 @@ try{
     if(steps%30===0)draw();
   }
   check(!w.cells.length && !w.carrying,"vse baterije porabljene");
-  parent.report([w.state,w.score,w.delivered,w.remaining,p.hp,index,p.x,p.y].join(" / "));
-  check(w.state==="WON" && w.delivered===3 && w.score>=300,"cela misija z vhodi");
-  draw();
+  check(w.unlocked && w.delivered===3 && w.score>=300,"prvi sektor z vhodi");
+  function freeze(){
+    for(const e of w.enemies){ e.speed=0; e.x=340;e.y=272; }
+  }
+  function exitRoom(){
+    freeze();place(902,253);key("d");tick(120);key("d",false);draw();
+    check(w.state==="UPGRADE" && new Set(w.choices.map(c=>c.id)).size===3 &&
+      w.choices.every(c=>!has(c.id)),"tri nove možnosti "+w.level);
+    const before=w.score;
+    const k=w.level;
+    const id=w.choices[0].id;
+    if(k===1){
+      const rect=w.canvas.getBoundingClientRect();
+      w.canvas.dispatchEvent(new MouseEvent("click",{clientX:rect.left+150*rect.width/960,
+        clientY:rect.top+250*rect.height/540}));
+    }else key("1");
+    check(has(id) && w.perks.length===k+1 && w.level===k+1 && w.score===before &&
+      !hitsWall(p) && !w.bullets.length && !w.carrying && !w.delivered,"prehod "+w.level);
+    check(w.cells.every(c=>!hitsWall(c)) && w.enemies.every(e=>!hitsWall(e) && !aabbOverlap(e,p)),"postavitev "+w.level);
+    freeze();tick(50);draw();
+  }
+  exitRoom();
+  for(let i=0;i<3;i++)pickup();
+  check(w.unlocked && !w.carrying && w.delivered===3,"kartice");
+  exitRoom();
+  pickup();tick(180);place(480,270);tick(1);
+  check(!w.active && !w.charge && !w.delivered,"prekinjen generator");
+  for(let i=0;i<3;i++){pickup();tick(360);}
+  check(w.unlocked && w.delivered===3,"generatorji");
+  exitRoom();
+  place(w.cells[1].x,w.cells[1].y);key("e");tick(10);
+  check(!w.active && !w.delivered,"napačen vrstni red");
+  for(let i=0;i<4;i++){pickup();tick(180);draw();tick(180);}
+  check(w.unlocked && w.delivered===4,"elektrarna");
+  exitRoom();
+  w.elapsed=45;tick(1);
+  check(w.boss && w.boss.hp===65 && !hitsWall(w.boss),"Varuh");
+  w.boss.speed=0;
+  tick(110);draw();check(w.boss.target,"opozorilo");
+  const oldHp=p.hp;
+  place(450,270);tick(76);
+  check(p.hp>=oldHp && !w.boss.target,"umik iz kroga");
+  w.elapsed=91;tick(1);
+  check(!w.unlocked,"helikopter brez poraza Varuha");
+  w.boss.hp=1;w.boss.x=p.x+34;w.boss.y=p.y;
+  w.mouse.x=900;w.mouse.y=p.y+16;w.shotTimer=0;shoot();tick(5);
+  check(w.bossDefeated && w.unlocked,"poraz Varuha");
+  place(902,254);key("d");tick(90);key("d",false);draw();
+  check(w.state==="WON" && w.best>=w.score,"evakuacija in rekord");
+  const best=w.best;
+  check(Number(localStorage.getItem("loa.test.best"))===best,"rekord v localStorage");
+  key("r");check(!w.level && !w.score && !w.perks.length && w.best===best &&
+    p.hp===30 && p.maxHp===30 && p.speed===320 && !w.boss,"R po zmagi");
+  const found={};
+  for(let i=0;i<100;i++){offerPerks();for(const c of w.choices)found[c.id]=c;}
+  for(const perk of Object.values(found)){w.choices=[perk];applyPerk(0);}
+  check(p.maxHp===40 && p.speed===352 && w.perks.length===7,"vseh sedem nadgradenj");
+  hurtPlayer();check(p.hp===37,"oklep");
+  w.regenTime=9.99;tick(1);check(p.hp===38,"regeneracija");
+  w.enemies=[495,520].map(x=>({...KINDS.strong,x,y:254,phase:0,kind:"strong"}));
+  w.mouse.x=700;w.mouse.y=270;shoot();check(Math.abs(w.shotTimer-.16)<1e-8,"hitrejši streli");
+  for(let i=0;i<10;i++)updateBullets(.01);
+  check(!w.bullets.length && w.enemies.every(e=>e.hp===4),"dve različni tarči, dvojna škoda");
+  resetGame();
   HTMLMediaElement.prototype.play = originalPlay;
   HTMLMediaElement.prototype.pause = originalPause;
   parent.report("DONE");

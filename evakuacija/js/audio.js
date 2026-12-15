@@ -2,7 +2,7 @@ import { world } from "./world.js";
 
 const button = document.getElementById("audio");
 const musicButton = document.getElementById("music");
-const music = new Audio("assets/night.ogg");
+const music = new Audio();
 music.loop = true;
 music.volume = 0.32;
 let enabled = true;
@@ -10,7 +10,7 @@ let musicEnabled = true;
 
 // Kratki učinki se lahko prekrivajo tudi pri držanju miške.
 const sounds = {};
-const volumes = { pickup: .55, connect: .6, won: .7, lost: .7, shot: .48, hit: .31, kill: .64 };
+const volumes = { pickup: .55, connect: .6, won: .7, lost: .7, shot: .48, hit: .31, kill: .64, alarm: .48 };
 for (const name of Object.keys(volumes)) {
   const count = ["shot", "kill", "hit"].includes(name) ? 3 : 1;
   sounds[name] = Array.from({ length: count }, () => {
@@ -45,6 +45,8 @@ export function stopSounds() {
 }
 
 export function startMusic() {
+  const src = "assets/" + world.sector.music + ".ogg";
+  if (music.getAttribute("src") !== src) music.src = src;
   music.currentTime = 0;
   syncMusic();
 }

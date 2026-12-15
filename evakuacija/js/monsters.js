@@ -74,7 +74,7 @@ const images = {};
 for (const kind in bodies) images[kind] = [sprite(bodies[kind], false), sprite(bodies[kind], true)];
 
 export function drawMonster(ctx, e, playerX) {
-  const big = e.kind === "strong";
+  const big = e.kind === "strong" || e.kind === "boss";
   const fast = e.kind === "runner";
   const stride = Math.sin(e.phase);
   const step = Math.round(stride * (fast ? 2 : 1));
@@ -107,6 +107,15 @@ export function drawMonster(ctx, e, playerX) {
       ctx.fillRect(arm + 3, hand + (big ? 4 : 2), 1, 2);
     }
   }
-  ctx.drawImage(images[e.kind][e.flash > .055 ? 1 : 0], fast ? 1 : 0, Math.abs(step)*.5);
+  ctx.drawImage(images[e.kind === "boss" ? "strong" : e.kind][e.flash > .055 ? 1 : 0], fast ? 1 : 0, Math.abs(step)*.5);
+  if (e.kind === "boss") {
+    ctx.fillStyle = "#ff395e";
+    ctx.fillRect(1, 3, 3, 3);
+    ctx.fillRect(12, 3, 3, 3);
+    ctx.fillRect(5, 5, 6, 2);
+    ctx.fillStyle = "#fff370";
+    ctx.fillRect(7, 5, 2, 2);
+    ctx.fillRect(7, 1, 2, 3);
+  }
   ctx.restore();
 }

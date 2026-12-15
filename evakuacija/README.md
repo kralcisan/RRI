@@ -1,62 +1,52 @@
 # Last One Alive · Evakuacija
 
-**RRI · projektna naloga · Nik Kralj · pot A**
+Nik Kralj · RRI · pot A, nadgradnja skupne osnove LAB08
 
-Vrata sektorja 07 so brez elektrike. V skladišču poišči tri baterije in jih priklopi pri turkiznem izhodu na desni. Za pobeg imaš dve minuti igralnega časa. Med nošenjem se lahko braniš, ne moreš pa sprintati.
+Pobegni iz petih sektorjev. Med potjo izberi štiri nadgradnje in na ploščadi preživi do prihoda helikopterja. Rezultat in pridobljene sposobnosti se ohranijo med sektorji. Po porazu z R začneš v skladišču.
 
-## Različica 2
+## Zagon v Windows
 
-Od prvega vala te zasleduje zeleni Okuženi. V tretjem se pridruži hitri rdeči Razparač, v šestem pa vijolični Rogati velikan. Strel pusti sled, zadetek za hip osvetli tarčo, ob porazu pošasti se prikaže +10. Čas igre in lastnosti nasprotnikov ostajajo enaki. Glasba se začne z Enter in med premorom miruje.
+Razširi ZIP in ob nameščenem Pythonu 3 dvoklikni ZAZENI.bat. Če uporabljaš PowerShell, v mapi evakuacija izvedi
 
-## Zagon na Windows
+    python zagon.py
 
-Razširi celoten ZIP. Ob nameščenem Pythonu 3 dvoklikni **ZAZENI.bat** v mapi evakuacija. Okno pusti odprto. Če se brskalnik ne odpre, uporabi naslov ob besedi Igra. Program uporablja le standardno knjižnico in lokalni statični strežnik na 127.0.0.1. Izbere prost priključek. Za konec pritisni Ctrl+C.
+Zaganjalnik odpre brskalnik. Strežnik ustaviš s Ctrl+C. Uporablja standardno knjižnico in lokalni naslov [127.0.0.1:8176](http://127.0.0.1:8176/). Če je priključek zaseden, izbere prostega in ga izpiše. Rekord je vezan na brskalnik, profil in naslov s priključkom. V zasebnem načinu ali pri drugem naslovu morda ne bo prikazan. Med igro ne potrebuješ interneta.
 
-Ročni zagon iz iste mape v PowerShellu je mogoč tudi z ukazom
+## Pot do helikopterja
 
-    python -m http.server 8080 --bind 127.0.0.1
+| Sektor | Naloga | Časovna meja |
+|---|---|---|
+| 1 · Skladišče | Z E poberi baterijo, v desnem območju vztrajaj 3 s. Ponovi za vse tri. S tovorom ne moreš sprintati. | 120 s |
+| 2 · Laboratorij | Na vsaki od treh modrih kartic pritisni E. Kartice ostanejo pri tebi. | 120 s |
+| 3 · Podzemna garaža | Na vsakem generatorju pritisni E in ostani na njem 6 s. Izberi poljuben vrstni red. | 120 s |
+| 4 · Elektrarna | Sledi rumenemu krogu od R1 do R4. Z E sproži 6-sekundni priklop. Vsak vključen rele poveča vidljivost. | 120 s |
+| 5 · Evakuacijska ploščad | Varuh pride po 45 s, helikopter po 90 s. Premagaj Varuha in se umikaj iz rdečih krogov. | 150 s |
 
-Odpri [igro](http://127.0.0.1:8080/). Za zagon z moduli uporabi HTTP. Če imaš že odprt koren repozitorija prek Live Server, odpri evakuacija/index.html. Dodatne knjižnice in internet med igro niso potrebni.
+Ko zaslišiš alarm in se vrata odprejo, pojdi čisto do desnega roba skozi označeni izhod. Na karticah izberi eno nadgradnjo s klikom ali s tipko 1, 2 ali 3. Z izbiro se naslednji sektor začne takoj in prejmeš do 10 HP. Na ploščadi moraš po odprtju izhoda prav tako do desnega roba.
 
-## Kako zmagati
+## Upravljanje
 
-1. Pritisni Enter. Pojdi po baterijo desno zgoraj. Ko stojiš na njej, pritisni E.
-2. Vstopi v turkizno območje. Ostani v njem tri sekunde. Lahko se premikaš znotraj območja in meriš z miško. Če odideš, se ponastavi samo trenutni priklop.
-3. Po drugi bateriji se odloči, ali potrebuješ zdravljenje. Zeleni križec doda do 5 HP. Po tretjem priklopu pobegneš. Pri 0 HP ali izteku časa izgubiš.
-
-| Tipka | Pomen |
+| Vhod | Dejanje |
 |---|---|
-| WASD ali puščice | Premik |
+| Enter | Začni |
+| WASD ali puščice | Gibanje |
 | Shift + smer | Dvojna hitrost brez baterije |
-| E | Poberi ali odloži baterijo |
+| E | Poberi, odloži ali zaženi napravo |
 | Levi gumb | Strel proti kazalcu, lahko ga držiš |
-| P | Premor in nadaljevanje tudi po izgubi fokusa |
-| M ali gumb Zvok | Vsi zvoki, vključno z glasbo |
-| B ali gumb Glasba | Vklop ali izklop glasbe, ko je zvok vključen |
-| R | Ponovni poskus po zmagi ali porazu |
+| P | Premor ali nadaljevanje po izgubi fokusa |
+| M / B | Ves zvok / samo glasba |
+| R | Po koncu nova kampanja |
 
-## Avtorstvo in razlika od skupne igre
+## Koda in avtorstvo
 
-Osnova je [Nikova različica RRI](https://github.com/kralcisan/RRI/commit/df5de4186c0ae97c93b8179e41f0a83c72b99e81), dopolnjena s paketom LAB08. Izhaja iz [gradiv predmeta](https://github.com/rpritr/RRI). Iz laboratorijske igre ostajajo gibanje, neomejen sprint brez tovora, trki, projektili, tipi zombijev, valovi in paket zdravja. AI je pripravil predlog evakuacije, izvedbo novih pravil, zaslon, sredstva, teste in dokumentacijo. Razločitev osebnega prispevka je v [refleksiji](AI-REFLEKSIJA.md).
+Izhodišče so [Nikova igra](https://github.com/kralcisan/RRI/commit/df5de4186c0ae97c93b8179e41f0a83c72b99e81), [gradiva predmeta](https://github.com/rpritr/RRI) in LAB08. Iz laboratorijske osnove ostajajo gibanje, trki, projektili in sledenje. Novost projekta so prenos baterij z omejitvijo sprinta, spreminjanje nalog in okolja, izbira sposobnosti in pogoj za evakuacijo. AI je pomagal pri zasnovi, izvedbi, sredstvih, preizkusih in dokumentaciji. Osebne spremembe zapiši v [refleksijo](AI-REFLEKSIJA.md).
 
-Novost je odločitev med hitrostjo in dostavo. Prej je bil cilj čim več točk. Zdaj lahko pobegneš tudi brez končanega vala. Prenašanje spremeni pravilo gibanja, priklop spremeni tveganje mirovanja, čas omeji ponovne poskuse v isti seji.
+- config.js in world.js določata podatke in trenutno stanje.
+- game.js vodi zanko, prehode, poraz, zmago in rekord.
+- mission.js in upgrades.js obdelata naloge in nadgradnje.
+- player.js, input.js, collision.js, bullets.js in enemies.js skrbijo za gibanje, dogodke, trke, strele in nasprotnike.
+- render.js, monsters.js, effects.js in audio.js skrbijo za grafiko, animacije in zvok.
 
-## Zemljevid kode
+Grafika in sintetizirani zvoki so pripravljeni posebej za igro. Predlog licence novih sredstev je CC0 1.0, podrobnosti so v [VIRI.md](assets/VIRI.md). Zombiji ne iščejo poti okoli zidov in se lahko prekrivajo. Igra je namenjena tipkovnici in miški. Shranjuje se le rekord.
 
-| Modul v js/ | Odgovornost |
-|---|---|
-| config, world | Konstante in skupni podatki |
-| game | resetGame, posodobitve, vrstni red konca in risanja |
-| input, player | Tipke, miška, premik, sprint in HP |
-| collision, bullets, enemies | AABB, streli, valovi in sledenje |
-| mission | Položaji baterij, E, priklop in WON |
-| monsters, effects | Pikselne maske, hoja, iskre in povratne informacije |
-| render, audio | Izris na platno, HUD, navodila, zvok |
-
-Grafika cell.svg in sedem učinkov WAV in skladba night.ogg so pripravljeni posebej za ta projekt s pomočjo AI. Predlagana licenca za ta sredstva je CC0 1.0. Podrobnosti o izvoru in potrditvi so v [VIRI.md](assets/VIRI.md).
-
-## Omejitve in dokumenti
-
-Zombiji se ob ovirah lahko ustavijo in se med seboj prekrijejo. Skupina na robu lahko zahteva spremembo poti. Čas teče po dt in se pri zelo nizkem FPS upočasni. Igra je za tipkovnico in miško. Zvok je odvisen od nastavitev brskalnika.
-
-[GDD](GDD.md) · [Testi](TESTI.md) · [Demo in zagovor](ZAGOVOR.md) · [Osebni del](AI-REFLEKSIJA.md)
+[GDD](GDD.md) · [Testi](TESTI.md) · [Zagovor](ZAGOVOR.md)

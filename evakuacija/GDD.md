@@ -1,73 +1,83 @@
 # Last One Alive · Evakuacija
+
 ## 1. Osnovni podatki
 
-Nik Kralj · RRI · pot A, nadgradnja LAB08. 2D preživetje od zgoraj, namizni brskalnik, tipkovnica in miška. Ena misija traja največ dve minuti igralnega časa. Za projekt je cilj kratka ponovljiva naloga, medtem ko je bil cilj laboratorijske igre 3–10 minut.
+Nik Kralj · RRI · akcijsko preživetje od zgoraj · namizni brskalnik. Cilj je 5–10 minut pri prvih uspešnih poskusih. Hitra avtomatizirana pot traja približno 3 minute. Trajanje človeške igre še ni izmerjeno.
 
 ## 2. Kratek opis
 
-Vrata sektorja 07 so brez elektrike. V dveh minutah moraš priklopiti tri baterije, medtem ko se zombiji približujejo. Zadnje tri sekunde vsake dostave moraš ostati pri vratih.
+Skladišče je brez elektrike, edini izhod iz kompleksa je helikopter na strehi. Med prenašanjem baterij izgubiš sprint. Kasneje moraš vztrajati ob napravah, v temi najti pravo zaporedje relejev in premagati Varuha.
 
 ## 3. Svet
 
-Ograjeno industrijsko skladišče ponoči. Turkizne oznake kažejo izhod na vzhodu, rumene električne celice so vidne od začetka. Barvi dopolnjujejo oznake, simbol strele in obris vrat.
+Pet povezanih industrijskih prostorov ima lastne ovire, barve in glasbo. Zelene oznake kažejo izhod, rumen obroč v temi označi naslednji rele, rdeč krog napoveduje napad.
 
 ## 4. Jedrne mehanike
 
-| Vhod | Pravilo | Odziv |
+| Vhod ali dogodek | Pravilo | Povratna informacija |
 |---|---|---|
-| WASD ali puščice in Shift | Sprint samo brez tovora | Hitrejši premik ali opozorilo o tovoru |
-| E ob bateriji | Poberi eno ali odloži tisto, ki jo nosiš | Baterija izgine s tal ali se vrne pod igralca |
-| Levi gumb | Strel proti kazalcu tudi med nošenjem | Projektil, blisk in manj HP tarče |
-| Vstop v območje s tovorom | Ostani 3 s brez prekinitve | Napredek priklopa in zvočna potrditev |
-| Odhod ali odlaganje | Nedokončan priklop se vrne na nič | Indikator izgine, dostavljene baterije ostanejo |
-| Stik z zombijem ali paketom | Poškodba ali zdravljenje do meje | Palica HP in utrip |
+| WASD, puščice, Shift | Normalizirano gibanje, sprint le brez tovora | Hoja, večja hitrost ali opozorilo |
+| E na predmetu | Prevzem ali odlaganje baterije, zbiranje kartic | Ikona, zvok in števec |
+| Levi klik | Strel proti miški tudi ob priklopu | Sled, zadetek, iskre in točke |
+| Vstop pri vratih ali E na napravi | Vztrajaj do izteka priklopa. Odhod prekine trenutnega. | Premik svetlobne črte in čas |
+| Izpolnjen cilj in hoja skozi vrata | Prehod do izbire ali zmage | Alarm, odpiranje vrat, zatemnitev |
+| Klik ali 1–3 | Ena izmed treh še neizbranih sposobnosti | Nova lastnost in naslednji sektor |
 
 ## 5. Igralec
 
-32 × 32 px, 30 HP, 320 px/s ali 640 px/s med sprintom. Vsak stik odvzame 5 HP in sproži sekundo zaščite. Paket ob dotiku obnovi največ 5 HP in pri polnem zdravju ostane. Projektil 8 × 8 px potuje s 480 px/s, povzroči 1 škodo in ima premor 0,2 s.
+32 × 32 px, 30 HP, 320 px/s, sprint ×2. Kontakt odvzame 5 HP, zaščita traja 1 s. Paket doda do 5 HP in ostane pri polnem zdravju. Projektil 8 × 8 px leti s 480 px/s, povzroči 1 škodo in ima premor 0,2 s. Nadgradnje spremenijo osnovne vrednosti.
 
-## 6. Entitete
+## 6. Nasprotniki in ovire
 
-| Vrsta | Stranica | Hitrost | HP | Od vala |
-|---|---:|---:|---:|---:|
-| Običajni | 28 px | 76 px/s | 2 | 1 |
-| Hitri | 22 px | 144 px/s | 1 | 3 |
-| Močni | 36 px | 48 px/s | 6 | 6 |
+| Tip | Stranica | Osnovna hitrost | HP | Pojav |
+|---|---:|---:|---:|---|
+| Okuženi | 28 | 76 | 2 | Od začetka |
+| Razparač | 22 | 144 | 1 | Od vala 3 ali od laboratorija |
+| Rogati velikan | 36 | 48 | 6 | Od vala 6 ali od garaže |
+| Varuh | 72 | 68 | 65 | Po 45 s na ploščadi |
 
-Štiri pravokotne ovire ustavijo like in strele. Baterije na levi zgoraj, levi spodaj in desni zgoraj lahko pobereš v poljubnem vrstnem redu. Izhod je na sredini desnega roba. Za pobiranje in priklop šteje prekrivanje pravokotnikov.
+Običajnim trem tipom se prišteje 4 px/s za vsak sektor po skladišču. Varuh po 3 s prvič udari. Krog s polmerom 68 px pokaže 1,4 s prej. Zadet je igralec s središčem v krogu. Naslednji napadi se ponovijo po 5 s, pod polovico HP na 3,5 s. Veljajo ista zaščita in oklep kot ob stiku. Zidovi ustavljajo premike in strele.
 
-## 7. Napredek
+## 7. Napredovanje
 
-Val n ima 5 + 2 × (n − 1) nasprotnikov. Nov val nastane po izpraznitvi arene. Zombi prinese 10 točk, priklop 100. Tretji priklop odpre vrata in konča misijo. Pri 0 HP ali izteku 120 s sledi poraz. Zmaga ni odvisna od števila ubitih. Ob sočasnem izteku in priklopu ima prednost čas, nato škoda, nato priklop.
+[Pregled nalog in časov](README.md#pot-do-helikopterja). Prvi štirje sektorji imajo vsak po 120 s, ploščad 150 s. Začetno število nasprotnikov je 5 + indeks sektorja od 0 do 4. V prvih štirih sektorjih prazen val sproži dva dodatna nasprotnika glede na prejšnji val, največ 16. Na ploščadi pridejo na 12 s do štiri okrepitve, dokler je skupno manj kot 13 nasprotnikov. Varuh se pojavi neodvisno. Po odklepu ni novih valov. Vrata se odpirajo 1,1 s. Štejejo prehod skozi odprtino, oba pogoja za evakuacijo in preostali čas. Pri 0 HP ali izteku časa sledi poraz. Čas ima prednost pred škodo in napredovanjem.
+
+Navaden poraz nasprotnika prinese 10 točk, Varuh 500, opravljena posamezna dostava, kartica, generator ali rele po 100. Prehod ohrani HP in doda do 10 HP. Vsako nadgradnjo lahko vzameš enkrat.
+
+| Izbira | Učinek |
+|---|---|
+| Vitalnost | +10 največjega in trenutnega HP |
+| Hitrost | 352 px/s, sprint 704 px/s |
+| Moč | 2 škode na tarčo |
+| Hitri streli | Premor 0,16 s |
+| Oklep | Prejeta škoda 3 HP |
+| Regeneracija | +1 HP na 10 s igranja |
+| Preboj | Do dve različni tarči na projektil |
 
 ## 8. Stanja
 
-MENU → Enter → PLAYING. P ali izguba fokusa vodi v PAUSED. P nadaljuje. WON in GAME_OVER zamrzneta igro. R v obeh končnih stanjih ponovi misijo.
+MENU → Enter → PLAYING. Premor s P ali ob izgubi fokusa ustavi simulacijo in glasbo. Po izhodu TRANSITION zatemni platno v 0,65 s. UPGRADE čaka na izbiro. V zadnjem sektorju izhod sproži WON. GAME_OVER in WON omogočata R za nov začetek brez nadgradenj.
 
 ## 9. Vmesnik
 
-Nad platnom so HP, dostave, čas, val in točke. Pod njim je namig glede na položaj. Priklop ima grafični merilnik in čas. M preklopi celoten zvok, B samo glasbo. Nujni podatki so dostopni tudi brez zvoka.
+HUD kaže sektor, zdravje, cilj, čas, val, točke in rekord. Na strehi sta ločeno prikazana čas do prihoda in preostali čas do poraza. Ob šefu vidiš njegovo palico. Pod platnom so sprotni namigi. M upravlja vse zvoke, B glasbo.
 
 ## 10. Grafika in zvok
 
-Podrobnosti o izvoru, licenci in datotekah so v [seznamu](assets/VIRI.md). V assets so uporabljeni izvirni cell.svg, night.ogg, shot.wav, hit.wav, kill.wav ter pickup.wav, connect.wav, won.wav in lost.wav, izdelani s pomočjo AI. Predlagana licenca za nova sredstva je CC0 1.0. Pred objavo jo potrdi.
+[Viri in predlagana licenca](assets/VIRI.md) vključujejo izvirni SVG baterije, pikselne like, osem učinkov WAV in pet skladb OGG. Uporaba je opisana tudi v README.
 
 ## 11. Tehnika
 
-Canvas 960 × 540, CSS, JavaScript ES Modules in requestAnimationFrame. Zanka omeji dt na 0,05 s. Uporabljeni so AABB, osno drsenje in sledenje središču. Arhitektura je opisana v [README](README.md).
+Canvas 960 × 540, CSS, ES Modules in requestAnimationFrame. Zgornja meja dt je 0,05 s. AABB in ločeno razreševanje osi omogočata drsenje. localStorage shrani rekord, ob omejeni shrambi ostane na voljo znotraj seje.
 
 ## 12. Razlika od LAB08
 
-LAB08 je neskončno preživetje. Tukaj je mogoče zmagati s prenašanjem, odlaganjem in obrambo priklopa. Dve poti vodita mimo ovir. Če grozi obkolitev, odhod ohrani baterijo, a izgubi čas priklopa.
+Preživetje samo po sebi ne odpre vrat. Potrebni so izpolnjeni cilji in odločitev o sposobnosti za naslednji sektor. Na koncu je treba združiti preživetje, poraz šefa in prihod na izhod.
 
 ## 13. Tveganja in plan B
 
-Zombiji se ob stenah lahko ustavijo. Misijo je mogoče opraviti brez čiščenja vala. Ob težavah z zvokom ostane grafična povratna informacija. Izven obsega so več aren, inventar, mrežna igra in iskanje poti.
+Sledenje lahko obstane ob zidu. Odmakni se v prehod. Pri težavah z zvokom ostanejo grafični namigi. Za kratek prikaz uporabi prvi sektor in avtomatski preizkus poti, za zagovor pokaži tudi lastno igranje.
 
 ## 14. Dnevnik
 
-15. 12. 2026 · Osnova LAB08, izbor poti A in načrt prenašanja z omejitvijo sprinta. Predlog in izvedba s pomočjo AI. Osebne spremembe vpiši v [refleksijo](AI-REFLEKSIJA.md).
-
-15. 12. 2026 · Izvedeni prevzem, odlaganje, prekinljiv priklop, časovni poraz in zmaga. Po preizkusu poti sta bili skrajšani navpični oviri in razširjen srednji prehod. Dodani so prikaz stanja, štirje zvoki in grafika. Rezultati so v [poročilu](TESTI.md).
-
-15. 12. 2026 · V2 prinaša animacije hoje in obračanja (Okuženi, Razparač in Rogati velikan), spremembe videza igralca, iskre, sledi, svetlobni odziv ob poškodbi in plavajoče nagrade. Skladba Nočna izmena se ponavlja do konca misije. Premor ustavi glasbo in simulacijo delcev.
+15. 12. 2026 · Prenašanje in časovni priklop na osnovi LAB08, nato animacije pošasti, glasba in učinki. Razširitev iste igre na pet sektorjev, sedem nadgradenj in evakuacijo. Pri preizkusu so bile odstranjene podvojene okrepitve na ploščadi. Pri izvedbi in testih je pomagal AI. Osebne spremembe dopiši v [refleksijo](AI-REFLEKSIJA.md).

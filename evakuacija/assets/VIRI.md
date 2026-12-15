@@ -25,3 +25,17 @@ Za te dodatke velja isti opis avtorstva in predlog dovoljenja kot zgoraj. Vsa gl
 | ../js/monsters.js | Izvirne pikselne maske narisane s kodo, okončine se premikajo glede na korak | Trije nasprotniki |
 
 Novi zvočni posnetki uporabljajo 24 kHz, en kanal. Učinki so 16-bitni PCM, glasba je Ogg Vorbis.
+
+## Glasba petih sektorjev
+
+Dodane skladbe so posebej za igro sintetizirane s pomočjo AI iz tonov, akordov, šuma, ritmičnih impulzov in odmevov. Velja enak predlog dovoljenja kot za druga nova sredstva. Brez zunanjih posnetkov.
+
+| Datoteka | Uporaba | Tempo |
+|---|---|---|
+| night.ogg | Skladišče | 96 BPM |
+| lab.ogg | Laboratorij | 100 BPM |
+| garage.ogg | Podzemna garaža | 120 BPM |
+| grid.ogg | Elektrarna | 80 BPM |
+| rescue.ogg | Ploščad | 128 BPM |
+
+Štiri dodatne zanke imajo po 8 taktov. alarm.wav je sintetizirano zaporedje treh tonov ob odklepu in prihodu Varuha. Helikopter in Varuh sta narisana s kodo Canvas.

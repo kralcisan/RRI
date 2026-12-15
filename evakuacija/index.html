@@ -9,18 +9,19 @@
 </head>
 <body>
 <main>
-  <header><h1><i></i> LAST ONE ALIVE <span>/ EVAKUACIJA</span></h1>
+  <header><h1><i></i> LAST ONE ALIVE <span id="sector">/ EVAKUACIJA</span></h1>
     <div class="mix"><button id="music" aria-pressed="true">B · Glasba vključena</button>
     <button id="audio" aria-pressed="true">M · Zvok vključen</button></div>
   </header>
   <section aria-label="Stanje misije">
     <div><small>Zdravje</small><b id="hp"></b><meter id="health" min="0" max="30" value="30"></meter></div>
-    <div><small>Priklopljene</small><b id="cells"></b></div>
+    <div><small id="objective">Baterije</small><b id="cells"></b></div>
     <div><small>Preostali čas</small><b id="time"></b></div>
     <div><small>Val</small><b id="wave"></b></div>
     <div><small>Točke</small><b id="score"></b></div>
+    <div><small>Rekord</small><b id="best"></b></div>
   </section>
-  <canvas id="game" width="960" height="540" aria-label="Skladišče. Prenesi tri baterije do vrat na desni.">Za igranje potrebuješ Canvas.</canvas>
+  <canvas id="game" width="960" height="540" aria-label="Pet sektorjev. Sledi navodilom pod areno in pojdi skozi vrata na desni.">Za igranje potrebuješ Canvas.</canvas>
   <div id="hint" role="status"></div>
   <footer><span><kbd>WASD</kbd> Premik</span><span><kbd>Shift</kbd> Sprint</span><span><kbd>E</kbd> Poberi / odloži</span><span><kbd>Levi klik</kbd> Strel</span><span><kbd>P</kbd> Premor</span><span><kbd>R</kbd> Nov poskus</span></footer>
 </main>

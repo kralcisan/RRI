@@ -1,7 +1,7 @@
 import { drawMonster } from "./monsters.js";
 import { drawEffects, fx } from "./effects.js";
 import { world as w } from "./world.js";
-import { FAST_WAVE, STRONG_WAVE, KINDS, walls, EXIT, CONNECT_TIME, CELLS } from "./config.js";
+import { KINDS, walls, EXIT, ARRIVAL, sectors } from "./config.js";
 import { nearbyCell } from "./mission.js";
 import { aabbOverlap } from "./collision.js";
 
@@ -25,7 +25,7 @@ function label(text, x, y, size, color, align = "center") {
 }
 
 function floor() {
-  box(0, 0, w.W, w.H, "#132532");
+  box(0, 0, w.W, w.H, w.sector.floor);
   for (let x = 0; x < w.W; x += 48) box(x, 0, 1, w.H, "#1a303d");
   for (let y = 0; y < w.H; y += 48) box(0, y, w.W, 1, "#1a303d");
   for (let x = 12; x < w.W; x += 36) {
@@ -33,7 +33,8 @@ function floor() {
     box(x, 532, 20, 3, "#44606a");
   }
   for (let x = 30; x < 820; x += 40) box(x, 292, 23, 3, "#314451");
-  label("07", 481, 332, 128, "#1d3440");
+  if(w.level < 4) label("0"+(w.level+1),481,332,128,"#ffffff0d");
+  district();
   for (const wall of walls) {
     const { x, y, w: width, h } = wall;
     box(x, y + 6, width, h, "#091721");
@@ -46,27 +47,149 @@ function floor() {
   }
 }
 
+function arc(x,y,r,color) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.stroke();
+}
+
+function district() {
+  const accent = w.sector.accent;
+  if (w.level === 1) {
+    for (let x=40; x<950; x+=110) {
+      box(x,22,30,6,accent);
+      box(x+12,10,6,30,accent);
+      box(x,512,30,6,accent);
+    }
+  } else if (w.level === 2) {
+    for (let x=40; x<900; x+=120) {
+      box(x,14,4,70,"#796445");
+      box(x,464,4,62,"#796445");
+      label("P"+(x-40)/120,x+60,506,17,"#9f8053");
+    }
+  } else if (w.level === 3) {
+    for (const c of w.cells) {
+      box(c.x+30,270,4,c.y-240,"#49416c");
+      box(c.x+30,270,878-c.x,4,"#49416c");
+    }
+  } else if (w.level === 4) {
+    arc(480,270,141,"#735167");
+    arc(480,270,132,"#735167");
+    label("H",480,315,134,"#735167");
+    for (let x=40;x<950;x+=80) box(x,510,9,9,accent);
+  }
+}
+
+function helicopter() {
+  const x = 891;
+  const y = 266 - Math.max(0, ARRIVAL - w.elapsed)*108;
+  const rotor = Math.sin(fx.time*24)*55;
+  box(x-5,y-63,10,63,"#9daaad");
+  box(x-19,y-61,38,5,gold);
+  box(x-25,y-21,50,45,"#51696a");
+  box(x-16,y-26,32,58,"#a4babe");
+  box(x-14,y+11,28,13,"#123449");
+  box(x-27,y,54,4,"#cedbda");
+  box(x-rotor,y-2,rotor*2,4,white);
+  box(x-4,y-6,8,11,gold);
+}
+
 function drawExit() {
   const { x, y, w: width, h } = EXIT;
-  box(x, y, width, h, "#16443f");
-  box(x, y, 4, h, mint);
-  box(x, y, width, 3, mint);
-  box(x, y + h - 3, width, 3, mint);
-  for (let i = 0; i < 3; i++) {
-    box(x + 24 + i * 28, y + 13, 22, 7, i < w.delivered ? mint : "#0a2426");
+  box(x,y,width,h,"#16443f");
+  box(x,y,4,h,mint);
+  box(x,y,width,3,mint);
+  box(x,y+h-3,width,3,mint);
+  const panel = Math.ceil(70*(1-w.door));
+  box(937,y,23,panel,"#9db4be");
+  box(937,y+h-panel,23,panel,"#9db4be");
+  if (w.level < 4) {
+    for (let i=0;i<w.sector.targets.length;i++) {
+      box(x+13+i*24,y+13,19,7,i<w.delivered?mint:"#0a2426");
+    }
   }
-  label("IZHOD", 898, 188, 18, mint);
-  label("››", 895, 285, 54, "#55bcab");
+  label(w.unlocked ? "ODPRTO" : w.level===4 ? "PRISTANEK" : "IZHOD",898,188,17,mint);
+  label(w.unlocked ? "›››" : "››",889,285,48,w.unlocked?white:"#55bcab");
+  if (w.level===4 && w.elapsed>ARRIVAL-3) helicopter();
   if (w.charge > 0) {
-    box(x, y + (fx.time*95 % (h-3)), width, 3, mint);
-    box(834, 358, 119, 10, "#07161a");
-    box(834, 358, 119 * w.charge / CONNECT_TIME, 10, mint);
-    label((CONNECT_TIME - w.charge).toFixed(1) + " s", 894, 390, 16, mint);
+    const target = w.active || EXIT;
+    const left = Math.min(832, target.x+target.w/2-60);
+    const top = target.y+target.h+9;
+    box(target.x,target.y+fx.time*95%(target.h-3),target.w,3,mint);
+    box(left,top,120,9,"#07161a");
+    box(left,top,120*w.charge/w.sector.seconds,9,mint);
+    label((w.sector.seconds-w.charge).toFixed(1)+" s",left+60,top+27,15,mint);
   }
+}
+
+function machine(c) {
+  const color = w.level===3 && c!==w.cells[0] ? "#938da7" : w.sector.accent;
+  box(c.x,c.y,64,64,color);
+  box(c.x+3,c.y+3,58,58,"#182631");
+  for(let i=0;i<5;i++) box(c.x+8+i*10,c.y+47,7,9,color);
+  label((w.level===2?"G":"R")+c.number,c.x+32,c.y+36,23,color);
+  if(w.level===2 || c===w.cells[0]) label("E",c.x+32,c.y-6,15,white);
+}
+
+function dark() {
+  const x=w.player.x+16, y=w.player.y+16;
+  const light=ctx.createRadialGradient(x,y,74,x,y,185+w.delivered*35);
+  light.addColorStop(0,"#04031400");
+  light.addColorStop(1,"#040314ef");
+  box(0,0,960,540,light);
+  if(w.cells.length) {
+    const c=w.cells[0];
+    arc(c.x+32,c.y+32,36+3*Math.sin(fx.time*4),gold);
+    label(c.number,c.x+32,c.y+39,19,gold);
+  }
+}
+
+function bossWarning() {
+  const boss=w.boss;
+  if(!boss || w.bossDefeated) return;
+  if(boss.target) {
+    const {x,y}=boss.target;
+    arc(x,y,68,"#ff466e");
+    arc(x,y,Math.max(1,68*boss.cooldown/1.4),"#ff9b80");
+  }
+  box(260,13,440,36,"#081321ed");
+  box(265,41,430*boss.hp/boss.maxHp,5,"#ff466e");
+  label("VARUH  /  "+boss.hp+" HP",480,34,16,white);
+}
+
+function upgradeScreen() {
+  box(0,0,960,540,"#08151df7");
+  label("SEKTOR 0"+(w.level+1)+"  /  OPRAVLJENO",480,64,17,mint);
+  label("Izberi nadgradnjo",480,119,40,white);
+  label("Naslednji sektor  ·  "+sectors[w.level+1].name,480,153,18,gold);
+  w.choices.forEach((perk,i)=>{
+    const x=44+i*296;
+    const over=w.mouse.visible && w.mouse.x>=x && w.mouse.x<=x+280 &&
+      w.mouse.y>=185 && w.mouse.y<=360;
+    box(x,185,280,175,over?mint:"#385464");
+    box(x+2,187,276,171,over?"#173f43":"#142832");
+    box(x+119,207,42,37,mint);
+    label(i+1,x+140,233,22,"#09232a");
+    label(perk.name,x+140,284,23,white);
+    label(perk.info,x+140,321,16,mint);
+  });
+  label("V naslednjem sektorju prejmeš tudi do 10 HP.",480,413,17,white);
+  label(w.perks.map(p=>p.name).join("   ·   "),480,471,17,gold);
 }
 
 function drawItems() {
   for (const c of w.cells) {
+    if (w.level===1) {
+      box(c.x,c.y,28,28,"#97edff");
+      box(c.x+2,c.y+4,24,6,"#144369");
+      box(c.x+4,c.y+14,8,9,"#26769a");
+      box(c.x+15,c.y+16,10,3,"#26769a");
+      label("E",c.x+14,c.y-6,15,white);
+      continue;
+    }
+    if (w.level>=2) { machine(c); continue; }
     const radius = 25 + Math.sin(fx.time*3)*4;
     const light = ctx.createRadialGradient(c.x+14,c.y+14,4,c.x+14,c.y+14,radius);
     light.addColorStop(0, "#ffc75080");
@@ -127,13 +250,24 @@ function drawCharacters() {
 }
 
 function hint() {
-  if (w.state === "MENU") return "Enter  ·  Začni misijo   —   Priklopi vse tri baterije. Med nošenjem ni sprinta.";
-  if (w.state === "PAUSED") return "P  ·  Nadaljuj misijo";
-  if (w.state !== "PLAYING") return "R  ·  Ponovi misijo";
+  if (w.state==="MENU") return "Enter  ·  Začni pobeg skozi pet sektorjev";
+  if (w.state==="PAUSED") return "P  ·  Nadaljuj";
+  if (w.state==="TRANSITION") return "Sektor opravljen";
+  if (w.state==="UPGRADE") return "Pritisni 1, 2 ali 3 oziroma klikni izbrano kartico.";
+  if (w.state!=="PLAYING") return "R  ·  Začni znova v skladišču";
+  if (w.unlocked) return w.door<1 ? "Vrata se odpirajo …" : "Pojdi skozi izhod čisto do desnega roba  →";
+  if (w.level===4) {
+    if (w.boss && !w.bossDefeated) return w.boss.target ? "Umakni se iz rdečega kroga!" : "Premagaj Varuha. Izogni se napadu v krogu.";
+    return "Preživi do prihoda helikopterja. Ostani v gibanju!";
+  }
+  if (w.active) return "Ostani na napravi do konca zagona. Medtem lahko streljaš.";
+  if (w.level===3) return "Obnovi napajanje  ·  Stopi na označeni rele R"+(w.delivered+1)+" in pritisni E.";
+  if (w.level===2) return "Stopi na generator, pritisni E in ga brani 6 sekund.";
+  if (w.level===1) return "Zberi tri modre kartice  ·  Stopi na kartico in pritisni E.";
   if (w.carrying && aabbOverlap(w.player, EXIT)) return "Priklop poteka. Ostani v območju in se brani!";
   if (w.carrying) return "Baterijo nesi desno do izhoda  →  Sprint je izključen. Z E jo odložiš.";
   if (nearbyCell() >= 0) return "E  ·  Poberi baterijo";
-  if (w.noticeTime > 0) return w.notice;
+
   return "Stopi na rumeno baterijo in pritisni E.";
 }
 
@@ -147,8 +281,12 @@ function hud() {
   setText("time", Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0"));
   document.getElementById("time").style.color = seconds <= 15 ? "#ff8c8a" : white;
   setText("hp", w.player.hp + "/" + w.player.maxHp);
+  document.getElementById("health").max = w.player.maxHp;
   document.getElementById("health").value = w.player.hp;
-  setText("cells", w.delivered + " / " + CELLS.length);
+  setText("sector", "/ 0"+(w.level+1)+" · "+w.sector.name);
+  setText("best",w.best);
+  setText("objective",w.sector.task);
+  setText("cells", w.level===4 ? Math.max(0,Math.ceil(ARRIVAL-w.elapsed))+" s" : w.delivered+" / "+w.sector.targets.length);
   setText("wave", w.wave || "–");
   setText("score", w.score);
   setText("hint", hint());
@@ -181,11 +319,11 @@ function menu() {
   }
   box(0, 338, 960, 202, "#0c1c26");
   for (let x = 0; x < 960; x += 44) box(x, 338, 24, 4, "#345463");
-  label("SEKTOR  07     /     NOČNA IZMENA", 62, 94, 16, mint, "left");
+  label("PET SEKTORJEV     /     NOČNA IZMENA", 62, 94, 16, mint, "left");
   label("LAST ONE ALIVE", 58, 169, 55, white, "left");
   label("EVAKUACIJA", 58, 238, 65, gold, "left");
-  label("Vrata so brez elektrike. Za pobeg imaš dve minuti.", 62, 294, 19, white, "left");
-  const steps = ["Poberi baterijo z E", "Nesi jo do izhoda", "Brani priklop 3 s"];
+  label("Zberi tri baterije. Odpri vrata. Pridi do helikopterja.", 62, 294, 19, white, "left");
+  const steps = ["E · Poberi baterijo", "Brani priklop 3 s", "Pojdi skozi vrata"];
   steps.forEach((text, i) => {
     const x = 60 + i * 298;
     label("0" + (i + 1), x, 398, 18, gold, "left");
@@ -193,12 +331,12 @@ function menu() {
   });
   box(60, 433, 840, 1, "#28434e");
   const names = ["Okuženi", "Razparač", "Rogati velikan"];
-  const waves = [1, FAST_WAVE, STRONG_WAVE];
+
   Object.keys(KINDS).forEach((kind, i) => {
     const x = 60 + i * 298;
     drawMonster(ctx, { kind, x, y: 458, w: 54, phase: i, color: KINDS[kind].color }, 960);
     label(names[i], x + 72, 482, 18, KINDS[kind].color, "left");
-    label("Od " + waves[i] + ". vala", x + 72, 505, 14, "#afc8cf", "left");
+    label(["Skladišče","Laboratorij","Garaža"][i], x + 72, 505, 14, "#afc8cf", "left");
   });
 }
 
@@ -206,9 +344,9 @@ function overlay() {
   const paused = w.state === "PAUSED";
   const won = w.state === "WON";
   box(0, 0, w.W, w.H, "#071520e8");
-  label(paused ? "PREMOR" : won ? "VRATA ODPRTA" : "MISIJA NI USPELA", 480, 224, 46, paused || won ? mint : "#ff9288");
-  label(paused ? "Čas in svet mirujeta." : won ? "Uspelo ti je zapustiti sektor 07." : w.reason, 480, 277, 22, white);
-  label(w.delivered + " / 3    ·    " + w.score + " točk    ·    Val " + w.wave, 480, 337, 18, gold);
+  label(paused ? "PREMOR" : won ? "EVAKUACIJA USPEŠNA" : "MISIJA NI USPELA", 480, 224, 46, paused || won ? mint : "#ff9288");
+  label(paused ? "Čas in svet mirujeta." : won ? "Helikopter je vzletel. Vseh pet sektorjev je za tabo." : w.reason, 480, 277, 22, white);
+  label(w.sector.name + "    ·    " + w.score + " točk    ·    Val " + w.wave, 480, 337, 18, gold);
 }
 
 export function draw() {
@@ -218,5 +356,15 @@ export function draw() {
   drawExit();
   drawItems();
   drawCharacters();
-  if (w.state !== "PLAYING") overlay();
+  if (w.level===3 && !w.unlocked) dark();
+  if (w.level===4) bossWarning();
+  if (w.state==="UPGRADE") return upgradeScreen();
+  if (w.state==="PAUSED" || w.state==="WON" || w.state==="GAME_OVER") overlay();
+  if (w.fade>0 && (w.state==="PLAYING" || w.state==="TRANSITION")) {
+    ctx.save();
+    ctx.globalAlpha = w.fade/.65;
+    box(0,0,w.W,w.H,"#06111c");
+    label(w.sector.name,480,275,32,white);
+    ctx.restore();
+  }
 }

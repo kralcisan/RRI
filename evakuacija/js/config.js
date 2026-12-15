@@ -40,3 +40,26 @@ export const CELLS = [
   { x: 76, y: 448 },
   { x: 796, y: 70 },
 ];
+
+export const ARRIVAL = 90;
+export const BOSS_TIME = 45;
+export const BOSS_HP = 65;
+export const DOOR_TIME = 1.1;
+
+function wall(x, y, w, h) { return {x, y, w, h}; }
+
+export const sectors = [
+  { name: "Skladišče", task: "Baterije", music: "night", floor: "#132532", accent: "#6ef5d0",
+    walls: [...walls], targets: CELLS, seconds: CONNECT_TIME },
+  { name: "Laboratorij", task: "Kartice", music: "lab", floor: "#102e33", accent: "#70e4ff",
+    walls: [wall(200,88,210,48),wall(542,120,56,118),wall(230,325,60,146),wall(530,380,230,48)],
+    targets: [{x:88,y:398},{x:468,y:70},{x:750,y:192}], seconds: 0 },
+  { name: "Podzemna garaža", task: "Generatorji", music: "garage", floor: "#29252b", accent: "#ffb35a",
+    walls: [wall(250,110,65,112),wall(250,334,65,110),wall(625,110,65,112),wall(625,334,65,110)],
+    targets: [{x:100,y:112},{x:455,y:407},{x:763,y:110}], seconds: 6 },
+  { name: "Elektrarna", task: "Releji", music: "grid", floor: "#23203a", accent: "#d0a6ff",
+    walls: [wall(184,157,184,50),wall(562,132,180,51),wall(365,348,63,124),wall(586,340,155,48)],
+    targets: [{x:72,y:71},{x:778,y:417},{x:70,y:421},{x:767,y:62}], seconds: 6 },
+  { name: "Evakuacijska ploščad", task: "Prihod", music: "rescue", floor: "#302034", accent: "#ff9782",
+    walls: [wall(185,114,122,42),wall(635,391,122,42)], targets: [], seconds: 0 },
+];

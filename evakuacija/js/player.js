@@ -1,3 +1,4 @@
+import { has } from "./upgrades.js";
 import { moveWithWalls, aabbOverlap, hitsWall } from "./collision.js";
 import { world } from "./world.js";
 import { EXIT, SPRINT_MULTIPLIER, CONTACT_DAMAGE, HURT_COOLDOWN, HEAL_AMOUNT } from "./config.js";
@@ -39,11 +40,11 @@ export function resetPlayer() {
 export function hurtPlayer() {
   const p = world.player;
   if (p.hurtTimer > 0) return;
-  p.hp = Math.max(0, p.hp - CONTACT_DAMAGE);
+  p.hp = Math.max(0, p.hp - (CONTACT_DAMAGE - (has("armor") ? 2 : 0)));
   p.hurtTimer = HURT_COOLDOWN;
   if (p.hp === 0) {
     world.reason = "Zmanjkalo je zdravja";
-    world.state = "GAME_OVER";
+
   }
 }
 
@@ -54,7 +55,7 @@ export function placePack() {
     for (let y = 70; y < world.H - 70; y += 50) {
       const box = { x, y, w: 20, h: 20 };
       if (hitsWall(box) || aabbOverlap(box, world.player)) continue;
-      if (world.cells.some(cell => Math.hypot(cell.x - x, cell.y - y) < 60)) continue;
+      if (world.cells.some(cell => Math.hypot(cell.x - x, cell.y - y) < 60 || aabbOverlap(cell, box))) continue;
       if (!aabbOverlap(box, EXIT)) spots.push(box);
     }
   }

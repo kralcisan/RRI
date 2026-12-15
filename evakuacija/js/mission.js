@@ -1,56 +1,99 @@
 import { burst, reward } from "./effects.js";
 import { play } from "./audio.js";
-import { world } from "./world.js";
-import { CELLS, EXIT, CONNECT_TIME, DELIVERY_POINTS, TIME_LIMIT } from "./config.js";
+import { world as w } from "./world.js";
+import { sectors, walls, EXIT, DELIVERY_POINTS, TIME_LIMIT, ARRIVAL, DOOR_TIME } from "./config.js";
 import { aabbOverlap } from "./collision.js";
 
-export function resetMission() {
-  world.cells = CELLS.map(pos => ({ ...pos, w: 28, h: 28 }));
-  world.carrying = false;
-  world.delivered = 0;
-  world.charge = 0;
-  world.remaining = TIME_LIMIT;
-  world.reason = "";
-  world.notice = "";
-  world.noticeTime = 0;
+export function resetMission(index = 0) {
+  w.level = index;
+  w.sector = sectors[index];
+  // Ohranimo isti seznam za izris in trke, zamenjamo le ovire.
+  walls.splice(0, walls.length, ...w.sector.walls);
+  const size = index < 2 ? 28 : 64;
+  w.cells = w.sector.targets.map((pos, i) => ({ ...pos, w:size, h:size, number:i+1 }));
+  w.carrying = false;
+  w.delivered = 0;
+  w.charge = 0;
+  w.door = 0;
+  w.unlocked = false;
+  w.active = null;
+  w.remaining = index === 4 ? 150 : TIME_LIMIT;
+  w.elapsed = 0;
+  w.boss = null;
+  w.bossDefeated = false;
+  w.reinforce = 12;
+  w.reason = "";
+  w.notice = "";
+  w.noticeTime = 0;
 }
 
 export function nearbyCell() {
-  return world.cells.findIndex(cell => aabbOverlap(world.player, cell));
+  return w.cells.findIndex(cell => aabbOverlap(w.player, cell));
+}
+
+function completeTarget(x, y) {
+  w.delivered++;
+  w.score += DELIVERY_POINTS;
+  burst(x, y, "#71ffcf", 28, 180);
+  reward(x, y, "+" + DELIVERY_POINTS, "#71ffcf");
+  w.charge = 0;
+  w.active = null;
+  if (w.delivered === w.sector.targets.length) unlock();
+  else play("connect");
+}
+
+function unlock() {
+  w.unlocked = true;
+  play("alarm");
 }
 
 export function interact() {
-  if (world.state !== "PLAYING") return;
-  if (world.carrying) {
-    // Manjši predmet ostane znotraj prostega pravokotnika igralca.
-    const { x, y } = world.player;
-    world.cells.push({ x: x + 2, y: y + 2, w: 28, h: 28 });
-    world.carrying = false;
-    world.charge = 0;
+  if (w.state !== "PLAYING" || w.unlocked) return;
+  if (w.carrying) {
+    w.cells.push({ x:w.player.x+2, y:w.player.y+2, w:28, h:28 });
+    w.carrying = false;
+    w.charge = 0;
     return;
   }
   const i = nearbyCell();
   if (i < 0) return;
-  world.cells.splice(i, 1);
-  world.carrying = true;
-  play("pickup");
+  const item = w.cells[i];
+  if (w.level === 0) {
+    w.cells.splice(i, 1);
+    w.carrying = true;
+    play("pickup");
+  } else if (w.level === 1) {
+    w.cells.splice(i, 1);
+    completeTarget(item.x, item.y);
+  } else if (w.level === 2 || (w.level === 3 && i === 0)) {
+    if (!w.active) play("pickup");
+    w.active = item;
+  }
 }
 
 export function updateDelivery(dt) {
-  if (!world.carrying || !aabbOverlap(world.player, EXIT)) {
-    world.charge = 0;
+  if (w.unlocked) {
+    w.door = Math.min(1, w.door + dt / DOOR_TIME);
     return;
   }
-  world.charge += dt;
-  if (world.charge + 1e-9 < CONNECT_TIME) return;
-  world.delivered++;
-  burst(895, 270, "#71ffcf", 28, 180);
-  reward(895, 230, "+" + DELIVERY_POINTS, "#71ffcf");
-  world.score += DELIVERY_POINTS;
-  world.carrying = false;
-  world.charge = 0;
-  world.notice = "Priklop uspešen  ·  +" + DELIVERY_POINTS;
-  world.noticeTime = 1.4;
-  if (world.delivered === CELLS.length) world.state = "WON";
-  play(world.state === "WON" ? "won" : "connect");
+  if (w.level === 4) {
+    if (w.elapsed >= ARRIVAL && w.bossDefeated) unlock();
+    return;
+  }
+  const target = w.carrying ? EXIT : w.active;
+  if (!target || !aabbOverlap(w.player, target)) {
+    w.charge = 0;
+    w.active = null;
+    return;
+  }
+  w.charge += dt;
+  if (w.charge + 1e-9 < w.sector.seconds) return;
+  if (w.active) w.cells.splice(w.cells.indexOf(w.active), 1);
+  w.carrying = false;
+  completeTarget(target.x + target.w/2, target.y + target.h/2);
+}
+
+export function atExit() {
+  return w.door >= 1 && w.player.x + w.player.w >= w.W - 3 &&
+    w.player.y >= EXIT.y && w.player.y + w.player.h <= EXIT.y + EXIT.h;
 }

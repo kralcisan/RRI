@@ -1,3 +1,7 @@
+import { BOSS_HP, BOSS_TIME } from "./config.js";
+import { play } from "./audio.js";
+import { hurtPlayer } from "./player.js";
+import { burst, fx } from "./effects.js";
 import { FAST_WAVE, STRONG_WAVE, FIRST_WAVE, WAVE_GROWTH, KINDS } from "./config.js";
 import { hitsWall, moveWithWalls } from "./collision.js";
 import { world } from "./world.js";
@@ -29,16 +33,21 @@ export function spawnWave(n) {
   world.wave = n;
   world.enemies = [];
   const spots = edgeSpots();
-  const count = FIRST_WAVE + WAVE_GROWTH * (n - 1);
+  addGroup(Math.min(16, FIRST_WAVE + WAVE_GROWTH * (n - 1) + world.level), spots);
+  placePack();
+}
+
+function addGroup(count, spots) {
+  const n = world.wave;
   for (let i = 0; i < count; i++) {
     let kind = "walker";
-    if (n >= FAST_WAVE && i % 4 === 1) kind = "runner";
-    if (n >= STRONG_WAVE && i % 10 === 0) kind = "strong";
+    if ((world.level >= 1 || n >= FAST_WAVE) && i % 4 === 1) kind = "runner";
+    if ((world.level >= 2 || n >= STRONG_WAVE) && i % 10 === 0) kind = "strong";
     const spec = KINDS[kind];
     const spot = spots[(i + n - 1) % spots.length];
     world.enemies.push({ ...spot, ...spec, kind, phase: i * 1.7, maxHp: spec.hp, flash: 0 });
+    if (world.level > 0) world.enemies[world.enemies.length-1].speed += 4 * world.level;
   }
-  placePack();
 }
 
 export function updateEnemy(e, dt) {
@@ -58,4 +67,42 @@ export function updateEnemy(e, dt) {
   moveWithWalls(e, dx * step, dy * step);
   e.phase += Math.hypot(e.x-oldX, e.y-oldY) * .14;
   e.flash = Math.max(0, e.flash - dt);
+}
+
+// Na ploščadi pridejo okrepitve tudi, če je en zombi ostal za oviro.
+export function updateFinale(dt) {
+  const w = world;
+  if (w.level !== 4 || w.unlocked) return;
+  w.reinforce -= dt;
+  if (w.reinforce <= 0) {
+    w.wave++;
+    addGroup(Math.min(4, 13 - w.enemies.length), edgeSpots());
+    placePack();
+    w.reinforce = 12;
+  }
+  if (!w.boss && w.elapsed >= BOSS_TIME) {
+    w.boss = {
+      x:w.player.x > 480 ? 35 : 835, y:234, w:72, h:72, kind:"boss",
+      color:"#ff566c", speed:68, phase:0, flash:0, hp:BOSS_HP, maxHp:BOSS_HP,
+      cooldown:3, target:null
+    };
+    w.enemies.push(w.boss);
+    play("alarm");
+  }
+  const boss = w.boss;
+  if (!boss || w.bossDefeated) return;
+  boss.cooldown -= dt;
+  if (boss.cooldown <= 1.4 && !boss.target) {
+    boss.target = { x:w.player.x+16, y:w.player.y+16 };
+  }
+  if (boss.cooldown <= 0) {
+    const {x,y} = boss.target;
+    burst(x,y,"#ff586f",32,240);
+    if (Math.hypot(w.player.x+16-x, w.player.y+16-y) <= 68 && w.player.hurtTimer <= 0) {
+      hurtPlayer();
+      fx.hurt = .32;
+    }
+    boss.target = null;
+    boss.cooldown = boss.hp < BOSS_HP/2 ? 3.5 : 5;
+  }
 }

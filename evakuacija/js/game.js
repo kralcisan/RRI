@@ -1,84 +1,147 @@
+import { EXIT } from "./config.js";
 import { resetEffects, updateEffects, fx, burst, reward } from "./effects.js";
 import { play, stopSounds, startMusic, syncMusic } from "./audio.js";
-import { resetMission, updateDelivery } from "./mission.js";
-import { spawnWave, updateEnemy } from "./enemies.js";
+import { resetMission, updateDelivery, atExit } from "./mission.js";
+import { spawnWave, updateEnemy, updateFinale } from "./enemies.js";
 import { aabbOverlap } from "./collision.js";
 import { shoot, updateBullets } from "./bullets.js";
-// Uporabljam delta time v sekundah.
-// Največji dovoljeni dt = 0.05 s (50 ms).
-// Omejitev preprečuje velike preskoke po premoru.
-
 import { bindControls, clearInput } from "./input.js";
-import { world } from "./world.js";
+import { world as w } from "./world.js";
 import { updatePlayer, resetPlayer, collectPack, hurtPlayer } from "./player.js";
 import { draw } from "./render.js";
+import { has, resetPerks, offerPerks, applyPerk } from "./upgrades.js";
 
 let lastTime = null;
+const recordKey = location.search === "?test" ? "loa.test.best" : "loa.campaign.best";
+try { w.best = Number(localStorage.getItem(recordKey)) || 0; }
+catch { w.best = 0; }
 
-// Nova seja ne potrebuje nove zanke.
-export function resetGame() {
+function saveRecord() {
+  if (w.score <= w.best) return;
+  w.best = w.score;
+  try { localStorage.setItem(recordKey, String(w.best)); }
+  catch { /* Zasebni način lahko omeji shrambo. */ }
+}
+
+function enterSector(index) {
   clearInput();
   stopSounds();
-  resetPlayer();
   resetEffects();
-  resetMission();
-  world.pack = null;
-  world.score = 0;
+  resetMission(index);
+  const p = w.player;
+  p.x = index === 0 ? 464 : 48;
+  p.y = 254;
+  p.hurtTimer = 0;
+  w.pack = null;
+  w.bullets = [];
+  w.shotTimer = 0;
   spawnWave(1);
-  world.bullets = [];
-  world.shotTimer = 0;
-  world.state = "PLAYING";
+  w.state = "PLAYING";
+  w.fade = index === 0 ? 0 : .65;
   startMusic();
   lastTime = null;
 }
-resetMission();
-bindControls(resetGame);
 
-export function update(dt) {
-  if (world.state !== "PLAYING") return;
-  updateEffects(dt);
-  world.remaining = Math.max(0, world.remaining - dt);
-  world.noticeTime = Math.max(0, world.noticeTime - dt);
-  if (world.remaining < 1e-9) {
-    world.remaining = 0;
-    world.reason = "Čas je potekel";
-    world.state = "GAME_OVER";
-    syncMusic();
-    play("lost");
-    return;
-  }
-  updatePlayer(dt);
-  world.shotTimer = Math.max(0, world.shotTimer - dt);
-  if (world.mouse.down || world.mouse.clicked) shoot();
-  world.mouse.clicked = false;
-  updateBullets(dt);
-  const before = world.player.hp;
+export function resetGame() {
+  resetPerks();
+  resetPlayer();
+  w.score = 0;
+  enterSector(0);
+}
+
+function choose(index) {
+  if (w.state !== "UPGRADE" || !applyPerk(index)) return;
+  const p = w.player;
+  p.hp = Math.min(p.maxHp, p.hp + 10);
+  enterSector(w.level + 1);
+}
+
+function finish(state) {
+  w.state = state;
+  clearInput();
+  syncMusic();
+  saveRecord();
+  play(state === "WON" ? "won" : "lost");
+}
+
+function updateHealth(dt) {
+  const p = w.player;
+  const before = p.hp;
   collectPack();
-  if (world.player.hp > before) {
-    const p = world.player;
+  if (has("regen")) {
+    w.regenTime += dt;
+    if (w.regenTime >= 10) {
+      p.hp = Math.min(p.maxHp, p.hp+1);
+      w.regenTime -= 10;
+    }
+  }
+  if (p.hp > before) {
     burst(p.x+16, p.y+16, "#71ffb4", 15, 90);
     reward(p.x+16, p.y, "+" + (p.hp-before) + " HP", "#71ffb4");
   }
-  for (const enemy of world.enemies) {
+}
+
+function updateOpponents(dt) {
+  updateFinale(dt);
+  for (const enemy of w.enemies) {
+    if (w.player.hp <= 0) return;
     updateEnemy(enemy, dt);
-    if (aabbOverlap(enemy, world.player) && world.player.hurtTimer <= 0) {
+    if (aabbOverlap(enemy, w.player) && w.player.hurtTimer <= 0) {
       hurtPlayer();
       fx.hurt = .32;
     }
-    if (world.state === "GAME_OVER") {
-      syncMusic();
-      play("lost");
-      return;
-    }
   }
-  updateDelivery(dt);
-  if (world.state === "WON") {
-    syncMusic();
+}
+
+export function update(dt) {
+  if (w.state === "TRANSITION") {
+    w.fade = Math.min(.65, w.fade + dt);
+    if (w.fade >= .65) {
+      offerPerks();
+      w.state = "UPGRADE";
+    }
     return;
   }
-  // Ko odstranimo zadnjega zombija, takoj začnemo naslednji val.
-  if (world.enemies.length === 0) spawnWave(world.wave + 1);
+  if (w.state !== "PLAYING") return;
+  w.fade = Math.max(0, w.fade - dt);
+  updateEffects(dt);
+  w.elapsed += dt;
+  w.remaining = Math.max(0, w.remaining - dt);
+  if (w.remaining < 1e-9) {
+    w.remaining = 0;
+    w.reason = "Čas je potekel";
+    finish("GAME_OVER");
+    return;
+  }
+  updatePlayer(dt);
+  // Zaprta vrata ohranijo prostor za dejanski korak skozi izhod.
+  if (w.door < 1 && w.player.y >= EXIT.y && w.player.y + w.player.h <= EXIT.y + EXIT.h) {
+    w.player.x = Math.min(w.player.x, w.W - w.player.w - 24);
+  }
+  w.shotTimer = Math.max(0, w.shotTimer - dt);
+  if (w.mouse.down || w.mouse.clicked) shoot();
+  w.mouse.clicked = false;
+  updateBullets(dt);
+  updateHealth(dt);
+  updateOpponents(dt);
+  if (w.player.hp <= 0) return finish("GAME_OVER");
+  updateDelivery(dt);
+  saveRecord();
+  if (atExit()) {
+    if (w.level === 4) return finish("WON");
+    w.state = "TRANSITION";
+    w.fade = 0;
+    clearInput();
+    stopSounds();
+    return;
+  }
+  if (w.level !== 4 && !w.unlocked && !w.enemies.length) spawnWave(w.wave + 1);
 }
+
+resetMission();
+resetPerks();
+w.fade = 0;
+bindControls(resetGame, choose);
 
 function loop(timestamp) {
   // Ob prvi sličici začnemo brez časovnega preskoka.
