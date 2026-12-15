@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">
+<title>RRI · 3 minute</title>
+<pre></pre><iframe src="../starter/" width="1100" height="750"></iframe>
+<script>
+window.onload=()=>{
+  const doc=document.querySelector("iframe").contentDocument;
+  const script=doc.createElement("script");
+  script.type="module";
+  script.src="../tests/live.js";
+  doc.body.appendChild(script);
+};
+</script>

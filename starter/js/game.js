@@ -1,17 +1,46 @@
+import { spawnWave, updateEnemy } from "./enemies.js";
+import { aabbOverlap } from "./collision.js";
+import { shoot, updateBullets } from "./bullets.js";
 // Uporabljam delta time v sekundah.
 // Največji dovoljeni dt = 0.05 s (50 ms).
 // Omejitev preprečuje velike preskoke po premoru.
 
-
-import "./input.js";
-import { updatePlayer } from "./player.js";
+import { bindControls, clearInput } from "./input.js";
+import { world } from "./world.js";
+import { updatePlayer, resetPlayer, collectPack, hurtPlayer } from "./player.js";
 import { draw } from "./render.js";
 
 let lastTime = null;
 
-// Posodabljanje logike igre.
-function update(dt) {
- updatePlayer(dt);
+// Nova seja ne potrebuje nove zanke.
+export function resetGame() {
+  clearInput();
+  resetPlayer();
+  world.pack = null;
+  world.score = 0;
+  spawnWave(1);
+  world.bullets = [];
+  world.shotTimer = 0;
+  world.state = "PLAYING";
+  lastTime = null;
+}
+bindControls(resetGame);
+
+export function update(dt) {
+  if (world.state !== "PLAYING") return;
+  updatePlayer(dt);
+  world.shotTimer = Math.max(0, world.shotTimer - dt);
+  if (world.mouse.down || world.mouse.clicked) shoot();
+  world.mouse.clicked = false;
+  updateBullets(dt);
+  collectPack();
+  for (const enemy of world.enemies) {
+    updateEnemy(enemy, dt);
+    if (aabbOverlap(enemy, world.player)) hurtPlayer();
+    if (world.state === "GAME_OVER") return;
+  }
+  // Ko odstranimo zadnjega zombija, takoj začnemo naslednji val.
+  if (world.enemies.length === 0) spawnWave(world.wave + 1);
 }
 
 function loop(timestamp) {

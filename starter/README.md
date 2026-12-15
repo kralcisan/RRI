@@ -1,59 +1,32 @@
-# Top-down Zombie Survival — P16, teden 2
+# Last One Alive · LAB08
 
-Osnova igre v HTML Canvas in JavaScriptu.
-Trenutno omogoča premikanje igralca po platnu in sprint.
+Nik Kralj · RRI · skupna osnova
 
-## Zagon
+Preživi čim več valov. Začneš s 30 HP in petimi zombiji. Vsak premagani zombi prinese 10 točk, naslednji val doda dva nasprotnika. Hiter rumeni zombi se pojavi od tretjega vala, počasnejši vijolični od šestega. Če se sovražnik ustavi za zidom, se premakni v prehod.
 
-V terminalu se premakni v mapo `starter`:
+## Zagon v PowerShellu
 
-    cd "D:\velenje\2. letnik\RRI\RRI\starter"
+    Set-Location 'D:\velenje\2. letnik\RRI\RRI'
+    python -m http.server 8080 --bind 127.0.0.1
 
-Zaženi lokalni strežnik:
+Odpri [igro](http://127.0.0.1:8080/starter/). Pri razpakirani kopiji začni v mapi, kjer so starter, docs in tests. Če uporabljaš zaganjalnik Python, deluje tudi ukaz py namesto python. Strežnik ustaviš s Ctrl+C. Dvoklik HTML lahko blokira module.
 
-    python -m http.server 8080
-
-V brskalniku odpri http://localhost:8080.
-
-Strežnik mora med igranjem ostati zagnan.
-Igro zaganjamo prek strežnika, ker uporablja JavaScript module.
-
-## Kontrole
-
-| Tipke | Dejanje |
+| Vhod | Dejanje |
 |---|---|
-| W ali puščica gor | Premik navzgor |
-| S ali puščica dol | Premik navzdol |
-| A ali puščica levo | Premik levo |
-| D ali puščica desno | Premik desno |
-| Shift + smer | Sprint |
+| Enter | Začni |
+| WASD ali puščice | Gibanje z 320 px/s |
+| Shift + smer | Neomejen sprint s 640 px/s |
+| Levi klik ali držanje | Strel proti kazalcu, premor 0,2 s |
+| Stik s paketom s križcem | +5 HP do 30, poln paket ostane na tleh pri polnem HP |
+| P | Premor ali nadaljevanje, tudi po izgubi fokusa |
+| R | Po porazu začni znova |
 
-Osnovna hitrost je 320 px/s.
-Sprint ima množilnik 2,0 in hitrost 640 px/s.
-Diagonalni premik je normaliziran, igralec pa ostane znotraj platna.
+## Koda in preizkus
 
-## Novosti v 2. tednu
+Uporabljam delta time v sekundah, max dt = 0,05 s. Aktivna zanka je v js/game.js. Stari game.js v tej mapi je ohranjen zapis prvega tedna. [GDD](../docs/moj-GDD.md) opisuje vseh devet modulov. [Hitri preizkus](http://127.0.0.1:8080/tests/check.html) izpiše LAB01–08 PASS in DONE ali prvo napako. [Triminutni preizkus](http://127.0.0.1:8080/tests/live.html) pusti v ospredju. Oba tečeta ločeno od tvoje igre.
 
-- Koda je razdeljena v šest JavaScript modulov.
-- Hitrost in množilnik sprinta sta določena v konfiguraciji.
-- Dodano je upravljanje s puščicami.
-- Dodan je sprint ob držanju tipke Shift.
+Sledenje ne išče poti. Zombiji se lahko ustavijo ob zidu ali prekrijejo. Pri zelo velikem valu se izhodišča ponavljajo. Ni shranjevanja, zvoka ali upravljanja na dotik.
 
-## Struktura kode
+Izhodišče so predmetna gradiva in Nikova različica tretjega tedna. AI je povezal obstoječe module, dopolnil logiko in pripravil teste ter dokumentacijo. Osebne spremembe in razlage so označene v oddaje/teden_*/lab0*.md. Grafiko riše Canvas brez uvoženih datotek.
 
-| Datoteka | Namen |
-|---|---|
-| js/config.js | Hitrost igralca in množilnik sprinta |
-| js/world.js | Skupni podatki: platno, igralec in tipke |
-| js/input.js | Beleženje pritiskov in spustov tipk |
-| js/player.js | Premikanje, sprint in omejitev na platno |
-| js/render.js | Risanje ozadja in igralca |
-| js/game.js | Glavna zanka in izračun dt |
-
-## Dokumentacija
-
-- [Game Design Document](../docs/moj-GDD.md)
-
-## Avtor
-
-Nik Kralj
+[Preizkus zavihka](http://127.0.0.1:8080/tests/visibility.html) zahteva, da za približno 10 s preklopiš na drug zavihek in se vrneš. Rezultat mora pokazati PAUSED in nespremenjen x. Hitri test uporablja nadzorovane časovne korake in vključuje tudi samodejno igro do sedmega vala. Triminutni test uporablja dejanski requestAnimationFrame.

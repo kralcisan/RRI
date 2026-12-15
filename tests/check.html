@@ -1,0 +1,17 @@
+<!doctype html><link rel="icon" href="data:,"><meta charset="utf-8"><title>RRI QA</title>
+<pre id="result"></pre><iframe src="../starter/" width="1100" height="750"></iframe>
+<script>
+window.report = message => {
+  document.querySelector("pre").textContent += message + "\n";
+  console.warn(message);
+};
+window.onload = async () => {
+  const win = document.querySelector("iframe").contentWindow;
+  win.requestAnimationFrame = f => win.frame = f;
+  await new Promise(resolve => setTimeout(resolve, 120));
+  const script=win.document.createElement('script');
+  script.type='module';
+  script.src='../tests/check.js';
+  win.document.body.appendChild(script);
+};
+</script>

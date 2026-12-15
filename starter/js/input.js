@@ -4,7 +4,7 @@ import { world } from "./world.js";
 window.addEventListener("keydown", (e) => {
   const k = e.key.toLowerCase();
 
-  if (k in world.keys) {
+  if (world.state === "PLAYING" && k in world.keys) {
     world.keys[k] = true;
     e.preventDefault();
   }
@@ -14,7 +14,51 @@ window.addEventListener("keydown", (e) => {
 window.addEventListener("keyup", (e) => {
   const k = e.key.toLowerCase();
 
-  if (k in world.keys) {
+  if (world.state === "PLAYING" && k in world.keys) {
     world.keys[k] = false;
   }
+});
+export function clearInput() {
+  Object.assign(world.mouse, { down: false, clicked: false, visible: false, x: 0, y: 0 });
+  for (const key in world.keys) world.keys[key] = false;
+}
+function pause() {
+  clearInput();
+  if (world.state === "PLAYING") world.state = "PAUSED";
+}
+
+export function bindControls(resetGame) {
+  window.addEventListener("blur", pause);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) pause();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.repeat) return;
+    const k = e.key.toLowerCase();
+    if (k === "enter" && world.state === "MENU") resetGame();
+    if (k === "r" && world.state === "GAME_OVER") resetGame();
+    if (k === "p") {
+      if (world.state === "PLAYING") pause();
+      else if (world.state === "PAUSED") world.state = "PLAYING";
+    }
+  });
+}
+
+function mouseOnCanvas(e) {
+  const rect = world.canvas.getBoundingClientRect();
+  world.mouse.x = (e.clientX - rect.left) * world.W / rect.width;
+  world.mouse.y = (e.clientY - rect.top) * world.H / rect.height;
+  world.mouse.visible = true;
+}
+
+world.canvas.addEventListener("mousemove", mouseOnCanvas);
+world.canvas.addEventListener("mouseleave", () => { world.mouse.visible = false; });
+world.canvas.addEventListener("mousedown", (e) => {
+  if (e.button !== 0 || world.state !== "PLAYING") return;
+  mouseOnCanvas(e);
+  world.mouse.down = true;
+  world.mouse.clicked = true; // Ujamemo tudi kratek klik med slikama.
+});
+window.addEventListener("mouseup", (e) => {
+  if (e.button === 0) world.mouse.down = false;
 });

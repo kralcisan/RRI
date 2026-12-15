@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>RRI · preklop zavihka</title>
+<p>Po zagonu zamenjaj zavihek za 10 sekund in se vrni.</p>
+<iframe src="../starter/" width="1100" height="750"></iframe>
+<script>
+window.onload=()=>{
+  const doc=document.querySelector("iframe").contentDocument;
+  const script=doc.createElement("script");
+  script.type="module";
+  script.src="../tests/visibility.js";
+  doc.body.appendChild(script);
+};
+</script>

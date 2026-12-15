@@ -1,17 +1,19 @@
+import { moveWithWalls, aabbOverlap, hitsWall } from "./collision.js";
 import { world } from "./world.js";
-import { SPRINT_MULTIPLIER } from "./config.js";
+import { SPRINT_MULTIPLIER, CONTACT_DAMAGE, HURT_COOLDOWN, HEAL_AMOUNT } from "./config.js";
 
 export function updatePlayer(dt) {
-  const { player, keys, W, H } = world;
+  const { player, keys } = world;
+  player.hurtTimer = Math.max(0, player.hurtTimer - dt);
 
   let dx = 0;
   let dy = 0;
 
   // Smer premikanja glede na pritisnjene tipke.
-if (keys.w || keys.arrowup) dy -= 1;
-if (keys.s || keys.arrowdown) dy += 1;
-if (keys.a || keys.arrowleft) dx -= 1;
-if (keys.d || keys.arrowright) dx += 1;
+  if (keys.w || keys.arrowup) dy -= 1;
+  if (keys.s || keys.arrowdown) dy += 1;
+  if (keys.a || keys.arrowleft) dx -= 1;
+  if (keys.d || keys.arrowright) dx += 1;
 
   // Normalizacija zagotovi enako hitrost tudi po diagonali.
   if (dx !== 0 || dy !== 0) {
@@ -20,13 +22,44 @@ if (keys.d || keys.arrowright) dx += 1;
     dy /= len;
   }
 
- // Ob držanju Shifta uporabimo večjo hitrost.
-const speed = player.speed * (keys.shift ? SPRINT_MULTIPLIER : 1);
+  // Ob držanju Shifta uporabimo večjo hitrost.
+  const speed = player.speed * (keys.shift ? SPRINT_MULTIPLIER : 1);
 
-player.x += dx * speed * dt;
-player.y += dy * speed * dt;
+  moveWithWalls(player, dx * speed * dt, dy * speed * dt);
+}
 
-  // Celoten igralec mora ostati znotraj platna.
-  player.x = Math.max(0, Math.min(W - player.w, player.x));
-  player.y = Math.max(0, Math.min(H - player.h, player.y));
+export function resetPlayer() {
+  const p = world.player;
+  p.x = (world.W - p.w) / 2;
+  p.y = (world.H - p.h) / 2;
+  p.hp = p.maxHp;
+  p.hurtTimer = 0;
+}
+
+export function hurtPlayer() {
+  const p = world.player;
+  if (p.hurtTimer > 0) return;
+  p.hp = Math.max(0, p.hp - CONTACT_DAMAGE);
+  p.hurtTimer = HURT_COOLDOWN;
+  if (p.hp === 0) world.state = "GAME_OVER";
+}
+
+export function placePack() {
+  if (world.pack) return;
+  const spots = [];
+  for (let x = 70; x < world.W - 70; x += 50) {
+    for (let y = 70; y < world.H - 70; y += 50) {
+      const box = { x, y, w: 20, h: 20 };
+      if (!hitsWall(box) && !aabbOverlap(box, world.player)) spots.push(box);
+    }
+  }
+  world.pack = spots[Math.floor(Math.random() * spots.length)];
+}
+
+export function collectPack() {
+  const p = world.player;
+  if (world.pack && p.hp < p.maxHp && aabbOverlap(p, world.pack)) {
+    p.hp = Math.min(p.maxHp, p.hp + HEAL_AMOUNT);
+    world.pack = null;
+  }
 }

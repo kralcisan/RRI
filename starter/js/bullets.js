@@ -1,11 +1,12 @@
 /**
  * Streljanje (teden 5). Krogla je pravokotnik, smer je enotski vektor.
  */
-import { BULLET_COOLDOWN, BULLET_SIZE, BULLET_SPEED } from "./config.js";
+import { POINTS_PER_KILL, BULLET_COOLDOWN, BULLET_SIZE, BULLET_SPEED } from "./config.js";
 import { aabbOverlap, hitsWall } from "./collision.js";
 import { world } from "./world.js";
 
 export function shoot() {
+  if (world.shotTimer > 1e-9) return;
   const player = world.player;
   const cx = player.x + player.w / 2;
   const cy = player.y + player.h / 2;
@@ -29,7 +30,6 @@ export function shoot() {
 
 export function updateBullets(dt) {
   const bullets = world.bullets;
-  const enemies = world.enemies;
 
   for (let i = bullets.length - 1; i >= 0; i--) {
     const b = bullets[i];
@@ -42,15 +42,15 @@ export function updateBullets(dt) {
       continue;
     }
 
-    for (let j = enemies.length - 1; j >= 0; j--) {
-      if (!aabbOverlap(b, enemies[j])) continue;
-      enemies[j].hp -= 1;
-      if (enemies[j].hp <= 0) {
-        world.score += enemies[j].points;
-        enemies.splice(j, 1);
-      }
-      bullets.splice(i, 1);
-      break;
+    const j = world.enemies.findIndex(e => aabbOverlap(b, e));
+    if (j === -1) continue;
+    const enemy = world.enemies[j];
+    enemy.hp--;
+    enemy.flash = 0.14;
+    if (enemy.hp === 0) {
+      world.score += POINTS_PER_KILL;
+      world.enemies.splice(j, 1);
     }
+    bullets.splice(i, 1);
   }
 }

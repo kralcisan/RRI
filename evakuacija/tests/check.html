@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><title>Evakuacija · QA</title>
+<link rel="icon" href="data:,">
+<pre></pre><iframe src="../" width="1000" height="800"></iframe>
+<script>
+window.report = text => {
+  document.querySelector("pre").textContent += text+"\n";
+  console.warn(text);
+};
+window.onload = async () => {
+  const win = document.querySelector("iframe").contentWindow;
+  win.requestAnimationFrame = f => win.frame = f;
+  await new Promise(resolve=>setTimeout(resolve,150));
+  const script=win.document.createElement("script");
+  script.type="module";
+  script.src="tests/check.js";
+  win.document.body.appendChild(script);
+};
+</script>

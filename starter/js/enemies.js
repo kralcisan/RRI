@@ -1,60 +1,44 @@
-/**
- * Sovražniki (tedna 7 in 8): val, ko je arena prazna, in seek.
- */
-import { HURT_COOLDOWN, KINDS } from "./config.js";
-import { aabbOverlap, hitsWall, moveWithWalls } from "./collision.js";
+import { FAST_WAVE, STRONG_WAVE, FIRST_WAVE, WAVE_GROWTH, KINDS } from "./config.js";
+import { hitsWall, moveWithWalls } from "./collision.js";
 import { world } from "./world.js";
+import { placePack } from "./player.js";
 
-function spawnEnemy(kind, index) {
-  const spec = KINDS[kind];
-  const spots = [
-    [20, 20],
-    [world.W - spec.w - 20, 20],
-    [20, world.H - spec.h - 20],
-    [world.W - spec.w - 20, world.H - spec.h - 20],
-    [world.W / 2 - spec.w / 2, 20],
-    [20, world.H / 2 - spec.h / 2],
-    [world.W - spec.w - 20, world.H / 2 - spec.h / 2],
-  ];
-
-  const player = world.player;
-  let x = spots[0][0];
-  let y = spots[0][1];
-  for (let n = 0; n < spots.length; n++) {
-    const spot = spots[(index + n) % spots.length];
-    const box = { x: spot[0], y: spot[1], w: spec.w, h: spec.h };
-    const dx = player.x + player.w / 2 - (box.x + box.w / 2);
-    const dy = player.y + player.h / 2 - (box.y + box.h / 2);
-    if (!hitsWall(box) && Math.hypot(dx, dy) > 140) {
-      x = spot[0];
-      y = spot[1];
-      break;
+// Menjavamo robove, da zombiji prihajajo iz različnih smeri.
+function edgeSpots() {
+  const spots = [];
+  const p = world.player;
+  function add(x, y) {
+    const box = { x, y, w: 36, h: 36 };
+    const distance = Math.hypot(x + 18 - p.x - p.w/2, y + 18 - p.y - p.h/2);
+    if (!hitsWall(box) && distance > 150) spots.push({ x, y });
+  }
+  for (let i = 0; i < 21; i++) {
+    const x = 56 + (i * 8 % 21) * 40;
+    add(x, 38);
+    add(world.W - x - 36, world.H - 38);
+    if (i < 10) {
+      const y = 82 + (i * 3 % 10) * 40;
+      add(2, y);
+      add(world.W - 38, y);
     }
   }
-
-  world.enemies.push({
-    kind: kind,
-    x: x,
-    y: y,
-    w: spec.w,
-    h: spec.h,
-    speed: spec.speed,
-    hp: spec.hp,
-    maxHp: spec.hp,
-    color: spec.color,
-    points: spec.points,
-  });
+  return spots;
 }
 
-// Val 1: samo walkerji. Od vala 2 tudi runnerji. Večji val = več sovražnikov.
 export function spawnWave(n) {
   world.wave = n;
   world.enemies = [];
-  const walkers = 2 + n;
-  const runners = n > 1 ? n - 1 : 0;
-  let index = 0;
-  for (let i = 0; i < walkers; i++) spawnEnemy("walker", index++);
-  for (let i = 0; i < runners; i++) spawnEnemy("runner", index++);
+  const spots = edgeSpots();
+  const count = FIRST_WAVE + WAVE_GROWTH * (n - 1);
+  for (let i = 0; i < count; i++) {
+    let kind = "walker";
+    if (n >= FAST_WAVE && i % 4 === 1) kind = "runner";
+    if (n >= STRONG_WAVE && i % 10 === 0) kind = "strong";
+    const spec = KINDS[kind];
+    const spot = spots[(i + n - 1) % spots.length];
+    world.enemies.push({ ...spot, ...spec, kind, maxHp: spec.hp, flash: 0 });
+  }
+  placePack();
 }
 
 export function updateEnemy(e, dt) {
@@ -68,14 +52,7 @@ export function updateEnemy(e, dt) {
     dx /= len;
     dy /= len;
   }
-  moveWithWalls(e, dx * e.speed * dt, dy * e.speed * dt);
-
-  if (aabbOverlap(e, player) && player.hurtTimer <= 0) {
-    player.hp -= 1;
-    player.hurtTimer = HURT_COOLDOWN;
-    if (player.hp <= 0) {
-      player.hp = 0;
-      world.state = "GAME_OVER";
-    }
-  }
+  const step = Math.min(len, e.speed * dt);
+  moveWithWalls(e, dx * step, dy * step);
+  e.flash = Math.max(0, e.flash - dt);
 }

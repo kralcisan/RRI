@@ -1,0 +1,31 @@
+* { box-sizing: border-box }
+body {
+  margin:0; color:#e4f0ef; background:radial-gradient(ellipse at 50% 40%,#172831,#080f15 75%);
+  font-family:system-ui,sans-serif; min-height:100vh; display:grid; place-items:center;
+}
+main { width: min(960px,95vw,calc(177.78vh - 388px)); min-width:min(620px,95vw); padding:12px 0 }
+header,footer,h1 { display:flex; align-items:center; justify-content:space-between; gap:10px }
+header { margin-bottom:14px }
+h1 { font-size:15px; letter-spacing:2px; margin:0 }
+i { width:24px; height:18px; transform:skew(-22deg); background:repeating-linear-gradient(90deg,#ffbd55 0 5px,transparent 5px 9px) }
+h1 span,footer { color:#96aeb8 }
+button,kbd { color:#c6d6dd; background:#14232e; border:1px solid #304652; padding:4px 8px; border-radius:4px; font: bold 12px monospace }
+button { cursor:pointer; padding:7px 12px }
+button:hover,button:focus { border-color:#68ebcb }
+section { display:grid; grid-template-columns:1.55fr 1.15fr 1.2fr .65fr .85fr; background:#12212b; border:1px solid #2a414b; border-radius:9px 9px 0 0 }
+section div { padding:9px 15px; border-left:1px solid #293a44 }
+section div:first-child { border:0 }
+small { display:block; font-size:10px; text-transform:uppercase; letter-spacing:1.4px; color:#9cb4bf; font-weight:bold }
+b { font: bold 20px monospace; line-height:1.3 }
+#cells { color:#ffc566 }
+#hp { color:#68ebcb }
+meter { width:42%; height:14px; margin-left:9px; vertical-align:3px; accent-color:#68ebcb }
+meter::-webkit-meter-bar { background:#304752; border:none }
+meter::-webkit-meter-optimum-value { background:#68ebcb }
+canvas { display:block; width:100%; height:auto; background:#10212c; cursor:crosshair; outline:1px solid #30434e; outline-offset:-1px }
+#hint { padding:10px 16px; background:#152b33; color:#8bf4d6; font-size:14px; font-weight:600; text-align:center; border-radius:0 0 9px 9px }
+footer { margin-top:16px; font-size:12px; flex-wrap:wrap; line-height:24px }
+@media(max-width:740px) {
+  section div { padding:6px } small { letter-spacing:0;font-size:9px } b { font-size:16px }
+  meter,h1 span { display:none } h1 { font-size:12px } footer { justify-content:center }
+}

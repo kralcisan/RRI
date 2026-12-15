@@ -1,123 +1,79 @@
-# Game Design Document — predloga (P16)
-
-Izpolni med tednom 1 in dopolnjuj skozi semester.  
-Tedni 01–08 (skupna baza): **Top-down Zombie Survival** (alternativa: **Dungeon Escape**).  
-Projektna faza: **lastna igra** — posodobi ta GDD (ali naredi novega), da se ujema s tem, kar res oddajaš.
-
----
+# Last One Alive · Game Design Document
 
 ## 1. Osnovni podatki
 
-| Polje | Vsebina |
-|-------|---------|
-| Naslov: Last one alive | |
-| Avtor: Nik Kralj | |
-| Žanr: top-down survival |
-| Platforma | brskalnik (HTML5 Canvas + JS) |
-| Ciljna dolžina ene seje | npr. 3–10 min |
-| Datum: 27.10.2026 / 1.2 | |
+Nik Kralj · RRI · Top-down Zombie Survival · brskalnik, HTML5 Canvas 2D in JavaScript. Ciljna seja traja 3–10 minut. To je cilj uravnoteženja, igra nima časovne omejitve. Različica LAB08 nadaljuje zapis 1.2 z dne 27. 10. 2026.
 
-## 2. Elevator pitch (2–3 stavki)
+## 2. Kratek opis
 
-> Kaj igraš, zakaj je zabavno, kako “umreš” ali zmagaš?
-Igralec je preživeli, ki se mora braniti pred valovi zombijev. S premikanjem in streljanjem premaguje sovražnike ter poskuša ostati čim dlje živ. Vsak naslednji val prinese večjo nevarnost. Umreš, ko ti zmanjka življenskih toćk. Cilj igre je poraziti čim več valov zombijev in nabirati točke.
+Kot zadnji preživeli se umikaš zombijem in meriš z miško. Vsak očiščen val prinese več sovražnikov. Poskušaš zbrati čim več točk, preden izgubiš zadnjo življenjsko točko.
 
-## 3. Fantazija / tema
+## 3. Fantazija in tema
 
-- Svet in ton (npr. mesto ponoči, podzemlje …):
-- Referenčne igre (2–3):
-- Zakaj Canvas / ta sklop mehanik ustreza temi:
+V temni areni vidiš nevarnosti z vseh strani. Z zidovi lahko upočasniš zasledovalce, vendar ti tudi zakrijejo smer strela. Preproste oblike in pogled od zgoraj omogočajo hitro presojo razdalj. Osebne reference za projekt dopišem sam ___.
 
-## 4. Jedrne mehanike
+## 4. Jedrne mehanike · izvedeno
 
-Za vsako mehaniko: **vhod → pravilo → feedback**.
-
-| # | Mehanika | Vhod/ sprožilec | Pravilo | Feedback |
-|---|----------|------|---------|----------|
-| 1 | Premikanje | tipke W,A,S,D | Igralec se premika s hitrostjo 320 px/s. Diagonalna smer se normalizira, položaj pa je omejen na robove platna ob upoštevanju velikosti igralca. | Igralec se premika v izbrano smer, po diagonali enako hitro kot naravnost. |
-| 2 | Streljanje | levi klik miške  | Igralec izstreli naboj proti kazalcu miške. zadetek poškoduje zombija. | viden izstrelek in kratek blisk zadetega zombija. |
-| 3 | Škoda / HP | Zombi se dotakne igralca | Igralcu se zmanjša zdravje, kratek čas po zadetku ne prejema nove škode.  | Zdravstvena vrstica se zmanjša, igralec kratko utripne. |
-| 4 | Valovi / napredek | igralec premaga vse zombije trenutnega valova. | Začne se nov val z več zombiji. | Prikaže se številka novega vala. |
-| 5 | Šprint | Shift+ W,A,S,D | Med držanjem Shifta se hitrost pomnoži z 2 na 640 px/s. Ob spustu Shifta se vrne na 320 px/s. Sprint nima časovne omejitve ali čakanja na ponovno uporabo. | Igralec se med sprintom premika dvakrat hitreje.. |
+| Mehanika | Vhod ali dogodek | Pravilo | Kaj vidi igralec |
+|---|---|---|---|
+| Gibanje | WASD ali puščice | Normalizirana smer, 320 px/s, robovi in zidovi | Enaka hitrost po diagonali, drsenje |
+| Sprint | Shift in smer | ×2 brez časovne omejitve | 640 px/s do spusta |
+| Strel | Levi klik ali držanje | Iz središča proti kazalcu, 1 škoda | Rumen projektil, preživela tarča za hip pobeli |
+| Poškodba | Prekrivanje z zombijem | −5 HP, 1 s zaščite | Utrip in krajša palica |
+| Zdravljenje | Dotik paketa | +5 HP do 30, pri polnem HP ostane | Križec izgine ob porabi, palica zraste |
+| Val | Zadnji zombi izgine | Naslednji val ima 2 več | Nova številka in skupina na robovih |
+| Točke | Zombi izgubi zadnji HP | +10 enkrat | Rezultat se poveča |
 
 ## 5. Igralec
 
-- Velikost / hitrost (začetne vrednosti): 32 × 32 px.
-- Osnovna hitrost: 320 px/s.
-- Hitrost med sprintom: 640 px/s.
-- Videz: zelen pravokotnik z očmi.
-- Zdravje: 
-- Orožje / cooldown: 
-- Omejitve: igralec ne more zapustiti platna; diagonalni premik je normaliziran.
+Zelen pravokotnik z očmi meri 32 × 32 px. Začne na (464, 254) s 30 od 30 HP. Projektil meri 8 × 8 px, leti s 480 px/s in izgine ob zadetku, zidu ali izhodu. Med streloma mine vsaj približno 0,2 s. Pri razdalji do kazalca pod 1 px ni strela. Na začetku vala se na naključnem prostem mestu pojavi paket 20 × 20 px, če ga še ni. Nepobran se prenese naprej.
 
-## 6. Sovražniki / ovire
+## 6. Sovražniki in ovire
 
-| Tip | Vedenje | HP | Hitrost | Nagrada (score) |
-|-----|---------|----|--------|-----------------|
-| walker | sledi | | | |
-| runner | sledi hitro | | | |
-| *(opcijsko)* | | | | |
+| Tip | Prvi val | HP | px/s | Stranica | Barva | Točke |
+|---|---:|---:|---:|---:|---|---:|
+| walker · običajni | 1 | 2 | 76 | 28 px | rožnata | 10 |
+| runner · hitri | 3 | 1 | 144 | 22 px | rumena | 10 |
+| strong · močni | 6 | 6 | 48 | 36 px | vijolična | 10 |
 
-Za **Dungeon Escape**: namesto valov opiši sobe, ključe, izhod.
+Vsi sledijo središču igralca. Štiri pravokotne stene so v [config.js](../starter/js/config.js). Platno meri 960 × 540 px. Mesta ob robovih se preverijo s kvadratom 36 × 36 in razdaljo njegovega središča več kot 150 px od središča igralca. Zombiji med seboj ne trčijo.
 
 ## 7. Napredek in težavnost
 
-- Score: Igralec dobi 10 točk za vsakega premaganega zombija. Cilj je doseči čim višji rezultat.
-- Valovi / sobe: Prvi val vsebuje 5 zombijev. Nov val se začne, ko igralec premaga vse zombije trenutnega vala.
-- Kako se otežuje: Vsak naslednji val vsebuje 2 zombija več. Od tretjega vala se pojavijo tudi hitrejši zombiji.
-- Win condition (če obstaja) / lose condition: Končne zmage ni, cilj je preživeti čim več valov. Igralec izgubi, ko njegovo zdravje pade na 0.
+Prvi val vsebuje 5 zombijev. Val n ima 5 + 2 × (n − 1) zombijev. Od tretjega vala je hiter vsak četrti, začenši z drugim. Od šestega je močan vsak deseti, začenši s prvim. V šestem je skupaj 15 zombijev, od tega 4 hitri, 2 močna in 9 običajnih. Prazen seznam takoj sproži nov val. Končne zmage ni. Pri 0 HP je igre konec.
 
 ## 8. Stanja igre
 
-- `MENU` → `PLAYING` → `GAME_OVER` (in morebiti `PAUSE`):
-- Kaj vidi igralec v vsakem stanju:
+MENU čaka na Enter. PLAYING posodablja svet. P ali izguba fokusa sproži PAUSED, nadaljuješ s P. GAME_OVER pokaže rezultat in čaka na R. Ponovni poskus začne prvi val z novim paketom in nič točkami.
 
-## 9. UI / HUD
+## 9. UI in HUD
 
-- Med igro (HP, score, val …):
-- Meni / game over:
-- Dostopnost (kontrast, velikost besedila):
+Levo zgoraj sta palica in številčni HP, desno val in točke. Večji sovražniki imajo palico zdravja. Tipi se ločijo tudi po velikosti. Svetel napis na temni podlagi pove, kako začeti, nadaljevati ali ponoviti igro.
 
-## 10. Asseti
+## 10. Grafika in zvok
 
-| Asset | Opis | Vir / licenca | Status |
-|-------|------|---------------|--------|
-| sprite igralec | | | |
-| sprite sovražnik | | | |
-| SFX strel | | | |
-| … | | | |
+| Gradivo | Vir in pravice | Stanje |
+|---|---|---|
+| Liki, zidovi, paket, projektili | Ukazi Canvas v render.js, brez zunanje datoteke | Izvedeno |
+| Sprite igralca in sovražnika | Predlog lastne risbe, avtorja in licenco vpiši ob izdelavi | Načrt |
+| Zvok strela ali pobiranja | Predlog lastnega posnetka, vir in dovoljenje še odprta | Načrt |
 
 ## 11. Tehnični okvir
 
-- Vstopna stran: starter/index.html.
-- JavaScript moduli: starter/js/config.js, world.js, input.js, player.js, render.js, game.js.
-- Navodila za zagon in kontrole: starter/README.md.
-- Zagon prek lokalnega HTTP-strežnika.
-- Brez Phaser / Three.js (dogovor predmeta)
-- Znane omejitve:
+[Zagon in kontrole](../starter/README.md) · starter/index.html · CSS · ES Modules. V starter/js je config za številke, world za stanje, input za dogodke, player za igralca in paket, collision za AABB, bullets za strele, enemies za valove in sledenje, game za zanko in render za risanje. requestAnimationFrame omeji prek izračuna v loop največji korak na 0,05 s. Ni zunanjega pogona. Ob zidu se zasledovalec lahko ustavi.
 
-## 12. Lastna igra (projektna faza)
+## 12. Lastna igra · načrt
 
-Po tednu 8: lastna igra, ne dodatni tedni polisha skupne baze kot glavni cilj. Glej `projekt/BRIEF.md`.
-
-- Izhodišče: baza tedna 8 / nova Canvas igra:
-- Ideja / pitch:
-- Zakaj je doable v preostanku semestra:
-- Merilo “končano” (vertical slice + demo):
-- Asseti (sprite/zvok, vir, licenca):
+Predlog za pot A je evakuacija z baterijami. Če igralec odnese zadnjo baterijo do izhoda, zmaga. Ena arena in obstoječi trki omogočajo majhen prototip. Odločitev študenta ___ . Glej [pripravo](../PRIPRAVA-NA-PROJEKT.md).
 
 ## 13. Tveganja in plan B
 
-- Kaj lahko odpade, če zmanjka časa:
-- Minimalni igrivi rez (MVP):
+Za občutek težavnosti so potrebne človeške seje. Če zmanjka časa, izpusti več aren in dodatne učinke. Za prototip ohrani eno dostavo, jasen cilj, poraz in ponovitev.
 
 ## 14. Dnevnik sprememb GDD
 
-| Datum | Spremeba |
-|-------|----------|
+| Datum | Sprememba |
+|---|---|
 | 26. 10. 2026 | Teden 1: pripravljen začetni GDD za igro »Last one alive«. Opisani cilj igre, osnovne mehanike ter napredovanje po valovih. Dodana zamisel močnega zombija in razdelana pravila ter povratne informacije za igralca. V začetni igri spremenjena hitrost igralca na 320 px/s in barva na zeleno. Spremembe shranjene v Git in objavljene na GitHubu. |
 | 27. 10. 2026 | Teden 2: koda razdeljena v šest modulov, dodane smerne puščice in sprint ×2. Osnovna hitrost je 320 px/s, sprint 640 px/s. Posodobljena dokumentacija in ločene izvedene ter načrtovane mehanike. |
-
----
-
-*Oddaja: ta GDD + povezava do repozitorija. Posodobi pred demom lastne igre (`projekt/`).*
+| 15. 12. 2026 | LAB03–08 s pomočjo AI. Usklajeni čas, stanja, ovire, projektili, HP, paket in tipi. Velja neomejen sprint iz drugega tedna. Po aktualnem navodilu ima močan zombi 3× osnovni HP, starejša refleksija je omenjala 4×. |

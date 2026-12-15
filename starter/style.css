@@ -50,7 +50,10 @@ kbd {
 #game {
   display: block;
   background: #1a1d23;
-  border: 2px solid #3c4048;
+  width: min(960px, 94vw, 145vh);
+  height: auto;
+  cursor: crosshair;
+  outline: 2px solid #3c4048;
   border-radius: 6px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   /* pixel-art prijazno, ko bodo spritei */
