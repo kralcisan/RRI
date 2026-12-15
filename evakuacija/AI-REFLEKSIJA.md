@@ -8,6 +8,8 @@ Za projekt je AI predlagal evakuacijo in pripravil delujoč prototip. Povezal je
 
 ## Osebna dopolnitev pred oddajo
 
+**Status: ni še potrjena.** Spodnja polja niso dokaz opravljenega samostojnega dela. Izpolni jih po dejanskem preizkusu in spremembi; teh odgovorov AI ne sme izpolniti namesto študenta.
+
 Profesor pričakuje, da večje predloge sam preizkusiš, spremeniš in razložiš. Spodnje vaje so možnosti. Vpiši dejanski rezultat tudi takrat, ko spremembo zavrneš. Če jo obdržiš, uskladi kodo, GDD in teste.
 
 | Področje | Poskus | Moj poseg in razlog | Kaj sem opazil |
@@ -23,6 +25,6 @@ Moj zapis ___
 
 Datum in identifikator lastnega commita ___
 
-V2 · Na uporabnikovo pobudo je AI pripravil izvirno glasbo in zvoke, videz pošasti, animacije, vizualne odzive in pripadajoče teste. Osebni preizkus za dopolnitev — primerjaj glasnost glasbe pri 0,32 in 0,18 ter zapiši, pri kateri bolje razločiš zadetek od poraza pošasti. Moja ugotovitev ___
+Grafika in zvok · Na uporabnikovo pobudo je AI pripravil izvirno glasbo in zvoke, videz pošasti, animacije, vizualne odzive in pripadajoče teste. Osebni preizkus za dopolnitev — primerjaj glasnost glasbe pri 0,32 in 0,18 ter zapiši, pri kateri bolje razločiš zadetek od poraza pošasti. Moja ugotovitev ___
 
-Razširitev kampanje · AI je pripravil pet sektorjev, nadgradnje, šefa, glasbo in preizkus poti. Po svojem igranju dopolni, katero sposobnost si izbral in zakaj. Primerjaj dve nastavitvi časa za generatorje, preizkusi spremenjeno lego ovire in izmeri vpliv na pot. Zapiši, katere predloge si ohranil, kaj si sam spremenil ter kako si spremembo preveril. Moj zapis ___
+Razširitev kampanje · AI je pripravil pet sektorjev, nadgradnje, šefa, glasbo in preizkus poti. Po svojem igranju dopolni, katero sposobnost si izbral in zakaj. Primerjaj dve nastavitvi `seconds` za generatorje v `sectors` v `config.js`, preizkusi spremenjeno lego ovire in izmeri vpliv na pot. Zapiši, katere predloge si ohranil, kaj si sam spremenil ter kako si spremembo preveril. Moj zapis ___

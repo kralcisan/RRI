@@ -2,21 +2,21 @@
 
 | Čas | Kaj pokažeš | Ključna misel |
 |---|---|---|
-| 0:00–0:40 | Naslov in cilj | Sektor 07 potrebuje tri baterije. Igralec izbira med hitrostjo in dostavo. |
+| 0:00–0:40 | Naslov in cilj | V skladišču priklopi tri baterije; nato prečkaj še štiri sektorje in pobegni s helikopterjem. Tovor omeji sprint. |
 | 0:40–1:40 | Enter, Shift, E in ponovno Shift | Primerjaj gibanje s tovorom in brez njega. Odloži baterijo in jo poberi nazaj. |
 | 1:40–2:30 | Priklop pri vratih | Po eni sekundi stopi iz območja. Pokaži, da čas izgine, baterija pa ostane. Nato dokončaj priklop. |
 | 2:30–3:20 | Prehod in nadgradnja | Po tretji bateriji stopi skozi vrata. Izberi sposobnost in pokaži drugačen cilj v laboratoriju. |
 | 3:20–4:40 | [mission.js](js/mission.js) | Razloži zakaj se ob odhodu čas ponastavi in kako sta ločena odklep in izhod. |
 | 4:40–5:20 | [game.js](js/game.js) | Pokaži dt, premor, pogoj za Varuha ter razliko med enterSector in resetGame. |
-| 5:20–6:00 | Osebna sprememba, test in vir sredstva | Pokaži dejanski git diff ali svoj commit. Zaključi z omejitvijo sledenja ob zidovih. |
+| 5:20–6:00 | Osebna sprememba, test in vir sredstva | Pokaži dejanski lastni git diff ali commit, rezultat testa in izvor sredstva; status licence navedi po VIRI.md. Zaključi z omejitvijo sledenja ob zidovih. |
 
 ## Vprašanja za vajo
 
-1. **Kaj je tvoja projektna novost glede na LAB08?** Cilj določa dostava. Tovor začasno izključi sprint, pri vratih pa se moraš odločiti, ali boš vztrajal ali se umaknil.
+1. **Kaj je tvoja projektna novost glede na LAB08?** Cilj ni le preživetje: v petih sektorjih izpolniš različne naloge, izbereš štiri nadgradnje in na koncu premagaš Varuha ter počakaš na helikopter. Tovor začasno izključi sprint, priklop pa zahteva odločitev med vztrajanjem in umikom.
 2. **Zakaj E sproži dejanje samo enkrat?** [input.js](js/input.js) zavrne ponovljene dogodke keydown z e.repeat. V nasprotnem primeru bi pritisk sproti preklapljal med pobiranjem in odlaganjem.
-3. **Kje je baterija med prenosom?** interact odstrani element s tal in nastavi carrying. Število na tleh + 1 ob nošenju + dostavljene mora biti vedno 3.
+3. **Kje je baterija med prenosom?** interact odstrani element s tal in nastavi carrying. V prvem sektorju mora biti število baterij na tleh + 1 ob nošenju + dostavljene vedno 3.
 4. **Zakaj predmet ob odlaganju ne konča v steni?** Širok je 28 px, igralec 32 px. Odmik po 2 px ga postavi v igralčev prosti pravokotnik.
-5. **Kdaj je stik z izhodom veljaven?** aabbOverlap zahteva pozitivno prekrivanje na obeh oseh. Sam dotik robov ne zadostuje.
+5. **Kdaj je priklop oziroma izhod veljaven?** Za priklop AABB zahteva pozitivno prekrivanje z območjem vrat. Za prehod atExit zahteva povsem odprta vrata, igralčev desni rob največ 3 px od roba arene ali bližje ter celotno višino igralca znotraj odprtine.
 6. **Kje je sprint omejen?** [player.js](js/player.js) uporabi množilnik 2 samo, če je pritisnjen Shift in carrying ni nastavljen.
 7. **Zakaj priklop traja tri sekunde tudi pri drugem FPS?** Prišteva se dt. Pri 60 FPS je to približno 180 korakov, pri 30 FPS 90. Pri počasnejšem delovanju omejitev dt prepreči velike preskoke.
 8. **Zakaj prišteješ 1e-9?** Pri seštevanju delov sekunde lahko nastane zelo majhna napaka zapisa. Toleranca prepreči dodaten korak tik pod pragom.
@@ -24,7 +24,7 @@
 10. **Zakaj ostajanje pri izhodu ne prinaša dodatnih točk?** Po priklopu se carrying izključi. Naslednji klic brez baterije konča obdelavo pred prištevanjem.
 11. **Kaj naredi premor?** update se takoj vrne. Čas in priklop ostaneta nespremenjena, draw pa riše napis. clearInput počisti tipke in miško.
 12. **Kako dokažeš, da ponovitev deluje?** V [testu](tests/check.js) pokaži dvajset ponovitev in preverjanje začetnega vala, HP, števila baterij in stanja nošenja.
-13. **Kako deluje zvok?** [audio.js](js/audio.js) ustvari predvajalnike za sedem učinkov in glasbo. Za strel, zadetek in poraz izmenjuje po tri predvajalnike, da se učinki lahko prekrivajo. Zavrnitev predvajanja ne ustavi igre.
+13. **Kako deluje zvok?** [audio.js](js/audio.js) ustvari predvajalnike za osem učinkov WAV in en predvajalnik, ki zamenja skladbo OGG ob vstopu v sektor (pet skladb). Za strel, zadetek in poraz izmenjuje po tri predvajalnike, da se učinki lahko prekrivajo. Zavrnitev predvajanja ne ustavi igre.
 14. **Kako bi spremenil trajanje?** V [config.js](js/config.js) spremeni CONNECT_TIME, uskladi navodila ter preveri korak tik pred in ob pragu. Pokaži rezultat, ne le spremembe številke.
 
 Če demonstracija ne steče, najprej preveri način zagona prek HTTP in konzolo. Za predstavitev naj bo na voljo tudi sveže razpakirana kopija.
@@ -39,4 +39,8 @@
 21. **Zakaj prihod helikopterja še ni dovolj?** Oba pogoja morata veljati hkrati. Čas na ploščadi je vsaj 90 s in Varuh je premagan. Šele nato se odpre izhod.
 22. **Kaj se zgodi ob ponovnem zagonu?** R izbriše napredek in nadgradnje. Najvišji rezultat ostane pod ključem loa.campaign.best v brskalniku.
 
-Za spremembo v živo spremeni trajanje zagona generatorja v sectors, nato pokaži razliko med garažo in elektrarno. Če spremembo obdržiš, popravi namig in časovne preizkuse.
+Za spremembo v živo spremeni trajanje zagona generatorja v sectors v config.js, nato pokaži razliko med garažo in elektrarno. Če spremembo obdržiš, popravi namig in časovne preizkuse.
+
+## Priprava pred predstavitvijo
+
+Šestminutni načrt je predloga, ne dokaz opravljenega zagovora. Na predstavitvenem računalniku osebno zaženi igro in preizkusi prvi sektor, prehod ter izbrano nadgradnjo. Če vseh treh baterij ne dostaviš v načrtovanem času, prilagodi pot ali skrajšaj razlago, ne prikazuj avtomatiziranega testa kot svojega igranja. Dopolni [osebno refleksijo](AI-REFLEKSIJA.md) in [preizkus na Windows](TESTI.md).

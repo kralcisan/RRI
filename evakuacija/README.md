@@ -2,7 +2,7 @@
 
 Nik Kralj · RRI · pot A, nadgradnja skupne osnove LAB08
 
-Pobegni iz petih sektorjev. Med potjo izberi štiri nadgradnje in na ploščadi preživi do prihoda helikopterja. Rezultat in pridobljene sposobnosti se ohranijo med sektorji. Po porazu z R začneš v skladišču.
+Pobegni iz petih sektorjev. Med potjo izberi štiri nadgradnje in na ploščadi preživi do prihoda helikopterja. Rezultat in pridobljene sposobnosti se ohranijo med sektorji. Po porazu ali zmagi z R začneš v skladišču.
 
 ## Zagon v Windows
 
@@ -47,6 +47,8 @@ Izhodišče so [Nikova igra](https://github.com/kralcisan/RRI/commit/df5de4186c0
 - player.js, input.js, collision.js, bullets.js in enemies.js skrbijo za gibanje, dogodke, trke, strele in nasprotnike.
 - render.js, monsters.js, effects.js in audio.js skrbijo za grafiko, animacije in zvok.
 
-Grafika in sintetizirani zvoki so pripravljeni posebej za igro. Predlog licence novih sredstev je CC0 1.0, podrobnosti so v [VIRI.md](assets/VIRI.md). Zombiji ne iščejo poti okoli zidov in se lahko prekrivajo. Igra je namenjena tipkovnici in miški. Shranjuje se le rekord.
+Grafika in sintetizirani zvoki so pripravljeni posebej za igro. Nova sredstva vključujejo SVG baterije, osem učinkov WAV, pet skladb OGG in grafiko Canvas, izdelane s pomočjo AI. CC0 1.0 je predlog, ne že potrjena licenca; potrditev je odprta. Izvor in status dovoljenj sta v [VIRI.md](assets/VIRI.md). Zombiji ne iščejo poti okoli zidov in se lahko prekrivajo. Igra je namenjena tipkovnici in miški. Shranjuje se le rekord, ne napredek kampanje. Pri zelo nizkem FPS se simulirani čas zaradi omejitve dt lahko upočasni. Osebni preizkus na Windows in poslušanje na predstavitvenem računalniku še nista potrjena.
 
-[GDD](GDD.md) · [Testi](TESTI.md) · [Zagovor](ZAGOVOR.md)
+[GDD](GDD.md) · [Testi](TESTI.md) · [Zagovor](ZAGOVOR.md) · [AI-refleksija](AI-REFLEKSIJA.md)
+
+Pred oddajo osebno dopolni refleksijo, preizkus na Windows in potrditev licence; pripravljena dokumentacija ne nadomešča lastnega dela in zagovora.

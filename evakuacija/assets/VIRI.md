@@ -1,18 +1,18 @@
 # Izvor in dovoljenja za sredstva
 
-Vsa spodnja sredstva so za ta prototip nastala 15. 12. 2026 s pomočjo ChatGPT. Ni vzorcev iz drugih iger, tujih posnetkov ali prenesenih ikon. Za ta nova sredstva je v paketu predvidena prosta uporaba, spreminjanje in razširjanje po [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), kolikor ima izdajatelj ustrezne pravice. To velja le za navedena sredstva. Izvorna učna koda ima ločen izvor. Pred objavo kot avtor preveri in potrdi izbiro dovoljenja.
+Vsa spodnja sredstva so za ta prototip nastala 15. 12. 2026 s pomočjo ChatGPT. Ni vzorcev iz drugih iger, tujih posnetkov ali prenesenih ikon. **Status licence: še ni potrjena.** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) je predlog za navedena nova sredstva, ne izjava o že podeljenem dovoljenju. Pred oddajo oziroma nadaljnjo objavo mora imetnik ustreznih pravic preveriti in izrecno potrditi izbrano dovoljenje. Predlog ne velja za izvorno učno kodo ali celoten repozitorij; njun izvor in pogoji ostajajo ločeni.
 
 | Datoteka | Izvor in oblika | Kdaj se uporabi |
 |---|---|---|
 | cell.svg | Izvirna vektorska risba iz poti SVG, 28 × 28 | Na tleh, pri nošenju in kot ikona zavihka |
-| pickup.wav | Sinteza 523 in 784 Hz | Prevzem |
-| connect.wav | Sinteza 392, 523, 659 in 784 Hz | Prvi in drugi priklop |
-| won.wav | Sinteza 523, 659, 784, 1046 in 1318 Hz | Tretji priklop |
+| pickup.wav | Sinteza 523 in 784 Hz | Prevzem baterije ali začetek zagona naprave |
+| connect.wav | Sinteza 392, 523, 659 in 784 Hz | Opravljen posamezni cilj, če še niso opravljeni vsi cilji sektorja |
+| won.wav | Sinteza 523, 659, 784, 1046 in 1318 Hz | Končna zmaga po izhodu z evakuacijske ploščadi |
 | lost.wav | Sinteza 294, 220 in 147 Hz | Iztek časa ali HP |
 
 Prvotni štirje WAV uporabljajo en kanal, 22.050 Hz in 16-bitne vzorce PCM. Vsak ton ima kratek nastop, pojemanje in primes drugega harmonika. Stavbe, sonce, liki in ovire so narisani neposredno s Canvasom. Besedilo uporablja sistemsko pisavo. Igra med zagonom ne potrebuje dostopa do spleta.
 
-## Dodatki V2 · 15. 12. 2026
+## Grafika in zvočni dodatki · 15. 12. 2026
 
 Za te dodatke velja isti opis avtorstva in predlog dovoljenja kot zgoraj. Vsa glasba in vsi učinki so izdelani s sintezo posebej za to igro, brez zunanjih posnetkov.
 
@@ -22,7 +22,7 @@ Za te dodatke velja isti opis avtorstva in predlog dovoljenja kot zgoraj. Vsa gl
 | shot.wav | Kratek šum in padajoči ton z odmevom | Uspešno ustvarjen projektil |
 | hit.wav | Kratek udarni zvok | Zombi preživi zadetek |
 | kill.wav | Padajoč sintetični glas s harmoniki in udarcem | Zombi izgubi zadnji HP |
-| ../js/monsters.js | Izvirne pikselne maske narisane s kodo, okončine se premikajo glede na korak | Trije nasprotniki |
+| ../js/monsters.js | Izvirne pikselne maske narisane s kodo, okončine se premikajo glede na korak | Nasprotniki; Varuh je dodan v kampanji |
 
 Novi zvočni posnetki uporabljajo 24 kHz, en kanal. Učinki so 16-bitni PCM, glasba je Ogg Vorbis.
 
@@ -38,4 +38,6 @@ Dodane skladbe so posebej za igro sintetizirane s pomočjo AI iz tonov, akordov,
 | grid.ogg | Elektrarna | 80 BPM |
 | rescue.ogg | Ploščad | 128 BPM |
 
-Štiri dodatne zanke imajo po 8 taktov. alarm.wav je sintetizirano zaporedje treh tonov ob odklepu in prihodu Varuha. Helikopter in Varuh sta narisana s kodo Canvas.
+Štiri dodatne zanke imajo po 8 taktov. `alarm.wav` je osmi učinek WAV, sintetizirano zaporedje treh tonov ob odklepu in prihodu Varuha. Helikopter in Varuh sta narisana s kodo Canvas.
+
+Skupaj: 1 datoteka SVG, 8 učinkov WAV, 5 skladb OGG ter grafika, narisana s kodo. Status licence vseh navedenih novih sredstev: predlog CC0, potrditev še odprta.
