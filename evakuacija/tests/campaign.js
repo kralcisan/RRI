@@ -18,6 +18,21 @@ const paths=[
 const key=(key,down=true)=>window.dispatchEvent(new KeyboardEvent(down?"keydown":"keyup",{key}));
 const rect=w.canvas.getBoundingClientRect();
 const p=w.player;
+// Neobvezna parametra na tests/campaign.html omogočata ponovljiv preizkus.
+const query=parent.location?.search || "";
+const strategy=query.match(/[?&]strategy=([a-z]+)/)?.[1] || "balanced";
+const seedText=query.match(/[?&]seed=(\d+)/)?.[1];
+const originalRandom=Math.random;
+if(seedText!==undefined){
+  let seed=Number(seedText)>>>0;
+  Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+}
+const strategies={
+  balanced:["power","armor","health","rapid","pierce","regen","speed"],
+  defense:["health","armor","regen","speed","power","rapid","pierce"],
+  mobility:["speed","rapid","pierce","regen","health","armor","power"],
+  recovery:["regen","speed","pierce","rapid","health","armor","power"],
+};
 
 function steer(x,y){
   const sprint=w.level===4 && !w.unlocked && Math.hypot(x-p.x,y-p.y)>145;
@@ -34,7 +49,7 @@ function aim(){
   }));
 }
 function choose(){
-  const order=["power","armor","health","rapid","pierce","regen","speed"];
+  const order=strategies[strategy] || strategies.balanced;
   const id=order.find(id=>w.choices.some(c=>c.id===id));
   key(String(w.choices.findIndex(c=>c.id===id)+1));
 }
@@ -73,4 +88,4 @@ function run(){
     Math.round(p.x),Math.round(p.y),w.perks.map(c=>c.id).join(" ")].join(" / "));
   parent.report(w.state==="WON"?"DONE":"FAIL");
 }
-try{run();}catch(e){parent.report("FAIL "+e.stack);}
+try{run();}catch(e){parent.report("FAIL "+e.stack);}finally{Math.random=originalRandom;}

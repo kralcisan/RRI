@@ -1,5 +1,5 @@
 import { world as w } from "./world.js";
-import { PLAYER_MAX_HP, PLAYER_SPEED } from "./config.js";
+import { PLAYER_MAX_HP, PLAYER_SPEED, REGEN_AMOUNT } from "./config.js";
 
 const perks = [
   { id:"health", name:"Vitalnost", info:"+10 HP in višja meja" },
@@ -7,7 +7,7 @@ const perks = [
   { id:"power", name:"Moč", info:"+1 škode na zadetek" },
   { id:"rapid", name:"Hitri streli", info:"20 % krajši premor" },
   { id:"armor", name:"Oklep", info:"2 HP manj škode ob stiku" },
-  { id:"regen", name:"Regeneracija", info:"+1 HP vsakih 10 s" },
+  { id:"regen", name:"Regeneracija", info:"+"+REGEN_AMOUNT+" HP vsakih 10 s" },
   { id:"pierce", name:"Preboj", info:"En strel zadene dve tarči" },
 ];
 

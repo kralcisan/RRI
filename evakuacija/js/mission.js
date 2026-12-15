@@ -1,7 +1,7 @@
 import { burst, reward } from "./effects.js";
 import { play } from "./audio.js";
 import { world as w } from "./world.js";
-import { sectors, walls, EXIT, DELIVERY_POINTS, TIME_LIMIT, ARRIVAL, DOOR_TIME } from "./config.js";
+import { sectors, walls, EXIT, DELIVERY_POINTS, TIME_LIMIT, ARRIVAL, DOOR_TIME, FINALE_REINFORCE_INTERVAL } from "./config.js";
 import { aabbOverlap } from "./collision.js";
 
 export function resetMission(index = 0) {
@@ -21,7 +21,7 @@ export function resetMission(index = 0) {
   w.elapsed = 0;
   w.boss = null;
   w.bossDefeated = false;
-  w.reinforce = 12;
+  w.reinforce = FINALE_REINFORCE_INTERVAL;
   w.reason = "";
   w.notice = "";
   w.noticeTime = 0;

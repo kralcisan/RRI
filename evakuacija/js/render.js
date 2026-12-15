@@ -113,6 +113,10 @@ function drawExit() {
   label(w.unlocked ? "ODPRTO" : w.level===4 ? "PRISTANEK" : "IZHOD",898,188,17,mint);
   label(w.unlocked ? "›››" : "››",889,285,48,w.unlocked?white:"#55bcab");
   if (w.level===4 && w.elapsed>ARRIVAL-3) helicopter();
+}
+
+// Merilnik priklopa ostane berljiv tudi nad temo elektrarne.
+function drawCharge() {
   if (w.charge > 0) {
     const target = w.active || EXIT;
     const left = Math.min(832, target.x+target.w/2-60);
@@ -258,10 +262,10 @@ function hint() {
   if (w.unlocked) return w.door<1 ? "Vrata se odpirajo …" : "Pojdi skozi izhod čisto do desnega roba  →";
   if (w.level===4) {
     if (w.boss && !w.bossDefeated) return w.boss.target ? "Umakni se iz rdečega kroga!" : "Premagaj Varuha. Izogni se napadu v krogu.";
-    return "Preživi do prihoda helikopterja. Ostani v gibanju!";
+    return w.bossDefeated ? "Varuh je premagan. Preživi do prihoda helikopterja!" : "Preživi do prihoda helikopterja. Ostani v gibanju!";
   }
   if (w.active) return "Ostani na napravi do konca zagona. Medtem lahko streljaš.";
-  if (w.level===3) return "Obnovi napajanje  ·  Stopi na označeni rele R"+(w.delivered+1)+" in pritisni E.";
+  if (w.level===3) return "Stopi na rele R"+(w.delivered+1)+", pritisni E in vztrajaj "+w.sector.seconds+" s.";
   if (w.level===2) return "Stopi na generator, pritisni E in ga brani "+w.sector.seconds+" sekund.";
   if (w.level===1) return "Zberi tri modre kartice  ·  Stopi na kartico in pritisni E.";
   if (w.carrying && aabbOverlap(w.player, EXIT)) return "Priklop poteka. Ostani v območju in se brani!";
@@ -279,10 +283,13 @@ function setText(id, value) {
 function hud() {
   const seconds = Math.ceil(w.remaining);
   setText("time", Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0"));
-  document.getElementById("time").style.color = seconds <= 15 ? "#ff8c8a" : white;
+  const clock = document.getElementById("time");
+  const clockColor = seconds <= 15 ? "rgb(255, 140, 138)" : "rgb(237, 248, 247)";
+  if (clock.style.color !== clockColor) clock.style.color = clockColor;
   setText("hp", w.player.hp + "/" + w.player.maxHp);
-  document.getElementById("health").max = w.player.maxHp;
-  document.getElementById("health").value = w.player.hp;
+  const meter = document.getElementById("health");
+  if (meter.max !== w.player.maxHp) meter.max = w.player.maxHp;
+  if (meter.value !== w.player.hp) meter.value = w.player.hp;
   setText("sector", "/ 0"+(w.level+1)+" · "+w.sector.name);
   setText("best",w.best);
   setText("objective",w.sector.task);
@@ -357,6 +364,7 @@ export function draw() {
   drawItems();
   drawCharacters();
   if (w.level===3 && !w.unlocked) dark();
+  drawCharge();
   if (w.level===4) bossWarning();
   if (w.state==="UPGRADE") return upgradeScreen();
   if (w.state==="PAUSED" || w.state==="WON" || w.state==="GAME_OVER") overlay();

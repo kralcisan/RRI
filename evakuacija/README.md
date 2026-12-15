@@ -19,10 +19,14 @@ Zaganjalnik odpre brskalnik. Strežnik ustaviš s Ctrl+C. Uporablja standardno k
 | 1 · Skladišče | Z E poberi baterijo, v desnem območju vztrajaj 3 s. Ponovi za vse tri. S tovorom ne moreš sprintati. | 120 s |
 | 2 · Laboratorij | Na vsaki od treh modrih kartic pritisni E. Kartice ostanejo pri tebi. | 120 s |
 | 3 · Podzemna garaža | Na vsakem generatorju pritisni E in ostani na njem 6 s. Izberi poljuben vrstni red. | 120 s |
-| 4 · Elektrarna | Sledi rumenemu krogu od R1 do R4. Z E sproži 6-sekundni priklop. Vsak vključen rele poveča vidljivost. | 120 s |
-| 5 · Evakuacijska ploščad | Varuh pride po 45 s, helikopter po 90 s. Premagaj Varuha in se umikaj iz rdečih krogov. | 150 s |
+| 4 · Elektrarna | Sledi rumenemu krogu od R1 do R4. Z E sproži 5-sekundni priklop. Vsak vključen rele poveča vidljivost. | 120 s |
+| 5 · Evakuacijska ploščad | Varuh (60 HP) pride po 45 s, helikopter po 90 s. Premagaj Varuha in se umikaj iz rdečih krogov. | 150 s |
 
 Ko zaslišiš alarm in se vrata odprejo, pojdi čisto do desnega roba skozi označeni izhod. Na karticah izberi eno nadgradnjo s klikom ali s tipko 1, 2 ali 3. Z izbiro se naslednji sektor začne takoj in prejmeš do 10 HP. Na ploščadi moraš po odprtju izhoda prav tako do desnega roba.
+
+## Nadgradnje in napotki
+
+Med štirimi prehodi izbereš po eno izmed treh ponujenih nadgradenj. Vitalnost: +10 HP; Hitrost: +10 %; Moč: dvojna škoda; Hitri streli: 20 % krajši premor; Oklep: 2 HP manj škode; Regeneracija: +2 HP vsakih 10 s; Preboj: do dve različni tarči na projektil. Na ploščadi pridejo do tri okrepitve vsakih 14 s, dokler je skupno manj kot 12 nasprotnikov (Varuh se pojavi neodvisno). Če te ob napravi obkolijo, se umakni, očisti prehod in priklop ponovi. V temi sledi označenemu releju; merilnik priklopa je viden nad temo.
 
 ## Upravljanje
 
@@ -44,7 +48,7 @@ Izhodišče so [Nikova igra](https://github.com/kralcisan/RRI/commit/df5de4186c0
 - config.js in world.js določata podatke in trenutno stanje.
 - game.js vodi zanko, prehode, poraz, zmago in rekord.
 - mission.js in upgrades.js obdelata naloge in nadgradnje.
-- player.js, input.js, collision.js, bullets.js in enemies.js skrbijo za gibanje, dogodke, trke, strele in nasprotnike. Projektil preveri celotno pot koraka (sweepAabb), ne le končnega pravokotnika.
+- player.js, input.js, collision.js, bullets.js in enemies.js skrbijo za gibanje, dogodke, trke, strele in nasprotnike. Projektil preveri celotno pot koraka (sweepAabb), ne le končnega pravokotnika. Oddaljene entitete izloči hiter široki preizkus.
 - render.js, monsters.js, effects.js in audio.js skrbijo za grafiko, animacije in zvok.
 
 Grafika in sintetizirani zvoki so pripravljeni posebej za igro. Nova sredstva vključujejo SVG baterije, osem učinkov WAV, pet skladb OGG in grafiko Canvas, izdelane s pomočjo AI. CC0 1.0 je predlog, ne že potrjena licenca; potrditev je odprta. Izvor in status dovoljenj sta v [VIRI.md](assets/VIRI.md). Zombiji ne iščejo poti okoli zidov in se lahko prekrivajo. Igra je namenjena tipkovnici in miški. Shranjuje se le rekord, ne napredek kampanje. Pri zelo nizkem FPS se simulirani čas zaradi omejitve dt lahko upočasni. Osebni preizkus na Windows in poslušanje na predstavitvenem računalniku še nista potrjena.

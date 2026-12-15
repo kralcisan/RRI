@@ -34,10 +34,13 @@
 
 17. **Zakaj tri ponudbe nikoli niso enake?** offerPerks izloči pridobljene sposobnosti in vsako izbrano odstrani iz začasnega seznama. Pred četrto izbiro so na voljo še štiri.
 18. **Zakaj preboj dvakrat ne zadene iste tarče?** Vsak projektil hrani seznam že zadetih objektov. Pri naslednjem trku jih preskoči. sweepAabb preveri celoten premik, zadetke razvrsti po času prekrivanja in ustavi projektil ob zidu. Tako dve tarči lahko zadene tudi v istem koraku.
-19. **Kako deluje tema?** Čez areno narišem radialni preliv okoli igralca, po vsakem releju se polmer poveča za 35 px. Naslednji cilj označim nad prelivom.
+19. **Kako deluje tema?** Čez areno narišem radialni preliv okoli igralca, po vsakem releju se polmer poveča za 35 px. Naslednji cilj označim nad prelivom. Nad prelivom je tudi merilnik priklopa; vsak rele zahteva pet sekund.
 20. **Kaj se prenese v naslednji sektor?** Rezultat, nadgradnje in HP z dodatkom do 10. Nova postavitev, nasprotniki, časovnik in predmeti se nastavijo znova.
 21. **Zakaj prihod helikopterja še ni dovolj?** Oba pogoja morata veljati hkrati. Čas na ploščadi je vsaj 90 s in Varuh je premagan. Šele nato se odpre izhod.
 22. **Kaj se zgodi ob ponovnem zagonu?** R izbriše napredek in nadgradnje. Najvišji rezultat ostane pod ključem loa.campaign.best v brskalniku.
+
+23. **Kako je igra uravnotežena?** Začetni val elektrarne je manjši in odmaknjen od prvega releja, na ploščadi pridejo redkejše okrepitve, Varuh ima 60 HP, regeneracija pa povrne 2 HP na 10 s. Osnovna pravila, časovne omejitve in pogoj za zmago so ostali enaki. Primerjavo štirih avtomatskih strategij glej v TESTI.md.
+24. **Kako je optimiziran trk?** Najprej primerjam meje celotnega premika z mejami tarče. Če se ne prekrivajo, izračun časa trka ni potreben. Rezultat natančnega preizkusa je ohranjen.
 
 Za spremembo v živo spremeni trajanje zagona generatorja v sectors v config.js, nato pokaži razliko med garažo in elektrarno. Če spremembo obdržiš, popravi namig in časovne preizkuse.
 

@@ -39,9 +39,38 @@ Pri semenu 20 se je tako pred kot po popravkih avtomatski igralec končal s pora
 
 Pokrite napake: prečkanje vogalov zidov in tarč, najbližja tarča, preboj v istem koraku, tarča pred zidom, natančno odpiranje vrat in regeneracija, izgubljen spust leve miškine tipke, prenos napredka med napravami, izčrpane možnosti nadgradenj in neveljaven shranjeni rekord. Novi preizkusi so vključeni v tests/check.js. Prava izvedba obeh strani testov v brskalniku in osebni preizkus na Windows ostajata odprta.
 
+## Uravnoteženje in optimizacija 16. 12. 2026
+
+Primerjava dejanske igralne logike v izoliranem JS okolju z nadomestnimi DOM, Canvas, Audio in localStorage. Za vsako nastavitev štiri prioritete nadgradenj, semena 1–12, skupaj 48 kampanj. Avtomatski igralec uporablja enake poti in igralne vhode; ne dodeljuje si zdravja ali prehodov. Rezultati niso meritev človeške igre.
+
+| Strategija | Pred spremembami | Po spremembah |
+|---|---:|---:|
+| Uravnotežena (balanced) | 12/12 | 12/12 |
+| Obrambna (defense) | 7/12 | 12/12 |
+| Gibanje in streljanje (mobility) | 0/12 | 8/12 |
+| Regeneracija (recovery) | 0/12 | 12/12 |
+| Skupaj | 19/48 | 44/48 |
+
+| Sektor | Dokončani pred / po | Povprečen čas po (s) | Povprečen HP po |
+|---|---:|---:|---:|
+| Skladišče | 48 / 48 | 24,4 | 15,0 |
+| Laboratorij | 48 / 48 | 5,7 | 28,1 |
+| Garaža | 48 / 48 | 23,7 | 30,8 |
+| Elektrarna | 26 / 48 | 31,4 | 27,2 |
+| Ploščad | 19 / 44 | 92,1 | 19,7 |
+
+Povprečja vključujejo le dokončane sektorje. Preizkušeni so bili blažji in močnejši posegi v šefa, število okrepitev, trajanje relejev ter začetne položaje nasprotnikov. Izbrani poseg ohrani 60 HP Varuha, 8 začetnih nasprotnikov na ploščadi, do 3 okrepitve na 14 s pri meji 12, 6 začetnih nasprotnikov v elektrarni z zamaknjenim prvim valom, 5-sekundne releje in 2 HP regeneracije na 10 s. Preostale 4 kampanje (mobility, semena 4, 6, 8, 10) se končajo s porazom na ploščadi; zmaga ni zagotovljena.
+
+Ponovljiv preizkus v brskalniku: `tests/campaign.html?seed=1&strategy=balanced` (strategije balanced, defense, mobility, recovery). Brez parametrov ostane običajna naključna kampanja.
+
+- Razširjeni preizkus pravil: 10 × 87 PASS in DONE.
+- Optimizacija trkov: med 20.000 naključnimi primeri sta prejšnji in optimizirani sweepAabb vrnila enak rezultat.
+- V 48 kampanjah je široki preizkus pred natančnim izračunom izločil 8.239.566 od 8.271.935 klicev sweepAabb (99,61 %). To meri izločene klice, ne pospeška FPS.
+- Priklop se izriše nad temo; zdravje in barva ure se v DOM zapišeta le ob spremembi. Dejanski izris, FPS, glasnost in brskalniška združljivost po spremembah še niso izmerjeni.
+
 ## Osebni preizkus na Windows — odprto
 
-Razširi aktualni projektni ZIP, dvoklikni `ZAZENI.bat` ali izvedi `python zagon.py`, odpri igro ter obe strani testov. Pri aktualnem preizkusu pravil pričakuj 81 PASS in DONE, pri preizkusu poti pa WON in DONE; če pot zaradi naključnosti ne uspe, zabeleži tudi neuspeh in vzrok. Osebno preizkusi kontrolo sprinta, priklop, prehod, glasbo in učinke ter zabeleži dejansko trajanje igranja.
+Razširi aktualni projektni ZIP, dvoklikni `ZAZENI.bat` ali izvedi `python zagon.py`, odpri igro ter obe strani testov. Pri aktualnem preizkusu pravil pričakuj 87 PASS in DONE, pri preizkusu poti pa WON in DONE; če pot zaradi naključnosti ne uspe, zabeleži tudi neuspeh in vzrok. Osebno preizkusi kontrolo sprinta, priklop, prehod, glasbo in učinke ter zabeleži dejansko trajanje igranja.
 
 | Podatek | Dejanski rezultat (izpolni študent) |
 |---|---|

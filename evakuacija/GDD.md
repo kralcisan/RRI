@@ -34,13 +34,13 @@ Pet povezanih industrijskih prostorov ima lastne ovire, barve in glasbo. Zelene 
 | Okuženi | 28 | 76 | 2 | Od začetka |
 | Razparač | 22 | 144 | 1 | Od vala 3 ali od laboratorija |
 | Rogati velikan | 36 | 48 | 6 | Od vala 6 ali od garaže |
-| Varuh | 72 | 68 | 65 | Po 45 s na ploščadi |
+| Varuh | 72 | 68 | 60 | Po 45 s na ploščadi |
 
 Običajnim trem tipom se prišteje 4 px/s za vsak sektor po skladišču. Varuh po 3 s prvič udari. Krog s polmerom 68 px pokaže 1,4 s prej. Zadet je igralec s središčem v krogu. Naslednji napadi se ponovijo po 5 s, pod polovico HP na 3,5 s. Veljajo ista zaščita in oklep kot ob stiku. Zidovi ustavljajo premike in strele.
 
 ## 7. Napredovanje
 
-[Pregled nalog in časov](README.md#pot-do-helikopterja). Prvi štirje sektorji imajo vsak po 120 s, ploščad 150 s. Začetno število nasprotnikov je 5 + indeks sektorja od 0 do 4. V prvih štirih sektorjih prazen val sproži dva dodatna nasprotnika glede na prejšnji val, največ 16. Na ploščadi pridejo na 12 s do štiri okrepitve, dokler je skupno manj kot 13 nasprotnikov. Varuh se pojavi neodvisno. Po odklepu ni novih valov. Vrata se odpirajo 1,1 s. Štejejo prehod skozi odprtino, oba pogoja za evakuacijo in preostali čas. Pri 0 HP ali izteku časa sledi poraz. Čas ima prednost pred škodo in napredovanjem.
+[Pregled nalog in časov](README.md#pot-do-helikopterja). Prvi štirje sektorji imajo vsak po 120 s, ploščad 150 s. Začetno število nasprotnikov po sektorjih je 5, 6, 7, 6 in 8. V elektrarni je prvi val zamaknjen od prvega releja; priklop vsakega releja traja 5 s, priklop generatorja v garaži pa 6 s. V prvih štirih sektorjih prazen val sproži dva dodatna nasprotnika glede na prejšnji val, največ 16. Na ploščadi pridejo na 14 s do tri okrepitve, dokler je skupno manj kot 12 nasprotnikov. Varuh se pojavi neodvisno in lahko začasno poveča število za ena. Po odklepu ni novih valov. Vrata se odpirajo 1,1 s. Štejejo prehod skozi odprtino, oba pogoja za evakuacijo in preostali čas. Pri 0 HP ali izteku časa sledi poraz. Čas ima prednost pred škodo in napredovanjem.
 
 Navaden poraz nasprotnika prinese 10 točk, Varuh 500, opravljena posamezna dostava, kartica, generator ali rele po 100. Prehod ohrani HP in doda do 10 HP. Vsako nadgradnjo lahko vzameš enkrat.
 
@@ -51,7 +51,7 @@ Navaden poraz nasprotnika prinese 10 točk, Varuh 500, opravljena posamezna dost
 | Moč | 2 škode na tarčo |
 | Hitri streli | Premor 0,16 s |
 | Oklep | Prejeta škoda 3 HP |
-| Regeneracija | +1 HP na 10 s igranja |
+| Regeneracija | +2 HP na 10 s igranja |
 | Preboj | Do dve različni tarči na projektil |
 
 ## 8. Stanja
@@ -60,7 +60,7 @@ MENU → Enter → PLAYING. Premor s P ali ob izgubi fokusa ustavi simulacijo in
 
 ## 9. Vmesnik
 
-HUD kaže sektor, zdravje, cilj, čas, val, točke in rekord. Na strehi sta ločeno prikazana čas do prihoda in preostali čas do poraza. Ob šefu vidiš njegovo palico. Pod platnom so sprotni namigi. M upravlja vse zvoke, B glasbo.
+HUD kaže sektor, zdravje, cilj, čas, val, točke in rekord. Na strehi sta ločeno prikazana čas do prihoda in preostali čas do poraza. Ob šefu vidiš njegovo palico. Merilnik priklopa ostane viden tudi nad temnim prelivom elektrarne. Pod platnom so sprotni namigi. M upravlja vse zvoke, B glasbo.
 
 ## 10. Grafika in zvok
 
@@ -68,7 +68,7 @@ HUD kaže sektor, zdravje, cilj, čas, val, točke in rekord. Na strehi sta loč
 
 ## 11. Tehnika
 
-Canvas 960 × 540, CSS, ES Modules in requestAnimationFrame. Zgornja meja dt je 0,05 s. AABB in ločeno razreševanje osi omogočata drsenje. Pri projektilu sweepAabb izračuna prvi čas prekrivanja vzdolž celotnega premika; bližja tarča ima prednost, zid pa ustavi strel. Preboj lahko zadene dve različni tarči tudi v istem koraku. localStorage shrani rekord, ob omejeni shrambi ostane na voljo znotraj seje.
+Canvas 960 × 540, CSS, ES Modules in requestAnimationFrame. Zgornja meja dt je 0,05 s. AABB in ločeno razreševanje osi omogočata drsenje. Pri projektilu sweepAabb izračuna prvi čas prekrivanja vzdolž celotnega premika; bližja tarča ima prednost, zid pa ustavi strel. Preboj lahko zadene dve različni tarči tudi v istem koraku. Hiter široki preizkus izloči oddaljene entitete pred izračunom natančnega časa trka. DOM merilnik zdravja in barva časovnika se posodobita le ob spremembi. localStorage shrani rekord, ob omejeni shrambi ostane na voljo znotraj seje.
 
 ## 12. Razlika od LAB08
 
@@ -85,3 +85,5 @@ Sledenje lahko obstane ob zidu. Odmakni se v prehod. Pri težavah z zvokom ostan
 15. 12. 2026 · Prenašanje in časovni priklop na osnovi LAB08, nato animacije pošasti, glasba in učinki. Razširitev iste igre na pet sektorjev, sedem nadgradenj in evakuacijo. Pri preizkusu so bile odstranjene podvojene okrepitve na ploščadi. Pri izvedbi in testih je pomagal AI. Osebne spremembe dopiši v [refleksijo](AI-REFLEKSIJA.md).
 
 16. 12. 2026 · Tehnična stabilizacija s pomočjo AI: zvezno preverjanje trkov projektilov, vrstni red zadetkov, izgubljen spust miške, natančni časovni pragovi, veljavnost rekorda ter varnejša izbira nadgradenj. Brez novih mehanik ali spremembe časovnih omejitev, HP in hitrosti. Rezultati regresij so v TESTI.md.
+
+16. 12. 2026 · Uravnoteženje s pomočjo AI: petsekundni releji, premik prvega vala elektrarne, zmernejše okrepitve na ploščadi, Varuh s 60 HP ter močnejša regeneracija. Ohranjenih je vseh sedem nadgradenj in pet sektorjev. Osnovni HP, hitrost, škoda, časovne meje in prihod helikopterja niso spremenjeni. Simulacije štirih strategij in omejitve so zapisane v TESTI.md.

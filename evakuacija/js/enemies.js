@@ -1,4 +1,4 @@
-import { BOSS_HP, BOSS_TIME } from "./config.js";
+import { BOSS_HP, BOSS_TIME, FINALE_REINFORCE_INTERVAL, FINALE_REINFORCE_GROUP, FINALE_ENEMY_CAP } from "./config.js";
 import { play } from "./audio.js";
 import { hurtPlayer } from "./player.js";
 import { burst, fx } from "./effects.js";
@@ -33,18 +33,22 @@ export function spawnWave(n) {
   world.wave = n;
   world.enemies = [];
   const spots = edgeSpots();
-  addGroup(Math.min(16, FIRST_WAVE + WAVE_GROWTH * (n - 1) + world.level), spots);
+  const initial = world.sector.initialEnemies ?? FIRST_WAVE + world.level;
+  addGroup(Math.min(16, initial + WAVE_GROWTH * (n - 1)), spots);
   placePack();
 }
 
 function addGroup(count, spots) {
   const n = world.wave;
+  if (!spots.length || count <= 0) return;
+  // Prvi val elektrarne ne obkroži prvega releja že ob vstopu.
+  const offset = n === 1 ? (world.sector.spawnOffset ?? 0) : 0;
   for (let i = 0; i < count; i++) {
     let kind = "walker";
     if ((world.level >= 1 || n >= FAST_WAVE) && i % 4 === 1) kind = "runner";
     if ((world.level >= 2 || n >= STRONG_WAVE) && i % 10 === 0) kind = "strong";
     const spec = KINDS[kind];
-    const spot = spots[(i + n - 1) % spots.length];
+    const spot = spots[(i + n - 1 + offset) % spots.length];
     world.enemies.push({ ...spot, ...spec, kind, phase: i * 1.7, maxHp: spec.hp, flash: 0 });
     if (world.level > 0) world.enemies[world.enemies.length-1].speed += 4 * world.level;
   }
@@ -76,9 +80,9 @@ export function updateFinale(dt) {
   w.reinforce -= dt;
   if (w.reinforce <= 1e-9) {
     w.wave++;
-    addGroup(Math.min(4, 13 - w.enemies.length), edgeSpots());
+    addGroup(Math.min(FINALE_REINFORCE_GROUP, FINALE_ENEMY_CAP - w.enemies.length), edgeSpots());
     placePack();
-    w.reinforce += 12;
+    w.reinforce += FINALE_REINFORCE_INTERVAL;
   }
   if (!w.boss && w.elapsed + 1e-9 >= BOSS_TIME) {
     w.boss = {

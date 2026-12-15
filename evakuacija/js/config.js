@@ -43,7 +43,11 @@ export const CELLS = [
 
 export const ARRIVAL = 90;
 export const BOSS_TIME = 45;
-export const BOSS_HP = 65;
+export const BOSS_HP = 60;
+export const REGEN_AMOUNT = 2;
+export const FINALE_REINFORCE_INTERVAL = 14;
+export const FINALE_REINFORCE_GROUP = 3;
+export const FINALE_ENEMY_CAP = 12;
 export const DOOR_TIME = 1.1;
 
 function wall(x, y, w, h) { return {x, y, w, h}; }
@@ -59,7 +63,8 @@ export const sectors = [
     targets: [{x:100,y:112},{x:455,y:407},{x:763,y:110}], seconds: 6 },
   { name: "Elektrarna", task: "Releji", music: "grid", floor: "#23203a", accent: "#d0a6ff",
     walls: [wall(184,157,184,50),wall(562,132,180,51),wall(365,348,63,124),wall(586,340,155,48)],
-    targets: [{x:72,y:71},{x:778,y:417},{x:70,y:421},{x:767,y:62}], seconds: 6 },
+    targets: [{x:72,y:71},{x:778,y:417},{x:70,y:421},{x:767,y:62}], seconds: 5,
+    initialEnemies: 6, spawnOffset: 6 },
   { name: "Evakuacijska ploščad", task: "Prihod", music: "rescue", floor: "#302034", accent: "#ff9782",
-    walls: [wall(185,114,122,42),wall(635,391,122,42)], targets: [], seconds: 0 },
+    walls: [wall(185,114,122,42),wall(635,391,122,42)], targets: [], seconds: 0, initialEnemies: 8 },
 ];

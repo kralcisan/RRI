@@ -45,6 +45,9 @@ export function moveWithWalls(entity, dx, dy) {
 // Rezultat je delež koraka [0, 1); null pomeni, da ni prekrivanja.
 // Tudi pri hitrem diagonalnem strelu zaznamo prečkan vogal.
 export function sweepAabb(a, b, dx, dy) {
+  // Poceni širok preizkus izloči oddaljene entitete pred izračunom časa trka.
+  if (Math.max(a.x,a.x+dx)+a.w <= b.x || Math.min(a.x,a.x+dx) >= b.x+b.w ||
+      Math.max(a.y,a.y+dy)+a.h <= b.y || Math.min(a.y,a.y+dy) >= b.y+b.h) return null;
   if (aabbOverlap(a, b)) return 0;
   let enter = -Infinity, leave = Infinity;
   for (const [min, max, otherMin, otherMax, delta] of [

@@ -9,7 +9,7 @@ import {update,resetGame,parseRecord} from "../js/game.js";
 import {resetMission,interact,updateDelivery} from "../js/mission.js";
 import {draw} from "../js/render.js";
 import {aabbOverlap,hitsWall} from "../js/collision.js";
-import {EXIT,walls,DOOR_TIME} from "../js/config.js";
+import {EXIT,walls,DOOR_TIME,BOSS_HP,REGEN_AMOUNT,FINALE_REINFORCE_INTERVAL,FINALE_ENEMY_CAP} from "../js/config.js";
 const p=w.player;
 function key(key,down=true){
   window.dispatchEvent(new KeyboardEvent(down?"keydown":"keyup",{key}));
@@ -164,11 +164,11 @@ try{
   exitRoom();
   place(w.cells[1].x,w.cells[1].y);key("e");tick(10);
   check(!w.active && !w.delivered,"napačen vrstni red");
-  for(let i=0;i<4;i++){pickup();tick(180);draw();tick(180);}
+  for(let i=0;i<4;i++){pickup();tick(150);draw();tick(149);check(w.delivered===i,"rele pred 5 s "+i);tick(1);}
   check(w.unlocked && w.delivered===4,"elektrarna");
   exitRoom();
   w.elapsed=45;tick(1);
-  check(w.boss && w.boss.hp===65 && !hitsWall(w.boss),"Varuh");
+  check(w.boss && w.boss.hp===BOSS_HP && BOSS_HP===60 && !hitsWall(w.boss),"Varuh");
   w.boss.speed=0;
   tick(110);draw();check(w.boss.target,"opozorilo");
   const oldHp=p.hp;
@@ -190,7 +190,7 @@ try{
   for(const perk of Object.values(found)){w.choices=[perk];applyPerk(0);}
   check(p.maxHp===40 && p.speed===352 && w.perks.length===7,"vseh sedem nadgradenj");
   hurtPlayer();check(p.hp===37,"oklep");
-  w.regenTime=9.99;tick(1);check(p.hp===38,"regeneracija");
+  w.regenTime=9.99;tick(1);check(p.hp===37+REGEN_AMOUNT && REGEN_AMOUNT===2,"regeneracija");
   w.enemies=[495,520].map(x=>({...KINDS.strong,x,y:254,phase:0,kind:"strong"}));
   w.mouse.x=700;w.mouse.y=270;shoot();check(Math.abs(w.shotTimer-.16)<1e-8,"hitrejši streli");
   for(let i=0;i<10;i++)updateBullets(.01);
@@ -201,7 +201,7 @@ try{
   w.regenTime=0; p.hp=30; w.pack=null;
   w.enemies=[]; w.unlocked=true;
   for(let i=0;i<300;i++)update(1/30);
-  check(p.hp===31 && w.regenTime<1e-8,"regeneracija pri 30 FPS točno po 10 s");
+  check(p.hp===32 && w.regenTime<1e-8,"regeneracija pri 30 FPS točno po 10 s");
   resetGame();
   const savedWalls=walls.slice();
   walls.splice(0,walls.length);
@@ -243,6 +243,11 @@ try{
   w.canvas.dispatchEvent(new MouseEvent("mousemove",{buttons:0,clientX:700,clientY:270}));
   check(!w.mouse.down && w.mouse.clicked,"vrnitev miške brez leve tipke konča držanje in ohrani kratek klik");
   check(parseRecord("42")===42 && [null,"Infinity","-1","1.5","abc","9007199254740992"].every(x=>parseRecord(x)===0),"neveljaven shranjeni rekord se zavrne");
+  resetGame();
+  resetMission(3);spawnWave(1);
+  check(w.enemies.length===6 && w.sector.seconds===5,"elektrarna: šest nasprotnikov, petsekundni releji");
+  resetMission(4);spawnWave(1);
+  check(w.enemies.length===8 && w.reinforce===14 && FINALE_REINFORCE_INTERVAL===14 && FINALE_ENEMY_CAP===12,"ploščad: začetni val in meje okrepitev");
   resetGame();
   HTMLMediaElement.prototype.play = originalPlay;
   HTMLMediaElement.prototype.pause = originalPause;

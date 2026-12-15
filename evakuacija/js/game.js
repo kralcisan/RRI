@@ -1,4 +1,4 @@
-import { EXIT } from "./config.js";
+import { EXIT, REGEN_AMOUNT } from "./config.js";
 import { resetEffects, updateEffects, fx, burst, reward } from "./effects.js";
 import { play, stopSounds, startMusic, syncMusic } from "./audio.js";
 import { resetMission, updateDelivery, atExit } from "./mission.js";
@@ -75,7 +75,7 @@ function updateHealth(dt) {
   if (has("regen")) {
     w.regenTime += dt;
     if (w.regenTime + 1e-9 >= 10) {
-      p.hp = Math.min(p.maxHp, p.hp+1);
+      p.hp = Math.min(p.maxHp, p.hp+REGEN_AMOUNT);
       w.regenTime = Math.max(0, w.regenTime - 10);
     }
   }
