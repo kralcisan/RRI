@@ -262,7 +262,7 @@ function hint() {
   }
   if (w.active) return "Ostani na napravi do konca zagona. Medtem lahko streljaš.";
   if (w.level===3) return "Obnovi napajanje  ·  Stopi na označeni rele R"+(w.delivered+1)+" in pritisni E.";
-  if (w.level===2) return "Stopi na generator, pritisni E in ga brani 6 sekund.";
+  if (w.level===2) return "Stopi na generator, pritisni E in ga brani "+w.sector.seconds+" sekund.";
   if (w.level===1) return "Zberi tri modre kartice  ·  Stopi na kartico in pritisni E.";
   if (w.carrying && aabbOverlap(w.player, EXIT)) return "Priklop poteka. Ostani v območju in se brani!";
   if (w.carrying) return "Baterijo nesi desno do izhoda  →  Sprint je izključen. Z E jo odložiš.";
@@ -286,7 +286,7 @@ function hud() {
   setText("sector", "/ 0"+(w.level+1)+" · "+w.sector.name);
   setText("best",w.best);
   setText("objective",w.sector.task);
-  setText("cells", w.level===4 ? Math.max(0,Math.ceil(ARRIVAL-w.elapsed))+" s" : w.delivered+" / "+w.sector.targets.length);
+  setText("cells", w.level===4 ? Math.max(0,Math.ceil(ARRIVAL-w.elapsed-1e-9))+" s" : w.delivered+" / "+w.sector.targets.length);
   setText("wave", w.wave || "–");
   setText("score", w.score);
   setText("hint", hint());

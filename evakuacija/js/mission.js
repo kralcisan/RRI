@@ -66,18 +66,22 @@ export function interact() {
     w.cells.splice(i, 1);
     completeTarget(item.x, item.y);
   } else if (w.level === 2 || (w.level === 3 && i === 0)) {
-    if (!w.active) play("pickup");
-    w.active = item;
+    if (w.active !== item) {
+      w.charge = 0;
+      play("pickup");
+      w.active = item;
+    }
   }
 }
 
 export function updateDelivery(dt) {
   if (w.unlocked) {
     w.door = Math.min(1, w.door + dt / DOOR_TIME);
+    if (w.door + 1e-9 >= 1) w.door = 1;
     return;
   }
   if (w.level === 4) {
-    if (w.elapsed >= ARRIVAL && w.bossDefeated) unlock();
+    if (w.elapsed + 1e-9 >= ARRIVAL && w.bossDefeated) unlock();
     return;
   }
   const target = w.carrying ? EXIT : w.active;

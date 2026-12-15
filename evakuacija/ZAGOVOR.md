@@ -33,7 +33,7 @@
 16. **Zakaj so učinki ločeni od trkov?** Delci živijo kratek čas v svojem seznamu. Ob izteku se izbrišejo in ne spreminjajo HP ali rezultata.
 
 17. **Zakaj tri ponudbe nikoli niso enake?** offerPerks izloči pridobljene sposobnosti in vsako izbrano odstrani iz začasnega seznama. Pred četrto izbiro so na voljo še štiri.
-18. **Zakaj preboj dvakrat ne zadene iste tarče?** Vsak projektil hrani seznam že zadetih objektov. Pri naslednjem trku jih preskoči.
+18. **Zakaj preboj dvakrat ne zadene iste tarče?** Vsak projektil hrani seznam že zadetih objektov. Pri naslednjem trku jih preskoči. sweepAabb preveri celoten premik, zadetke razvrsti po času prekrivanja in ustavi projektil ob zidu. Tako dve tarči lahko zadene tudi v istem koraku.
 19. **Kako deluje tema?** Čez areno narišem radialni preliv okoli igralca, po vsakem releju se polmer poveča za 35 px. Naslednji cilj označim nad prelivom.
 20. **Kaj se prenese v naslednji sektor?** Rezultat, nadgradnje in HP z dodatkom do 10. Nova postavitev, nasprotniki, časovnik in predmeti se nastavijo znova.
 21. **Zakaj prihod helikopterja še ni dovolj?** Oba pogoja morata veljati hkrati. Čas na ploščadi je vsaj 90 s in Varuh je premagan. Šele nato se odpre izhod.

@@ -68,7 +68,7 @@ HUD kaže sektor, zdravje, cilj, čas, val, točke in rekord. Na strehi sta loč
 
 ## 11. Tehnika
 
-Canvas 960 × 540, CSS, ES Modules in requestAnimationFrame. Zgornja meja dt je 0,05 s. AABB in ločeno razreševanje osi omogočata drsenje. localStorage shrani rekord, ob omejeni shrambi ostane na voljo znotraj seje.
+Canvas 960 × 540, CSS, ES Modules in requestAnimationFrame. Zgornja meja dt je 0,05 s. AABB in ločeno razreševanje osi omogočata drsenje. Pri projektilu sweepAabb izračuna prvi čas prekrivanja vzdolž celotnega premika; bližja tarča ima prednost, zid pa ustavi strel. Preboj lahko zadene dve različni tarči tudi v istem koraku. localStorage shrani rekord, ob omejeni shrambi ostane na voljo znotraj seje.
 
 ## 12. Razlika od LAB08
 
@@ -83,3 +83,5 @@ Sledenje lahko obstane ob zidu. Odmakni se v prehod. Pri težavah z zvokom ostan
 ## 14. Dnevnik
 
 15. 12. 2026 · Prenašanje in časovni priklop na osnovi LAB08, nato animacije pošasti, glasba in učinki. Razširitev iste igre na pet sektorjev, sedem nadgradenj in evakuacijo. Pri preizkusu so bile odstranjene podvojene okrepitve na ploščadi. Pri izvedbi in testih je pomagal AI. Osebne spremembe dopiši v [refleksijo](AI-REFLEKSIJA.md).
+
+16. 12. 2026 · Tehnična stabilizacija s pomočjo AI: zvezno preverjanje trkov projektilov, vrstni red zadetkov, izgubljen spust miške, natančni časovni pragovi, veljavnost rekorda ter varnejša izbira nadgradenj. Brez novih mehanik ali spremembe časovnih omejitev, HP in hitrosti. Rezultati regresij so v TESTI.md.

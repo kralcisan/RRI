@@ -13,7 +13,11 @@ import { has, resetPerks, offerPerks, applyPerk } from "./upgrades.js";
 
 let lastTime = null;
 const recordKey = location.search === "?test" ? "loa.test.best" : "loa.campaign.best";
-try { w.best = Number(localStorage.getItem(recordKey)) || 0; }
+export function parseRecord(value) {
+  const n = Number(value);
+  return Number.isSafeInteger(n) && n >= 0 ? n : 0;
+}
+try { w.best = parseRecord(localStorage.getItem(recordKey)); }
 catch { w.best = 0; }
 
 function saveRecord() {
@@ -70,9 +74,9 @@ function updateHealth(dt) {
   collectPack();
   if (has("regen")) {
     w.regenTime += dt;
-    if (w.regenTime >= 10) {
+    if (w.regenTime + 1e-9 >= 10) {
       p.hp = Math.min(p.maxHp, p.hp+1);
-      w.regenTime -= 10;
+      w.regenTime = Math.max(0, w.regenTime - 10);
     }
   }
   if (p.hp > before) {

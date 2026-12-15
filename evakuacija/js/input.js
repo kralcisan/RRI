@@ -67,7 +67,14 @@ export function bindControls(resetGame, choose) {
   });
 }
 
+function releaseMissingButton(e) {
+  // Če spust miške zunaj okna ni bil dostavljen, ga prepoznamo ob vrnitvi.
+  if (world.mouse.down && (e.buttons & 1) === 0) world.mouse.down = false;
+}
+window.addEventListener("mousemove", releaseMissingButton);
+
 function mouseOnCanvas(e) {
+  if (e.type === "mousemove") releaseMissingButton(e);
   const rect = world.canvas.getBoundingClientRect();
   world.mouse.x = (e.clientX - rect.left) * world.W / rect.width;
   world.mouse.y = (e.clientY - rect.top) * world.H / rect.height;

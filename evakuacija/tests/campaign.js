@@ -29,7 +29,7 @@ function aim(){
   const distance=e=>Math.hypot(e.x+e.w/2-p.x-16,e.y+e.h/2-p.y-16);
   const target=w.enemies.reduce((a,b)=>distance(a)<distance(b)?a:b);
   w.canvas.dispatchEvent(new MouseEvent(w.mouse.down?"mousemove":"mousedown",{
-    clientX:rect.left+(target.x+target.w/2)*rect.width/w.W,
+    buttons:1, clientX:rect.left+(target.x+target.w/2)*rect.width/w.W,
     clientY:rect.top+(target.y+target.h/2)*rect.height/w.H
   }));
 }

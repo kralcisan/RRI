@@ -5,10 +5,11 @@ import {shoot,updateBullets} from "../js/bullets.js";
 import {fx} from "../js/effects.js";
 import {KINDS} from "../js/config.js";
 import {world as w} from "../js/world.js";
-import {update,resetGame} from "../js/game.js";
+import {update,resetGame,parseRecord} from "../js/game.js";
+import {resetMission,interact,updateDelivery} from "../js/mission.js";
 import {draw} from "../js/render.js";
 import {aabbOverlap,hitsWall} from "../js/collision.js";
-import {EXIT} from "../js/config.js";
+import {EXIT,walls,DOOR_TIME} from "../js/config.js";
 const p=w.player;
 function key(key,down=true){
   window.dispatchEvent(new KeyboardEvent(down?"keydown":"keyup",{key}));
@@ -118,7 +119,7 @@ try{
     const target=w.enemies.reduce((a,b)=>distance(a)<distance(b)?a:b);
     const rect=w.canvas.getBoundingClientRect();
     const event=new MouseEvent(steps===1?"mousedown":"mousemove",{
-      clientX:rect.left+(target.x+target.w/2)*rect.width/w.W,
+      buttons:1, clientX:rect.left+(target.x+target.w/2)*rect.width/w.W,
       clientY:rect.top+(target.y+target.h/2)*rect.height/w.H
     });
     w.canvas.dispatchEvent(event);
@@ -194,6 +195,54 @@ try{
   w.mouse.x=700;w.mouse.y=270;shoot();check(Math.abs(w.shotTimer-.16)<1e-8,"hitrejši streli");
   for(let i=0;i<10;i++)updateBullets(.01);
   check(!w.bullets.length && w.enemies.every(e=>e.hp===4),"dve različni tarči, dvojna škoda");
+  // Regresije: hitri diagonalni streli, vrstni red, čas in vhod.
+  offerPerks();
+  check(w.choices.length===0,"izčrpane nadgradnje brez praznih kartic");
+  w.regenTime=0; p.hp=30; w.pack=null;
+  w.enemies=[]; w.unlocked=true;
+  for(let i=0;i<300;i++)update(1/30);
+  check(p.hp===31 && w.regenTime<1e-8,"regeneracija pri 30 FPS točno po 10 s");
+  resetGame();
+  const savedWalls=walls.slice();
+  walls.splice(0,walls.length);
+  const target=(x,y)=>({...KINDS.runner,x,y,hp:3,maxHp:3,kind:"runner"});
+  const bullet=(x,y,vx=1,vy=0,limit=1)=>({x,y,vx,vy,w:8,h:8,limit,hit:[]});
+  // Strel v enem koraku prečka vogal, ob koncu se ne prekriva več.
+  walls.push({x:100,y:100,w:36,h:36});
+  w.enemies=[]; w.bullets=[bullet(84,126,Math.SQRT1_2,Math.SQRT1_2)];
+  updateBullets(.05);
+  check(!w.bullets.length,"diagonalni strel ne preskoči vogala zidu");
+  walls.length=0;
+  const corner=target(100,114);
+  w.enemies=[corner];w.bullets=[bullet(84,126,Math.SQRT1_2,Math.SQRT1_2)];
+  updateBullets(.05);
+  check(corner.hp===2 && !w.bullets.length,"diagonalni strel ne preskoči vogala tarče");
+  const far=target(120,100),near=target(110,100);
+  w.enemies=[far,near];w.bullets=[bullet(90,100)];
+  updateBullets(.05);
+  check(near.hp===2 && far.hp===3,"bližja tarča ima prednost pred vrstnim redom seznama");
+  w.bullets=[bullet(90,100,1,0,2)];
+  updateBullets(.05);
+  check(near.hp===1 && far.hp===2 && !w.bullets.length,"preboj zadene dve tarči tudi v istem koraku");
+  const front=target(101,100),behind=target(125,100);
+  walls.push({x:120,y:90,w:36,h:50});
+  w.enemies=[behind,front];w.bullets=[bullet(90,100,1,0,2)];
+  updateBullets(.05);
+  check(front.hp===2 && behind.hp===3 && !w.bullets.length,"strel zadene tarčo pred zidom, ne tarče za njim");
+  walls.splice(0,walls.length,...savedWalls);
+  resetGame();
+  w.unlocked=true;
+  for(let i=0;i<Math.round(DOOR_TIME*60);i++)updateDelivery(1/60);
+  check(w.door===1,"vrata se odprejo točno pri 1,1 s");
+  resetMission(2);
+  place(w.cells[0].x,w.cells[0].y);interact();updateDelivery(2);
+  place(w.cells[1].x,w.cells[1].y);interact();
+  check(w.active===w.cells[1] && w.charge===0,"napredek priklopa se ne prenese na drugo napravo");
+  resetGame();
+  w.canvas.dispatchEvent(new MouseEvent("mousedown",{button:0,buttons:1,clientX:700,clientY:270}));
+  w.canvas.dispatchEvent(new MouseEvent("mousemove",{buttons:0,clientX:700,clientY:270}));
+  check(!w.mouse.down && w.mouse.clicked,"vrnitev miške brez leve tipke konča držanje in ohrani kratek klik");
+  check(parseRecord("42")===42 && [null,"Infinity","-1","1.5","abc","9007199254740992"].every(x=>parseRecord(x)===0),"neveljaven shranjeni rekord se zavrne");
   resetGame();
   HTMLMediaElement.prototype.play = originalPlay;
   HTMLMediaElement.prototype.pause = originalPause;

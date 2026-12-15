@@ -40,3 +40,25 @@ export function moveWithWalls(entity, dx, dy) {
   }
   clampToCanvas(entity);
 }
+
+// Čas prvega prekrivanja premikajočega pravokotnika z mirujočim.
+// Rezultat je delež koraka [0, 1); null pomeni, da ni prekrivanja.
+// Tudi pri hitrem diagonalnem strelu zaznamo prečkan vogal.
+export function sweepAabb(a, b, dx, dy) {
+  if (aabbOverlap(a, b)) return 0;
+  let enter = -Infinity, leave = Infinity;
+  for (const [min, max, otherMin, otherMax, delta] of [
+    [a.x, a.x+a.w, b.x, b.x+b.w, dx],
+    [a.y, a.y+a.h, b.y, b.y+b.h, dy],
+  ]) {
+    if (delta === 0) {
+      if (max <= otherMin || min >= otherMax) return null;
+      continue;
+    }
+    const t1 = (otherMin-max)/delta;
+    const t2 = (otherMax-min)/delta;
+    enter = Math.max(enter, Math.min(t1,t2));
+    leave = Math.min(leave, Math.max(t1,t2));
+  }
+  return enter < leave && leave > 0 && enter < 1 ? Math.max(0, enter) : null;
+}

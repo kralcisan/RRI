@@ -22,9 +22,26 @@ Preizkus pravil za posamezne robne primere nastavlja položaje, čas in HP. Test
 
 Prva pot na ploščadi se je končala s porazom po 42 s, ker sta se sprožala dva sistema za ustvarjanje nasprotnikov. Po spremembi na časovne okrepitve so uspeli trije zaporedni poskusi. Rezultat avtomatske poti ni meritev trajanja človeške igre.
 
+## Regresijski pregled 16. 12. 2026
+
+Pregledana je bila dejanska JavaScript koda vseh 14 modulov. Izolirano izvajanje z nadomestnimi objekti DOM, Canvas, Audio, dogodki in localStorage; generator naključij je ponovljiv (semena 1–10 za pravila, 1–20 za kampanjo). To ni nov test v pravem brskalniku niti meritev grafike, zvoka ali FPS. Dostop do oddaljenega repozitorija iz lokalnega okolja Chromium ni bil na voljo.
+
+| Preizkus | Rezultat |
+|---|---|
+| Prvotna pravila pred popravki | 5 × 70 PASS, DONE |
+| Ločene regresije pred popravki | 11/11 neuspešnih |
+| Ločene regresije po popravkih | 11/11 uspešnih |
+| Razširjeni tests/check.js | 10 × 81 PASS, DONE |
+| Celotna kampanja pred popravki | 19/20 WON |
+| Celotna kampanja po popravkih | 19/20 WON; enaki izidi pri istih semenih |
+
+Pri semenu 20 se je tako pred kot po popravkih avtomatski igralec končal s porazom zaradi izgube zdravja na ploščadi po 48,9 s, brez izjeme JavaScript. To je odprto vprašanje uravnoteženja, ne nov regresijski izid. Težavnosti nismo umetno zmanjšali. Izidi avtomatske strategije niso napoved uspešnosti človeka.
+
+Pokrite napake: prečkanje vogalov zidov in tarč, najbližja tarča, preboj v istem koraku, tarča pred zidom, natančno odpiranje vrat in regeneracija, izgubljen spust leve miškine tipke, prenos napredka med napravami, izčrpane možnosti nadgradenj in neveljaven shranjeni rekord. Novi preizkusi so vključeni v tests/check.js. Prava izvedba obeh strani testov v brskalniku in osebni preizkus na Windows ostajata odprta.
+
 ## Osebni preizkus na Windows — odprto
 
-Razširi aktualni projektni ZIP, dvoklikni `ZAZENI.bat` ali izvedi `python zagon.py`, odpri igro ter obe strani testov. Pri preizkusu pravil pričakuj 70 PASS in DONE, pri preizkusu poti pa WON in DONE; če pot zaradi naključnosti ne uspe, zabeleži tudi neuspeh in vzrok. Osebno preizkusi kontrolo sprinta, priklop, prehod, glasbo in učinke ter zabeleži dejansko trajanje igranja.
+Razširi aktualni projektni ZIP, dvoklikni `ZAZENI.bat` ali izvedi `python zagon.py`, odpri igro ter obe strani testov. Pri aktualnem preizkusu pravil pričakuj 81 PASS in DONE, pri preizkusu poti pa WON in DONE; če pot zaradi naključnosti ne uspe, zabeleži tudi neuspeh in vzrok. Osebno preizkusi kontrolo sprinta, priklop, prehod, glasbo in učinke ter zabeleži dejansko trajanje igranja.
 
 | Podatek | Dejanski rezultat (izpolni študent) |
 |---|---|

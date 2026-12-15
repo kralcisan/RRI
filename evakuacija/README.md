@@ -44,7 +44,7 @@ Izhodišče so [Nikova igra](https://github.com/kralcisan/RRI/commit/df5de4186c0
 - config.js in world.js določata podatke in trenutno stanje.
 - game.js vodi zanko, prehode, poraz, zmago in rekord.
 - mission.js in upgrades.js obdelata naloge in nadgradnje.
-- player.js, input.js, collision.js, bullets.js in enemies.js skrbijo za gibanje, dogodke, trke, strele in nasprotnike.
+- player.js, input.js, collision.js, bullets.js in enemies.js skrbijo za gibanje, dogodke, trke, strele in nasprotnike. Projektil preveri celotno pot koraka (sweepAabb), ne le končnega pravokotnika.
 - render.js, monsters.js, effects.js in audio.js skrbijo za grafiko, animacije in zvok.
 
 Grafika in sintetizirani zvoki so pripravljeni posebej za igro. Nova sredstva vključujejo SVG baterije, osem učinkov WAV, pet skladb OGG in grafiko Canvas, izdelane s pomočjo AI. CC0 1.0 je predlog, ne že potrjena licenca; potrditev je odprta. Izvor in status dovoljenj sta v [VIRI.md](assets/VIRI.md). Zombiji ne iščejo poti okoli zidov in se lahko prekrivajo. Igra je namenjena tipkovnici in miški. Shranjuje se le rekord, ne napredek kampanje. Pri zelo nizkem FPS se simulirani čas zaradi omejitve dt lahko upočasni. Osebni preizkus na Windows in poslušanje na predstavitvenem računalniku še nista potrjena.

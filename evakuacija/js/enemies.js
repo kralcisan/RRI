@@ -74,13 +74,13 @@ export function updateFinale(dt) {
   const w = world;
   if (w.level !== 4 || w.unlocked) return;
   w.reinforce -= dt;
-  if (w.reinforce <= 0) {
+  if (w.reinforce <= 1e-9) {
     w.wave++;
     addGroup(Math.min(4, 13 - w.enemies.length), edgeSpots());
     placePack();
-    w.reinforce = 12;
+    w.reinforce += 12;
   }
-  if (!w.boss && w.elapsed >= BOSS_TIME) {
+  if (!w.boss && w.elapsed + 1e-9 >= BOSS_TIME) {
     w.boss = {
       x:w.player.x > 480 ? 35 : 835, y:234, w:72, h:72, kind:"boss",
       color:"#ff566c", speed:68, phase:0, flash:0, hp:BOSS_HP, maxHp:BOSS_HP,
@@ -95,7 +95,7 @@ export function updateFinale(dt) {
   if (boss.cooldown <= 1.4 && !boss.target) {
     boss.target = { x:w.player.x+16, y:w.player.y+16 };
   }
-  if (boss.cooldown <= 0) {
+  if (boss.cooldown <= 1e-9) {
     const {x,y} = boss.target;
     burst(x,y,"#ff586f",32,240);
     if (Math.hypot(w.player.x+16-x, w.player.y+16-y) <= 68 && w.player.hurtTimer <= 0) {

@@ -26,7 +26,7 @@ export function has(id) {
 export function offerPerks() {
   const available = perks.filter(p => !has(p.id));
   w.choices = [];
-  while (w.choices.length < 3) {
+  while (w.choices.length < 3 && available.length > 0) {
     const index = Math.floor(Math.random() * available.length);
     w.choices.push(available.splice(index, 1)[0]);
   }

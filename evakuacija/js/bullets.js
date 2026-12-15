@@ -4,8 +4,8 @@ import { burst, reward } from "./effects.js";
 /**
  * Streljanje (teden 5). Krogla je pravokotnik, smer je enotski vektor.
  */
-import { POINTS_PER_KILL, BULLET_COOLDOWN, BULLET_SIZE, BULLET_SPEED } from "./config.js";
-import { aabbOverlap, hitsWall } from "./collision.js";
+import { POINTS_PER_KILL, BULLET_COOLDOWN, BULLET_SIZE, BULLET_SPEED, walls } from "./config.js";
+import { sweepAabb } from "./collision.js";
 import { world } from "./world.js";
 
 export function shoot() {
@@ -37,36 +37,51 @@ export function shoot() {
 
 export function updateBullets(dt) {
   const bullets = world.bullets;
-
   for (let i = bullets.length - 1; i >= 0; i--) {
     const b = bullets[i];
-    b.x += b.vx * BULLET_SPEED * dt;
-    b.y += b.vy * BULLET_SPEED * dt;
-
-    const offscreen = b.x + b.w < 0 || b.x > world.W || b.y + b.h < 0 || b.y > world.H;
-    if (offscreen || hitsWall(b)) {
-      if (!offscreen) burst(b.x+4, b.y+4, "#ffc16b", 6, 80);
+    const dx = b.vx * BULLET_SPEED * dt, dy = b.vy * BULLET_SPEED * dt;
+    let wallTime = Infinity;
+    for (const wall of walls) {
+      const t = sweepAabb(b, wall, dx, dy);
+      if (t !== null) wallTime = Math.min(wallTime, t);
+    }
+    // Najprej zadeni bližjo tarčo; zid ob istem času vedno ustavi strel.
+    const hits = [];
+    for (const enemy of world.enemies) {
+      if (b.hit.includes(enemy)) continue;
+      const t = sweepAabb(b, enemy, dx, dy);
+      if (t !== null && t < wallTime) hits.push({ enemy, t });
+    }
+    hits.sort((a, b) => a.t - b.t);
+    let spent = false;
+    for (const {enemy} of hits) {
+      b.hit.push(enemy);
+      enemy.hp = Math.max(0, enemy.hp - (has("power") ? 2 : 1));
+      enemy.flash = 0.14;
+      const x = enemy.x + enemy.w/2, y = enemy.y + enemy.h/2;
+      play(enemy.hp === 0 ? "kill" : "hit");
+      burst(x, y, enemy.color, enemy.hp === 0 ? 18 : 5, 120);
+      if (enemy.hp === 0) {
+        const points = enemy.kind === "boss" ? 500 : POINTS_PER_KILL;
+        if (enemy.kind === "boss") world.bossDefeated = true;
+        world.score += points;
+        reward(x, y, "+" + points, "#ffe28a");
+        world.enemies.splice(world.enemies.indexOf(enemy), 1);
+      }
+      if (b.hit.length >= b.limit) {
+        bullets.splice(i, 1);
+        spent = true;
+        break;
+      }
+    }
+    if (spent) continue;
+    if (wallTime !== Infinity) {
+      burst(b.x+dx*wallTime+4, b.y+dy*wallTime+4, "#ffc16b", 6, 80);
       bullets.splice(i, 1);
       continue;
     }
-
-    const j = world.enemies.findIndex(e => !b.hit.includes(e) && aabbOverlap(b, e));
-    if (j === -1) continue;
-    const enemy = world.enemies[j];
-    b.hit.push(enemy);
-    enemy.hp = Math.max(0, enemy.hp - (has("power") ? 2 : 1));
-    enemy.flash = 0.14;
-    const x = enemy.x + enemy.w/2;
-    const y = enemy.y + enemy.h/2;
-    play(enemy.hp === 0 ? "kill" : "hit");
-    burst(x, y, enemy.color, enemy.hp === 0 ? 18 : 5, 120);
-    if (enemy.hp === 0) {
-      const points = enemy.kind === "boss" ? 500 : POINTS_PER_KILL;
-      if (enemy.kind === "boss") world.bossDefeated = true;
-      world.score += points;
-      reward(x, y, "+" + points, "#ffe28a");
-      world.enemies.splice(j, 1);
-    }
-    if (b.hit.length >= b.limit) bullets.splice(i, 1);
+    b.x += dx;
+    b.y += dy;
+    if (b.x + b.w < 0 || b.x > world.W || b.y + b.h < 0 || b.y > world.H) bullets.splice(i, 1);
   }
 }
