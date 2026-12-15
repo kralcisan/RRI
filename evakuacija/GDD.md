@@ -2,15 +2,15 @@
 
 ## 1. Osnovni podatki
 
-Nik Kralj · RRI · pot A (nadgradnja lastne osnove LAB08) · akcijsko preživetje od zgoraj · namizni brskalnik. Cilj je 5–10 minut pri prvih uspešnih poskusih. Hitra avtomatizirana pot traja približno 3 minute. Trajanje človeške igre še ni izmerjeno.
+Nik Kralj · RRI · pot A (nadgradnja lastne osnove LAB08) · akcijsko preživetje od zgoraj · namizni brskalnik. Cilj je 5–10 minut pri prvih uspešnih poskusih. Hitra avtomatizirana pot traja približno 3 minute. Trajanje človeške igre še ni izmerjeno. Datum zadnje uskladitve GDD: 16. 12. 2026.
 
-## 2. Kratek opis
+## 2. Elevator pitch
 
-Skladišče je brez elektrike, edini izhod iz kompleksa je helikopter na strehi. Med prenašanjem baterij izgubiš sprint. Kasneje moraš vztrajati ob napravah, v temi najti pravo zaporedje relejev in premagati Varuha.
+Pobegni iz okuženega industrijskega kompleksa skozi pet sektorjev: prenašaj baterije brez sprinta, išči kartice, brani naprave in izbiraj nadgradnje med prehodi. Zmagaš, ko premagaš Varuha, dočakaš helikopter in prečkaš končni izhod; ob izgubi zdravja ali izteku časa sektorja izgubiš. Izziv je odločanje med vztrajanjem pri cilju in umikom pred nasprotniki.
 
 ## 3. Svet
 
-Pet povezanih industrijskih prostorov ima lastne ovire, barve in glasbo. Zelene oznake kažejo izhod, rumen obroč v temi označi naslednji rele, rdeč krog napoveduje napad.
+Pet povezanih industrijskih prostorov ima lastne ovire, barve in glasbo. Zelene oznake kažejo izhod, rumen obroč v temi označi naslednji rele, rdeč krog napoveduje napad. Ton je napet industrijski akcijski pobeg. Preverljivo izhodišče je učna Top-down Zombie Survival in Last One Alive LAB08; Dungeon Escape iz gradiv je primer sorodnega napredovanja skozi prostore, ne potrjen osebni navdih. Drugih referenčnih iger študent še ni navedel. Canvas 2D omogoča neposreden nadzor nad preglednimi pravokotnimi trki, pogledom od zgoraj in časovno zanko.
 
 ## 4. Jedrne mehanike
 
@@ -29,12 +29,12 @@ Pet povezanih industrijskih prostorov ima lastne ovire, barve in glasbo. Zelene 
 
 ## 6. Nasprotniki in ovire
 
-| Tip | Stranica | Osnovna hitrost | HP | Pojav |
-|---|---:|---:|---:|---|
-| Okuženi | 28 | 76 | 2 | Od začetka |
-| Razparač | 22 | 144 | 1 | Od vala 3 ali od laboratorija |
-| Rogati velikan | 36 | 48 | 6 | Od vala 6 ali od garaže |
-| Varuh | 72 | 68 | 60 | Po 45 s na ploščadi |
+| Tip | Stranica | Osnovna hitrost | HP | Vedenje / pojav | Točke |
+|---|---:|---:|---:|---|---:|
+| Okuženi | 28 | 76 | 2 | Sledi igralcu od začetka | 10 |
+| Razparač | 22 | 144 | 1 | Hiter seek od vala 3 ali laboratorija | 10 |
+| Rogati velikan | 36 | 48 | 6 | Počasen seek od vala 6 ali garaže | 10 |
+| Varuh | 72 | 68 | 60 | Seek in opozorjen krožni napad po 45 s na ploščadi | 500 |
 
 Običajnim trem tipom se prišteje 4 px/s za vsak sektor po skladišču. Varuh po 3 s prvič udari. Krog s polmerom 68 px pokaže 1,4 s prej. Zadet je igralec s središčem v krogu. Naslednji napadi se ponovijo po 5 s, pod polovico HP na 3,5 s. Veljajo ista zaščita in oklep kot ob stiku. Zidovi ustavljajo premike in strele.
 
@@ -56,29 +56,38 @@ Navaden poraz nasprotnika prinese 10 točk, Varuh 500, opravljena posamezna dost
 
 ## 8. Stanja
 
-MENU → Enter → PLAYING. Premor s P ali ob izgubi fokusa ustavi simulacijo in glasbo. Po izhodu TRANSITION zatemni platno v 0,65 s. UPGRADE čaka na izbiro. V zadnjem sektorju izhod sproži WON. GAME_OVER in WON omogočata R za nov začetek brez nadgradenj.
+MENU → Enter → PLAYING. Premor s P ali ob izgubi fokusa ustavi simulacijo in glasbo. Po izhodu TRANSITION zatemni platno v 0,65 s. UPGRADE čaka na izbiro. V zadnjem sektorju izhod sproži WON. GAME_OVER in WON omogočata R za nov začetek brez nadgradenj. Meni pokaže naslov in uvodne korake; PLAYING areno, cilj in HUD; PAUSED prekrivni napis; TRANSITION zatemnitev; UPGRADE tri kartice; GAME_OVER razlog poraza in rezultat; WON uspešno evakuacijo in rezultat.
 
 ## 9. Vmesnik
 
-HUD kaže sektor, zdravje, cilj, čas, val, točke in rekord. Na strehi sta ločeno prikazana čas do prihoda in preostali čas do poraza. Ob šefu vidiš njegovo palico. Merilnik priklopa ostane viden tudi nad temnim prelivom elektrarne. Pod platnom so sprotni namigi. M upravlja vse zvoke, B glasbo.
+HUD kaže sektor, zdravje, cilj, čas, val, točke in rekord. Na strehi sta ločeno prikazana čas do prihoda in preostali čas do poraza. Ob šefu vidiš njegovo palico. Merilnik priklopa ostane viden tudi nad temnim prelivom elektrarne. Pod platnom so sprotni namigi. M upravlja vse zvoke, B glasbo. Visokokontrastni svetli napisi na temni podlagi, ikone in številke dopolnjujejo barve; navodila in številke so podane tudi besedilno v HTML. Tipke 1–3 omogočajo izbiro nadgradnje brez klika. Nastavitev zmanjšanega gibanja omeji delce in premik plavajočih napisov, ne vseh animacij. Popolna dostopnost brez vida in upravljanje na dotik nista zagotovljena.
 
 ## 10. Grafika in zvok
 
 [Viri in status licence](assets/VIRI.md) vključujejo izvirni SVG baterije, pikselne like, osem učinkov WAV in pet skladb OGG. Uporaba je opisana tudi v README. CC0 1.0 je predlog za nova sredstva, ne že potrjena licenca; dokončna potrditev ostaja odprta.
 
+| Sredstvo | Izvedba | Vir / status |
+|---|---|---|
+| Baterija | assets/cell.svg | Generirano za igro s pomočjo AI; vključeno, predlog CC0 |
+| Igralec, nasprotniki in okolja | js/render.js, js/monsters.js | Canvas in pikselne maske; vključeno, predlog CC0 za novo grafiko |
+| Učinki | 8 WAV, vključno s shot.wav, hit.wav, kill.wav | Sinteza za igro; vključeno, predlog CC0 |
+| Glasba | 5 OGG zank | Sinteza za igro; vključeno, predlog CC0 |
+
+Natančna imena datotek, opis izvora in stanje dovoljenja so v VIRI.md.
+
 ## 11. Tehnika
 
-Canvas 960 × 540, CSS, ES Modules in requestAnimationFrame. Zgornja meja dt je 0,05 s. AABB in ločeno razreševanje osi omogočata drsenje. Pri projektilu sweepAabb izračuna prvi čas prekrivanja vzdolž celotnega premika; bližja tarča ima prednost, zid pa ustavi strel. Preboj lahko zadene dve različni tarči tudi v istem koraku. Hiter široki preizkus izloči oddaljene entitete pred izračunom natančnega časa trka. DOM merilnik zdravja in barva časovnika se posodobita le ob spremembi. localStorage shrani rekord, ob omejeni shrambi ostane na voljo znotraj seje.
+HTML5 Canvas 960 × 540, CSS, vanilla JavaScript, ES Modules in requestAnimationFrame. Vstop je index.html, videz style.css, zanka js/game.js; 14 modulov in assets/ so vključeni v ZIP. Zagon prek lokalnega Python HTTP strežnika, brez zunanjega igralnega pogona, Phaser, Three.js, Unity ali Unreal in brez namestitve JS paketov. Zgornja meja dt je 0,05 s. AABB in ločeno razreševanje osi omogočata drsenje. Pri projektilu sweepAabb izračuna prvi čas prekrivanja vzdolž celotnega premika; bližja tarča ima prednost, zid pa ustavi strel. Preboj lahko zadene dve različni tarči tudi v istem koraku. Hiter široki preizkus izloči oddaljene entitete pred izračunom natančnega časa trka. DOM merilnik zdravja in barva časovnika se posodobita le ob spremembi. localStorage shrani rekord, ob omejeni shrambi ostane na voljo znotraj seje.
 
 ## 12. Razlika od LAB08
 
-Preživetje samo po sebi ne odpre vrat. Potrebni so izpolnjeni cilji in odločitev o sposobnosti za naslednji sektor. Na koncu je treba združiti preživetje, poraz šefa in prihod na izhod.
+Preživetje samo po sebi ne odpre vrat. Potrebni so izpolnjeni cilji in odločitev o sposobnosti za naslednji sektor. Na koncu je treba združiti preživetje, poraz šefa in prihod na izhod. Obseg je izvedljiv, ker nadgrajuje obstoječi 2D loop, trke, vhod in entitete brez omrežja ali novega pogona. Merilo končano: igriv krog, pet sektorjev s ponovnim začetkom, navodila za zagon, sledljivi asseti, usklajen GDD, testi in pripravljen 5–8-minutni demo. Osebni zagovor, licenca in refleksija niso potrjeni.
 
 ## 13. Tveganja in plan B
 
 Sledenje lahko obstane ob zidu. Odmakni se v prehod. Pri težavah z zvokom ostanejo grafični namigi. Za kratek prikaz uporabi prvi sektor in po potrebi ločeno pokaži avtomatski preizkus poti; na zagovoru je obvezno tudi lastno igranje.
 
-**Izven obsega (ne bom delal):** večigralski način, 3D ali zunanji igralni/fizikalni pogon, odprt ali proceduralno ustvarjen svet, trgovina in inventar, shranjevanje napredka kampanje, mobilno upravljanje na dotik ter napredno iskanje poti okoli ovir. Prednost imajo obstoječih pet sektorjev, zanesljiv zagon in razumljiv zagovor.
+**Izven obsega (ne bom delal):** večigralski način, 3D ali zunanji igralni/fizikalni pogon, odprt ali proceduralno ustvarjen svet, trgovina in inventar, shranjevanje napredka kampanje, mobilno upravljanje na dotik ter napredno iskanje poti okoli ovir. Prednost imajo obstoječih pet sektorjev, zanesljiv zagon in razumljiv zagovor. Minimalni vertical slice: začetek v skladišču, prevzem in priklop baterije, trki in streljanje, izpolnitev treh dostav oziroma poraz, izhod in ponovni poskus po porazu. Za rez ob časovni stiski se odpove dodatnim učinkom in novim mehanikam, ne osnovnemu igrivemu krogu. Ne trdimo, da je bil ta rez ločeno oddan ali da ga je preizkusil sošolec.
 
 ## 14. Dnevnik
 
@@ -87,3 +96,5 @@ Sledenje lahko obstane ob zidu. Odmakni se v prehod. Pri težavah z zvokom ostan
 16. 12. 2026 · Tehnična stabilizacija s pomočjo AI: zvezno preverjanje trkov projektilov, vrstni red zadetkov, izgubljen spust miške, natančni časovni pragovi, veljavnost rekorda ter varnejša izbira nadgradenj. Brez novih mehanik ali spremembe časovnih omejitev, HP in hitrosti. Rezultati regresij so v TESTI.md.
 
 16. 12. 2026 · Uravnoteženje s pomočjo AI: petsekundni releji, premik prvega vala elektrarne, zmernejše okrepitve na ploščadi, Varuh s 60 HP ter močnejša regeneracija. Ohranjenih je vseh sedem nadgradenj in pet sektorjev. Osnovni HP, hitrost, škoda, časovne meje in prihod helikopterja niso spremenjeni. Simulacije štirih strategij in omejitve so zapisane v TESTI.md.
+
+16. 12. 2026 · Pregled skladnosti s profesorjevim BRIEF, MEJNIKI, OCENJEVANJE, GDD predlogo in DIDAKTIKA-AI; dopolnitev pitcha, vedenja entitet, dostopnosti, assetov in minimalnega reza. Glej [SKLADNOST.md](SKLADNOST.md). Igralna koda ostaja nespremenjena.

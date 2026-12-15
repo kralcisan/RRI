@@ -1,6 +1,6 @@
 # Izvor in dovoljenja za sredstva
 
-Vsa spodnja sredstva so za ta prototip nastala 15. 12. 2026 s pomočjo ChatGPT. Ni vzorcev iz drugih iger, tujih posnetkov ali prenesenih ikon. **Status licence: še ni potrjena.** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) je predlog za navedena nova sredstva, ne izjava o že podeljenem dovoljenju. Pred oddajo oziroma nadaljnjo objavo mora imetnik ustreznih pravic preveriti in izrecno potrditi izbrano dovoljenje. Predlog ne velja za izvorno učno kodo ali celoten repozitorij; njun izvor in pogoji ostajajo ločeni.
+Vsa spodnja sredstva so za ta prototip nastala 15. 12. 2026 s pomočjo ChatGPT. Ni vzorcev iz drugih iger, tujih posnetkov ali prenesenih ikon. **Status licence: še ni potrjena.** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) je predlog za navedena nova sredstva, ne izjava o že podeljenem dovoljenju. Pred oddajo oziroma nadaljnjo objavo mora imetnik ustreznih pravic preveriti in izrecno potrditi izbrano dovoljenje. Predlog ne velja za izvorno učno kodo ali celoten repozitorij; njun izvor in pogoji ostajajo ločeni. Izvirni predmetni repozitorij rpritr/RRI v pregledanem commitu 76c09719a856bc741ef0cddfcb5aaf1b3561ced0 nima najdene datoteke LICENSE; README izrecno predvideva študentski fork oziroma kopijo za predmet. To ni dokaz splošne odprtokodne licence. Za obseg dovoljenja pri javnem razširjanju učne kode preveri pogoje pri nosilcu pravic. Nobena nova licenca ni bila enostransko podeljena z AI.
 
 | Datoteka | Izvor in oblika | Kdaj se uporabi |
 |---|---|---|
@@ -41,3 +41,5 @@ Dodane skladbe so posebej za igro sintetizirane s pomočjo AI iz tonov, akordov,
 Štiri dodatne zanke imajo po 8 taktov. `alarm.wav` je osmi učinek WAV, sintetizirano zaporedje treh tonov ob odklepu in prihodu Varuha. Helikopter in Varuh sta narisana s kodo Canvas.
 
 Skupaj: 1 datoteka SVG, 8 učinkov WAV, 5 skladb OGG ter grafika, narisana s kodo. Status licence vseh navedenih novih sredstev: predlog CC0, potrditev še odprta.
+
+Potrditev imetnika ustreznih pravic (izpolni le po preverjanju): izbrano dovoljenje ___; obseg sredstev ___; datum ___; potrdil ___.

@@ -68,6 +68,10 @@ Ponovljiv preizkus v brskalniku: `tests/campaign.html?seed=1&strategy=balanced` 
 - V 48 kampanjah je široki preizkus pred natančnim izračunom izločil 8.239.566 od 8.271.935 klicev sweepAabb (99,61 %). To meri izločene klice, ne pospeška FPS.
 - Priklop se izriše nad temo; zdravje in barva ure se v DOM zapišeta le ob spremembi. Dejanski izris, FPS, glasnost in brskalniška združljivost po spremembah še niso izmerjeni.
 
+## Pregled skladnosti 16. 12. 2026
+
+Izhodiščni ZIP pri commitu 618f134df0b1f9e254991b508d7f9d5eef3a6224: razširjenih 42 datotek, vseh 42 se ujema s pripadajočim Git blob SHA-1 in CRC32, brez manjkajočih datotek ali napačnih relativnih JS uvozov. HTML nima zunanjih skriptnih virov. To je preverjanje celovitosti paketa, ne ponoven zagon v brskalniku. V tem koraku je bila dopolnjena dokumentacija, igralna koda in testna logika sta nespremenjeni. Rezultati prejšnjih simulacij zato ostanejo zgodovinski rezultati iste kode. Lokalni dostop do GitHuba iz okolja Chromium ni bil mogoč (DNS); novo dejansko testiranje brskalnika in zvoka ostaja odprto. Podrobno poročilo: [SKLADNOST.md](SKLADNOST.md).
+
 ## Osebni preizkus na Windows — odprto
 
 Razširi aktualni projektni ZIP, dvoklikni `ZAZENI.bat` ali izvedi `python zagon.py`, odpri igro ter obe strani testov. Pri aktualnem preizkusu pravil pričakuj 87 PASS in DONE, pri preizkusu poti pa WON in DONE; če pot zaradi naključnosti ne uspe, zabeleži tudi neuspeh in vzrok. Osebno preizkusi kontrolo sprinta, priklop, prehod, glasbo in učinke ter zabeleži dejansko trajanje igranja.

@@ -53,6 +53,6 @@ Izhodišče so [Nikova igra](https://github.com/kralcisan/RRI/commit/df5de4186c0
 
 Grafika in sintetizirani zvoki so pripravljeni posebej za igro. Nova sredstva vključujejo SVG baterije, osem učinkov WAV, pet skladb OGG in grafiko Canvas, izdelane s pomočjo AI. CC0 1.0 je predlog, ne že potrjena licenca; potrditev je odprta. Izvor in status dovoljenj sta v [VIRI.md](assets/VIRI.md). Zombiji ne iščejo poti okoli zidov in se lahko prekrivajo. Igra je namenjena tipkovnici in miški. Shranjuje se le rekord, ne napredek kampanje. Pri zelo nizkem FPS se simulirani čas zaradi omejitve dt lahko upočasni. Osebni preizkus na Windows in poslušanje na predstavitvenem računalniku še nista potrjena.
 
-[GDD](GDD.md) · [Testi](TESTI.md) · [Zagovor](ZAGOVOR.md) · [AI-refleksija](AI-REFLEKSIJA.md)
+[GDD](GDD.md) · [Testi](TESTI.md) · [Zagovor](ZAGOVOR.md) · [AI-refleksija](AI-REFLEKSIJA.md) · [Poročilo o skladnosti](SKLADNOST.md)
 
-Pred oddajo osebno dopolni refleksijo, preizkus na Windows in potrditev licence; pripravljena dokumentacija ne nadomešča lastnega dela in zagovora.
+Pred oddajo osebno izvedi cikel generate → run → understand → change → test → explain za večje AI predloge, dopolni refleksijo in preizkus na Windows ter preveri dovoljenja za sredstva. Potrdi tudi dejanska navodila učilnice in izvedi predstavitev; pripravljena dokumentacija ne nadomešča lastnega dela in zagovora.

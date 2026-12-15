@@ -16,6 +16,6 @@ Za prenos klikni ime paketa. Vsak ZIP deluje samostojno. Za vaje razširi ZIP in
 | [RRI-LAB08.zip](https://github.com/kralcisan/RRI/raw/refs/heads/oddaje-rri-2026/ucilnica/RRI-LAB08.zip) | Sledenje in trije tipi zombijev |
 | [RRI-PROJEKT-Evakuacija.zip](https://github.com/kralcisan/RRI/raw/refs/heads/oddaje-rri-2026/ucilnica/RRI-PROJEKT-Evakuacija.zip) | Projekt · Evakuacija · pet sektorjev |
 
-Vsi paketi so bili razširjeni in preizkušeni v Qt WebEngine. [Kontrolne vsote](SHA256.txt) lahko preveriš v PowerShellu z ukazom `Get-FileHash *.zip`. Pred oddajo dopolni osebne preizkuse in refleksijo ter uskladi kodo z lastnimi spremembami. ZIP je posnetek in se po urejanju kode ne osveži samodejno.
+Predhodni paketi so bili razširjeni in preizkušeni v Qt WebEngine. Aktualni projektni paket ima novejše simulacijske teste in pregled celovitosti; ponovni realni brskalniški preizkus po spremembah še ni potrjen. [Poročilo o skladnosti projekta](../evakuacija/SKLADNOST.md) · [Kontrolne vsote](SHA256.txt) lahko preveriš v PowerShellu z ukazom `Get-FileHash *.zip`. Pred oddajo dopolni osebne preizkuse in refleksijo ter uskladi kodo z lastnimi spremembami. ZIP je posnetek in se po urejanju kode ne osveži samodejno.
 
 [Izvorna koda LAB08](../starter/) · [Projekt](../evakuacija/) · [Zagovori](../ZAGOVOR.md) · [Prvotna razvojna predaja LAB08](../predaja/Last-One-Alive-LAB08.zip)
