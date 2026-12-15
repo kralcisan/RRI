@@ -24,7 +24,10 @@
 10. **Zakaj ostajanje pri izhodu ne prinaša dodatnih točk?** Po priklopu se carrying izključi. Naslednji klic brez baterije konča obdelavo pred prištevanjem.
 11. **Kaj naredi premor?** update se takoj vrne. Čas in priklop ostaneta nespremenjena, draw pa riše napis. clearInput počisti tipke in miško.
 12. **Kako dokažeš, da ponovitev deluje?** V [testu](tests/check.js) pokaži dvajset ponovitev in preverjanje začetnega vala, HP, števila baterij in stanja nošenja.
-13. **Kako deluje zvok?** [audio.js](js/audio.js) ustvari predvajalnike za štiri lokalne datoteke. Zavrnitev predvajanja ne ustavi igre.
+13. **Kako deluje zvok?** [audio.js](js/audio.js) ustvari predvajalnike za sedem učinkov in glasbo. Za strel, zadetek in poraz izmenjuje po tri predvajalnike, da se učinki lahko prekrivajo. Zavrnitev predvajanja ne ustavi igre.
 14. **Kako bi spremenil trajanje?** V [config.js](js/config.js) spremeni CONNECT_TIME, uskladi navodila ter preveri korak tik pred in ob pragu. Pokaži rezultat, ne le spremembe številke.
 
 Če demonstracija ne steče, najprej preveri način zagona prek HTTP in konzolo. Za predstavitev naj bo na voljo tudi sveže razpakirana kopija.
+
+15. **Kako se pošast premika?** updateEnemy izmeri dejanski premik po preverjanju sten in z njim poveča fazo koraka. drawMonster uporabi sinus faze za nasprotno premikanje nog in rok, grafiko pa obrne glede na položaj igralca.
+16. **Zakaj so učinki ločeni od trkov?** Delci živijo kratek čas v svojem seznamu. Ob izteku se izbrišejo in ne spreminjajo HP ali rezultata.

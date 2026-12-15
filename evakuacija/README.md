@@ -4,6 +4,10 @@
 
 Vrata sektorja 07 so brez elektrike. V skladišču poišči tri baterije in jih priklopi pri turkiznem izhodu na desni. Za pobeg imaš dve minuti igralnega časa. Med nošenjem se lahko braniš, ne moreš pa sprintati.
 
+## Različica 2
+
+Od prvega vala te zasleduje zeleni Okuženi. V tretjem se pridruži hitri rdeči Razparač, v šestem pa vijolični Rogati velikan. Strel pusti sled, zadetek za hip osvetli tarčo, ob porazu pošasti se prikaže +10. Čas igre in lastnosti nasprotnikov ostajajo enaki. Glasba se začne z Enter in med premorom miruje.
+
 ## Zagon na Windows
 
 Razširi celoten ZIP. Ob nameščenem Pythonu 3 dvoklikni **ZAZENI.bat** v mapi evakuacija. Okno pusti odprto. Če se brskalnik ne odpre, uporabi naslov ob besedi Igra. Program uporablja le standardno knjižnico in lokalni statični strežnik na 127.0.0.1. Izbere prost priključek. Za konec pritisni Ctrl+C.
@@ -27,7 +31,8 @@ Odpri [igro](http://127.0.0.1:8080/). Za zagon z moduli uporabi HTTP. Če imaš 
 | E | Poberi ali odloži baterijo |
 | Levi gumb | Strel proti kazalcu, lahko ga držiš |
 | P | Premor in nadaljevanje tudi po izgubi fokusa |
-| M ali gumb v glavi | Preklop zvoka |
+| M ali gumb Zvok | Vsi zvoki, vključno z glasbo |
+| B ali gumb Glasba | Vklop ali izklop glasbe, ko je zvok vključen |
 | R | Ponovni poskus po zmagi ali porazu |
 
 ## Avtorstvo in razlika od skupne igre
@@ -45,9 +50,10 @@ Novost je odločitev med hitrostjo in dostavo. Prej je bil cilj čim več točk.
 | input, player | Tipke, miška, premik, sprint in HP |
 | collision, bullets, enemies | AABB, streli, valovi in sledenje |
 | mission | Položaji baterij, E, priklop in WON |
+| monsters, effects | Pikselne maske, hoja, iskre in povratne informacije |
 | render, audio | Izris na platno, HUD, navodila, zvok |
 
-Grafika cell.svg in štirje sintetizirani WAV so pripravljeni posebej za ta projekt s pomočjo AI. Predlagana licenca za ta sredstva je CC0 1.0. Podrobnosti o izvoru in potrditvi so v [VIRI.md](assets/VIRI.md).
+Grafika cell.svg in sedem učinkov WAV in skladba night.ogg so pripravljeni posebej za ta projekt s pomočjo AI. Predlagana licenca za ta sredstva je CC0 1.0. Podrobnosti o izvoru in potrditvi so v [VIRI.md](assets/VIRI.md).
 
 ## Omejitve in dokumenti
 

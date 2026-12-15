@@ -1,4 +1,5 @@
-import { play, stopSounds } from "./audio.js";
+import { resetEffects, updateEffects, fx, burst, reward } from "./effects.js";
+import { play, stopSounds, startMusic, syncMusic } from "./audio.js";
 import { resetMission, updateDelivery } from "./mission.js";
 import { spawnWave, updateEnemy } from "./enemies.js";
 import { aabbOverlap } from "./collision.js";
@@ -19,6 +20,7 @@ export function resetGame() {
   clearInput();
   stopSounds();
   resetPlayer();
+  resetEffects();
   resetMission();
   world.pack = null;
   world.score = 0;
@@ -26,6 +28,7 @@ export function resetGame() {
   world.bullets = [];
   world.shotTimer = 0;
   world.state = "PLAYING";
+  startMusic();
   lastTime = null;
 }
 resetMission();
@@ -33,13 +36,15 @@ bindControls(resetGame);
 
 export function update(dt) {
   if (world.state !== "PLAYING") return;
+  updateEffects(dt);
   world.remaining = Math.max(0, world.remaining - dt);
   world.noticeTime = Math.max(0, world.noticeTime - dt);
   if (world.remaining < 1e-9) {
     world.remaining = 0;
     world.reason = "Čas je potekel";
-    play("lost");
     world.state = "GAME_OVER";
+    syncMusic();
+    play("lost");
     return;
   }
   updatePlayer(dt);
@@ -47,17 +52,30 @@ export function update(dt) {
   if (world.mouse.down || world.mouse.clicked) shoot();
   world.mouse.clicked = false;
   updateBullets(dt);
+  const before = world.player.hp;
   collectPack();
+  if (world.player.hp > before) {
+    const p = world.player;
+    burst(p.x+16, p.y+16, "#71ffb4", 15, 90);
+    reward(p.x+16, p.y, "+" + (p.hp-before) + " HP", "#71ffb4");
+  }
   for (const enemy of world.enemies) {
     updateEnemy(enemy, dt);
-    if (aabbOverlap(enemy, world.player)) hurtPlayer();
+    if (aabbOverlap(enemy, world.player) && world.player.hurtTimer <= 0) {
+      hurtPlayer();
+      fx.hurt = .32;
+    }
     if (world.state === "GAME_OVER") {
+      syncMusic();
       play("lost");
       return;
     }
   }
   updateDelivery(dt);
-  if (world.state === "WON") return;
+  if (world.state === "WON") {
+    syncMusic();
+    return;
+  }
   // Ko odstranimo zadnjega zombija, takoj začnemo naslednji val.
   if (world.enemies.length === 0) spawnWave(world.wave + 1);
 }

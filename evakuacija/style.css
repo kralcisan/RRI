@@ -29,3 +29,6 @@ footer { margin-top:16px; font-size:12px; flex-wrap:wrap; line-height:24px }
   section div { padding:6px } small { letter-spacing:0;font-size:9px } b { font-size:16px }
   meter,h1 span { display:none } h1 { font-size:12px } footer { justify-content:center }
 }
+.mix { display:flex; flex-wrap:wrap; gap:5px; justify-content:flex-end }
+.mix button[aria-pressed="false"] { color:#91a7b6; background:#0b141a }
+@media(max-width:740px) { .mix button { font-size:11px; padding:4px } }

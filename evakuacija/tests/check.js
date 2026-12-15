@@ -1,3 +1,6 @@
+import {shoot,updateBullets} from "../js/bullets.js";
+import {fx} from "../js/effects.js";
+import {KINDS} from "../js/config.js";
 import {world as w} from "../js/world.js";
 import {update,resetGame} from "../js/game.js";
 import {draw} from "../js/render.js";
@@ -22,9 +25,46 @@ function pickup(){
 try{
   draw();
   check(w.state==="MENU" && w.remaining===120 && w.cells.length===3,"meni");
+  // Merimo predvajanje v ločenem testnem okvirju.
+  const calls = [];
+  const originalPause = HTMLMediaElement.prototype.pause;
+  const active = new Set();
+  HTMLMediaElement.prototype.pause = function() {
+    active.delete(this);
+    return originalPause.call(this);
+  };
+  const originalPlay = HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play = function() {
+    calls.push(this);
+    active.add(this);
+    return originalPlay.call(this);
+  };
   key("Enter");draw();
+  const track = calls.find(a => a.loop);
+
+  check(track && track.src.endsWith("night.ogg") && active.has(track), "začetek glasbe");
+  key("b");check(!active.has(track),"B izključi glasbo");
+  key("b");check(active.has(track),"B vključi glasbo");
+  key("p");check(!active.has(track),"glasba miruje med premorom");
+  key("p");check(active.has(track),"glasba po premoru");
+  const played=file=>calls.filter(a=>a.src.endsWith(file)).length;
+  w.enemies=[{...KINDS.walker,kind:"walker",x:495,y:254,phase:0,maxHp:2,flash:0}];
+  w.mouse.x=680;w.mouse.y=270;
+  shoot();shoot();updateBullets(.04);
+  check(played("shot.wav")===1 && played("hit.wav")===1 && !played("kill.wav"),"en zvok strela in zadetka");
+  w.shotTimer=0;shoot();updateBullets(.04);draw();
+  check(played("kill.wav")===1 && w.score===10 && !w.enemies.length,"en zvok poraza in 10 točk");
+  resetGame();update(.02);key("p");const clock=fx.time;tick(90);
+  check(clock===fx.time,"premor zamrzne učinke");
+  key("p");w.remaining=.01;tick(1);check(!active.has(track),"konec glasbe ob izteku");
+  key("r");check(fx.time===0 && fx.hurt===0,"ponastavitev učinkov");
+
   check(w.state==="PLAYING" && w.cells.every(c=>!hitsWall(c)) && !hitsWall(EXIT),"postavitev");
-  key("m");check(document.querySelector("button").getAttribute("aria-pressed")==="false","M");
+  key("m");check(document.querySelector("#audio").getAttribute("aria-pressed")==="false","M");
+  check(!active.has(track),"M ustavi glasbo");
+  const silent=calls.length;
+  w.mouse.x=650;w.mouse.y=270;shoot();resetGame();
+  check(calls.length===silent,"M utiša učinke in ponovni zagon");
   key("e");check(!w.carrying,"E brez baterije");
   check(!w.cells.some(c=>aabbOverlap(c,w.pack)) && !hitsWall(w.pack),"paket na prostem");
   pickup();check(w.carrying && w.cells.length===2,"prevzem");
@@ -90,5 +130,7 @@ try{
   parent.report([w.state,w.score,w.delivered,w.remaining,p.hp,index,p.x,p.y].join(" / "));
   check(w.state==="WON" && w.delivered===3 && w.score>=300,"cela misija z vhodi");
   draw();
+  HTMLMediaElement.prototype.play = originalPlay;
+  HTMLMediaElement.prototype.pause = originalPause;
   parent.report("DONE");
 }catch(e){parent.report("FAIL "+e+" "+e.stack);}

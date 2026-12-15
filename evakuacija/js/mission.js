@@ -1,3 +1,4 @@
+import { burst, reward } from "./effects.js";
 import { play } from "./audio.js";
 import { world } from "./world.js";
 import { CELLS, EXIT, CONNECT_TIME, DELIVERY_POINTS, TIME_LIMIT } from "./config.js";
@@ -43,6 +44,8 @@ export function updateDelivery(dt) {
   world.charge += dt;
   if (world.charge + 1e-9 < CONNECT_TIME) return;
   world.delivered++;
+  burst(895, 270, "#71ffcf", 28, 180);
+  reward(895, 230, "+" + DELIVERY_POINTS, "#71ffcf");
   world.score += DELIVERY_POINTS;
   world.carrying = false;
   world.charge = 0;

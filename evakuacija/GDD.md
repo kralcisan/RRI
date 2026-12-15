@@ -46,11 +46,11 @@ MENU → Enter → PLAYING. P ali izguba fokusa vodi v PAUSED. P nadaljuje. WON 
 
 ## 9. Vmesnik
 
-Nad platnom so HP, dostave, čas, val in točke. Pod njim je namig glede na položaj. Priklop ima grafični merilnik in čas. M preklopi zvok. Nujni podatki so dostopni tudi brez zvoka.
+Nad platnom so HP, dostave, čas, val in točke. Pod njim je namig glede na položaj. Priklop ima grafični merilnik in čas. M preklopi celoten zvok, B samo glasbo. Nujni podatki so dostopni tudi brez zvoka.
 
 ## 10. Grafika in zvok
 
-Podrobnosti o izvoru, licenci in datotekah so v [seznamu](assets/VIRI.md). V assets so uporabljeni izvirni cell.svg ter pickup.wav, connect.wav, won.wav in lost.wav, izdelani s pomočjo AI. Predlagana licenca za nova sredstva je CC0 1.0. Pred objavo jo potrdi.
+Podrobnosti o izvoru, licenci in datotekah so v [seznamu](assets/VIRI.md). V assets so uporabljeni izvirni cell.svg, night.ogg, shot.wav, hit.wav, kill.wav ter pickup.wav, connect.wav, won.wav in lost.wav, izdelani s pomočjo AI. Predlagana licenca za nova sredstva je CC0 1.0. Pred objavo jo potrdi.
 
 ## 11. Tehnika
 
@@ -69,3 +69,5 @@ Zombiji se ob stenah lahko ustavijo. Misijo je mogoče opraviti brez čiščenja
 15. 12. 2026 · Osnova LAB08, izbor poti A in načrt prenašanja z omejitvijo sprinta. Predlog in izvedba s pomočjo AI. Osebne spremembe vpiši v [refleksijo](AI-REFLEKSIJA.md).
 
 15. 12. 2026 · Izvedeni prevzem, odlaganje, prekinljiv priklop, časovni poraz in zmaga. Po preizkusu poti sta bili skrajšani navpični oviri in razširjen srednji prehod. Dodani so prikaz stanja, štirje zvoki in grafika. Rezultati so v [poročilu](TESTI.md).
+
+15. 12. 2026 · V2 prinaša animacije hoje in obračanja (Okuženi, Razparač in Rogati velikan), spremembe videza igralca, iskre, sledi, svetlobni odziv ob poškodbi in plavajoče nagrade. Skladba Nočna izmena se ponavlja do konca misije. Premor ustavi glasbo in simulacijo delcev.

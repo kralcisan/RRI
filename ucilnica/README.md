@@ -15,6 +15,7 @@ Za prenos klikni ime paketa. Vsak ZIP deluje samostojno. Za vaje razširi ZIP in
 | [RRI-LAB07.zip](https://github.com/kralcisan/RRI/raw/refs/heads/oddaje-rri-2026/ucilnica/RRI-LAB07.zip) | Valovi in točke |
 | [RRI-LAB08.zip](https://github.com/kralcisan/RRI/raw/refs/heads/oddaje-rri-2026/ucilnica/RRI-LAB08.zip) | Sledenje in trije tipi zombijev |
 | [RRI-PROJEKT-Evakuacija.zip](https://github.com/kralcisan/RRI/raw/refs/heads/oddaje-rri-2026/ucilnica/RRI-PROJEKT-Evakuacija.zip) | Projekt · Evakuacija |
+| [RRI-PROJEKT-Evakuacija-v2.zip](https://github.com/kralcisan/RRI/raw/refs/heads/oddaje-rri-2026/ucilnica/RRI-PROJEKT-Evakuacija-v2.zip) | Projekt V2 · animirane pošasti, glasba in zvoki |
 
 Vsi paketi so bili razširjeni in preizkušeni v Qt WebEngine. [Kontrolne vsote](SHA256.txt) lahko preveriš v PowerShellu z ukazom `Get-FileHash *.zip`. Pred oddajo dopolni osebne preizkuse in refleksijo ter uskladi kodo z lastnimi spremembami. ZIP je posnetek in se po urejanju kode ne osveži samodejno.
 

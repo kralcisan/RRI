@@ -22,3 +22,5 @@ Profesor pričakuje, da večje predloge sam preizkusiš, spremeniš in razloži�
 Moj zapis ___
 
 Datum in identifikator lastnega commita ___
+
+V2 · Na uporabnikovo pobudo je AI pripravil izvirno glasbo in zvoke, videz pošasti, animacije, vizualne odzive in pripadajoče teste. Osebni preizkus za dopolnitev — primerjaj glasnost glasbe pri 0,32 in 0,18 ter zapiši, pri kateri bolje razločiš zadetek od poraza pošasti. Moja ugotovitev ___

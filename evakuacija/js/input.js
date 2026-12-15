@@ -1,4 +1,4 @@
-import { toggleSound } from "./audio.js";
+import { toggleSound, toggleMusic, stopSounds, syncMusic } from "./audio.js";
 import { interact } from "./mission.js";
 import { world } from "./world.js";
 
@@ -26,7 +26,10 @@ export function clearInput() {
 }
 function pause() {
   clearInput();
-  if (world.state === "PLAYING") world.state = "PAUSED";
+  if (world.state === "PLAYING") {
+    world.state = "PAUSED";
+    stopSounds();
+  }
 }
 
 export function bindControls(resetGame) {
@@ -41,10 +44,14 @@ export function bindControls(resetGame) {
     const k = e.key.toLowerCase();
     if (k === "enter" && world.state === "MENU") resetGame();
     if (k === "r" && ["GAME_OVER", "WON"].includes(world.state)) resetGame();
+    if (k === "b") toggleMusic();
     if (k === "e") interact();
     if (k === "p") {
       if (world.state === "PLAYING") pause();
-      else if (world.state === "PAUSED") world.state = "PLAYING";
+      else if (world.state === "PAUSED") {
+        world.state = "PLAYING";
+        syncMusic();
+      }
     }
   });
 }

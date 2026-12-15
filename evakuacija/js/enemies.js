@@ -36,7 +36,7 @@ export function spawnWave(n) {
     if (n >= STRONG_WAVE && i % 10 === 0) kind = "strong";
     const spec = KINDS[kind];
     const spot = spots[(i + n - 1) % spots.length];
-    world.enemies.push({ ...spot, ...spec, kind, maxHp: spec.hp, flash: 0 });
+    world.enemies.push({ ...spot, ...spec, kind, phase: i * 1.7, maxHp: spec.hp, flash: 0 });
   }
   placePack();
 }
@@ -52,7 +52,10 @@ export function updateEnemy(e, dt) {
     dx /= len;
     dy /= len;
   }
+  // Faza hoje se spreminja z razdaljo premika.
+  const oldX = e.x, oldY = e.y;
   const step = Math.min(len, e.speed * dt);
   moveWithWalls(e, dx * step, dy * step);
+  e.phase += Math.hypot(e.x-oldX, e.y-oldY) * .14;
   e.flash = Math.max(0, e.flash - dt);
 }

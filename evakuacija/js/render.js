@@ -1,5 +1,7 @@
+import { drawMonster } from "./monsters.js";
+import { drawEffects, fx } from "./effects.js";
 import { world as w } from "./world.js";
-import { walls, EXIT, CONNECT_TIME, CELLS } from "./config.js";
+import { FAST_WAVE, STRONG_WAVE, KINDS, walls, EXIT, CONNECT_TIME, CELLS } from "./config.js";
 import { nearbyCell } from "./mission.js";
 import { aabbOverlap } from "./collision.js";
 
@@ -56,6 +58,7 @@ function drawExit() {
   label("IZHOD", 898, 188, 18, mint);
   label("››", 895, 285, 54, "#55bcab");
   if (w.charge > 0) {
+    box(x, y + (fx.time*95 % (h-3)), width, 3, mint);
     box(834, 358, 119, 10, "#07161a");
     box(834, 358, 119 * w.charge / CONNECT_TIME, 10, mint);
     label((CONNECT_TIME - w.charge).toFixed(1) + " s", 894, 390, 16, mint);
@@ -64,7 +67,11 @@ function drawExit() {
 
 function drawItems() {
   for (const c of w.cells) {
-    box(c.x - 6, c.y - 6, 40, 40, "#ffbd4424");
+    const radius = 25 + Math.sin(fx.time*3)*4;
+    const light = ctx.createRadialGradient(c.x+14,c.y+14,4,c.x+14,c.y+14,radius);
+    light.addColorStop(0, "#ffc75080");
+    light.addColorStop(1, "#ffc75000");
+    box(c.x - 16, c.y - 16, 60, 60, light);
     if (cell.naturalWidth) ctx.drawImage(cell, c.x, c.y);
     else box(c.x, c.y, 28, 28, gold);
     label("E", c.x + 14, c.y < 21 ? c.y + 44 : c.y - 9, 14, gold);
@@ -80,11 +87,7 @@ function drawItems() {
 function drawCharacters() {
   for (const e of w.enemies) {
     const { x, y, w: size } = e;
-    box(x, y, size, size, e.flash > 0 ? white : e.color);
-    box(x + 3, y + 5, size - 6, 6, "#331f33");
-    box(x + 6, y + 6, 3, 3, white);
-    box(x + size - 9, y + 6, 3, 3, white);
-    box(x + 6, y + size - 7, size - 12, 4, "#713147");
+    drawMonster(ctx, e, w.player.x + w.player.w/2);
     if (e.maxHp > 1) {
       const top = y < 8 ? y + size + 2 : y - 6;
       box(x, top, size, 4, "#08161e");
@@ -93,20 +96,38 @@ function drawCharacters() {
   }
   const p = w.player;
   const pulse = p.hurtTimer > 0 && Math.ceil(p.hurtTimer * 10) % 2 === 0;
-  box(p.x, p.y, 32, 32, pulse ? white : mint);
-  box(p.x + 3, p.y + 3, 26, 26, p.color);
-  box(p.x + 4, p.y + 6, 24, 10, "#092a31");
-  box(p.x + 7, p.y + 7, 16, 3, "#bcf8ff");
-  box(p.x + 9, p.y + 19, 14, 7, w.carrying ? gold : "#10464b");
+  const x = Math.round(p.x), y = Math.round(p.y);
+  const suit = pulse ? white : mint;
+  const moving = w.keys.d || w.keys.a || w.keys.s || w.keys.w ||
+    w.keys.arrowleft || w.keys.arrowright || w.keys.arrowup || w.keys.arrowdown;
+  const step = moving ? Math.round(2*Math.sin(fx.time*18)) : 0;
+  box(x+5,y+24+step,8,7,"#071217");
+  box(x+19,y+24-step,8,7,"#071217");
+  box(x+3,y+14,26,13,"#09232a");
+  box(x+6,y+14,20,11,p.color);
+  box(x,y+15,6,9,suit);
+  box(x+26,y+15,6,9,suit);
+  box(x+10,y+19,12,5,w.carrying ? gold : "#10464b");
+  box(x+5,y+2,22,15,suit);
+  box(x+9,y,14,3,suit);
+  box(x+3,y+6,26,9,"#092a31");
+  box(x+7,y+7,16,3,"#bcf8ff");
+  box(x+7,y+10,7,2,"#5ba1b6");
   if (w.carrying && cell.naturalWidth) {
     ctx.drawImage(cell, p.x + 5, p.y < 26 ? p.y + 34 : p.y - 25, 22, 22);
   }
-  for (const b of w.bullets) box(b.x, b.y, b.w, b.h, "#fff3ad");
+  for (const b of w.bullets) {
+    for (let i = 3; i > 0; i--) {
+      box(b.x+2-b.vx*i*5, b.y+2-b.vy*i*5, 4, 4, "#ffaf4e88");
+    }
+    box(b.x, b.y, b.w, b.h, "#fff3ad");
+  }
+  drawEffects();
   if (w.mouse.visible) box(w.mouse.x - 2, w.mouse.y - 2, 4, 4, white);
 }
 
 function hint() {
-  if (w.state === "MENU") return "Enter  ·  Začni misijo";
+  if (w.state === "MENU") return "Enter  ·  Začni misijo   —   Priklopi vse tri baterije. Med nošenjem ni sprinta.";
   if (w.state === "PAUSED") return "P  ·  Nadaljuj misijo";
   if (w.state !== "PLAYING") return "R  ·  Ponovi misijo";
   if (w.carrying && aabbOverlap(w.player, EXIT)) return "Priklop poteka. Ostani v območju in se brani!";
@@ -171,7 +192,14 @@ function menu() {
     label(text, x + 36, 398, 18, white, "left");
   });
   box(60, 433, 840, 1, "#28434e");
-  label("Priklopi vse tri baterije. Med nošenjem ne moreš sprintati.", 480, 481, 19, mint);
+  const names = ["Okuženi", "Razparač", "Rogati velikan"];
+  const waves = [1, FAST_WAVE, STRONG_WAVE];
+  Object.keys(KINDS).forEach((kind, i) => {
+    const x = 60 + i * 298;
+    drawMonster(ctx, { kind, x, y: 458, w: 54, phase: i, color: KINDS[kind].color }, 960);
+    label(names[i], x + 72, 482, 18, KINDS[kind].color, "left");
+    label("Od " + waves[i] + ". vala", x + 72, 505, 14, "#afc8cf", "left");
+  });
 }
 
 function overlay() {
