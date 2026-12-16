@@ -112,3 +112,7 @@ Preverjeno v izoliranem JS okolju: 87 pravil × 10 semen = 870 PASS; 46 mobilnih
 Po objavi mobilne prenove je uporabnik poročal, da se nič ne prikaže. Natančen vzrok na napravi še ni potrjen. Odstranjene so prekrivajoče se stare mobilne postavitve, dodan je ločen lokalni URL za svež predpomnilnik, rezervna velikost viewporta in vidna diagnostika zagona ter prvega izrisa. Popravek ne spreminja igralnih pravil. Fizični preizkus na uporabnikovi napravi ostaja odprt.
 
 Ponovitev po popravku: preverjeni vsi imenovani uvozi/izvozi JS, 5/5 simulacij zagona in prvih igralnih sličic (390×844, 844×390, 320×568, začetna velikost 0×0, desktop 1366×768), 870/870 regresijskih, 46/46 mobilnih preverjanj in 4/4 kampanje WON. Uporabljen nadomestni DOM in strožji nadomestni Canvas, ne fizični Safari. Natančen vzrok praznega zaslona še ni potrjen.
+
+## Sprotni napotki na računalniku
+
+Uporabnik je potrdil, da mu je aktualni mobilni prikaz všeč, in zahteval samo enake sprotne napotke na računalniku. V namizni veji izrisa je dodan prosojen pas na dnu arene z obstoječo funkcijo mobileHint(). Prikazan je le v PLAYING. Mobilna veja izrisa in vse druge igralne datoteke so nespremenjene. Ciljno preverjanje z nadomestnim Canvasom: 12 kontekstov napotkov, 6 neigralnih stanj brez napotka, 1 preverjanje mobilne veje (19/19 PASS). To ni fizični preizkus brskalnika.

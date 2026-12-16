@@ -49,3 +49,8 @@ Po analizi javne kode referenčnih iger Bat Invasion in Survival: The Final Wave
 ## Aktualizacija: popravek praznega mobilnega zaslona
 
 Uporabnik po celoviti prenovi poroča, da se nič ne prikaže. Natančen vzrok na fizični napravi ni potrjen. Aktualni oddajni commit 4553fef933ebd9ce267b93c5b6bd6dfa2fc2959d. Odstranjene stare prekrivajoče mobilne CSS postavitve, eksplicitni robovi in polno platno, rezervna velikost viewporta, zagonski prikaz z izpisom napake in lokalni alias /mobile5/ za sveže URL-je vseh relativnih modulov. Običajni index.html ostaja vstop za šolski strežnik. Ponovno 5/5 simulacij zagona in prvih igralnih sličic, 870/870 regresijskih, 46/46 mobilnih preverjanj in 4/4 kampanje WON. Fizični Safari še nepreverjen. ZIP: 46 datotek, 668611 bajtov, SHA256 eaa9bbdec37196d5ca599505aa3614acf6b1873833ff99726c2a32d426fa1e8c. Uporabnik naj po git pull in python zagon.py --lan odpre izpisani naslov /mobile5/. Če se prikaže napaka, naj pošlje točen izpis. Ta zapis nadomesti prejšnje podatke o ZIP-u.
+
+
+## Aktualizacija: namizni napotki
+
+Uporabnik je potrdil, da mu je trenutni mobilni prikaz všeč, in izrecno zahteval, da ga ne spreminjamo. Na namizju je dodan samo prosojen pas s kratkimi napotki na dnu arene, ki uporablja že obstoječi mobileHint(). Prikazan je samo v PLAYING in samo v namizni veji izrisa. Mobilna veja izrisa in vse druge igralne datoteke so nespremenjene. 19/19 ciljnih simuliranih preverjanj, ne fizični preizkus brskalnika. Aktualni oddajni commit 3ee7727ab2c459e3d7255b3b2c7a18252df30059. ZIP: 46 datotek, 669427 bajtov, SHA256 a38cc26856ad024efa7b6f448c96ee994a94c77d8cf1e4e13eb76825db846e3d. Laboratorijski ZIP-i ostanejo nespremenjeni.
