@@ -47,3 +47,7 @@ Za spremembo v živo spremeni trajanje zagona generatorja v sectors v config.js,
 ## Priprava pred predstavitvijo
 
 Šestminutni načrt je predloga, ne dokaz opravljenega zagovora. Na predstavitvenem računalniku osebno zaženi igro in preizkusi prvi sektor, prehod ter izbrano nadgradnjo. Če vseh treh baterij ne dostaviš v načrtovanem času, prilagodi pot ali skrajšaj razlago, ne prikazuj avtomatiziranega testa kot svojega igranja. Dopolni [osebno refleksijo](AI-REFLEKSIJA.md) in [preizkus na Windows](TESTI.md).
+
+## Naknadna prilagoditev po zaključenem zagovoru
+
+Po uporabnikovi potrditvi, da so zagovori zaključeni, sta dodana fullscreen in dotik. mobile.js izračuna prikaz 16:9 brez spremembe logičnih koordinat, loči prijema virtualnih palic in počisti vhod ob premoru. Prava mobilna združljivost se potrdi z osebnim testom.

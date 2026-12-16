@@ -63,3 +63,5 @@ Grafika in sintetizirani zvoki so pripravljeni posebej za igro. Nova sredstva vk
 [GDD](GDD.md) · [Testi](TESTI.md) · [Zagovor](ZAGOVOR.md) · [AI-refleksija](AI-REFLEKSIJA.md) · [Poročilo o skladnosti](SKLADNOST.md)
 
 Pred oddajo osebno izvedi cikel generate → run → understand → change → test → explain za večje AI predloge, dopolni refleksijo in preizkus na Windows ter preveri dovoljenja za sredstva. Potrdi tudi dejanska navodila učilnice in izvedi predstavitev; pripravljena dokumentacija ne nadomešča lastnega dela in zagovora.
+
+Mobilni regresijski test: [tests/mobile.html](tests/mobile.html). V izoliranem JS okolju je uspešnih vseh 22 novih pravil; dejanski fizični preizkus telefona še ni potrjen.
