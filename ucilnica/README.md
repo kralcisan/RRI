@@ -25,3 +25,6 @@ Aktualni paketi so preverjeni glede celovitosti, lokalnih odvisnosti in simulira
 
 
 16. 12. 2026: po odzivu uporabnika o zatikanju dodan optimiziran mobilni izris (privzeto 640 × 360, cilj 30 FPS, simulacija 60 korakov/s), kompaktni HUD, analogno gibanje in izbirno merjenje AUTO. Aktualni projektni ZIP ima 46 datotek in novo kontrolno vsoto v manifestu. Osem laboratorijskih ZIP-ov je nespremenjenih. Nov fizični preizkus telefona še ni potrjen.
+
+
+Dopolnitev po mobilnem posnetku: kompaktna ležeča postavitev z eno vrstico HUD/premor, skritim opozorilom in zaznavo samostojne spletne aplikacije. Projektni ZIP posodobljen, 46 datotek; fizični preizkus nove postavitve še ni potrjen.
