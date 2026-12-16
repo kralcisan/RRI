@@ -1,6 +1,8 @@
 # Od skupne arene do lastne igre
 
-Po [briefu](https://github.com/rpritr/RRI/blob/main/projekt/BRIEF.md) sta možna nadgradnja z novo osrednjo zamislijo in nova igra v Canvasu. Izbrana je pot A: nadgradnja skupne baze. V projektu Evakuacija prenašaš baterije, priklapljaš naprave in pobegneš skozi pet sektorjev do helikopterja. Ohranjeni so loop, input, trki in entitete. Osebno razlago te odločitve dopolni študent.
+**Zgodovinski načrt prehoda iz LAB08.** Projekt je izveden, zagovori zaključeni po potrditvi študenta; spodnji predlogi opisujejo načrtovanje, ne dodatnih obveznosti ali že izvedenih osebnih preizkusov.
+
+Po [briefu](https://github.com/rpritr/RRI/blob/main/projekt/BRIEF.md) sta možna nadgradnja z novo osrednjo zamislijo in nova igra v Canvasu. Izbrana je pot A: nadgradnja skupne baze. V projektu Evakuacija prenašaš baterije, priklapljaš naprave in pobegneš skozi pet sektorjev do helikopterja. Ohranjeni so loop, input, trki in entitete. Uporabnik je zahteval nadgradnjo obstoječe igre namesto V2 in predlagal naslednje stopnje po odprtju vrat. To je dokumentirana utemeljitev poti A.
 
 ## Pregled pred začetkom
 

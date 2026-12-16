@@ -22,13 +22,11 @@ Zombi lahko obtiči za oviro. Igralec ga lahko privabi okoli nje.
 
 Koga odstraniti prej? Bližnji hitri potrebuje le en zadetek, močni šest. Odločilna sta čas do stika in položaj.
 
-## AI in osebna dopolnitev
+## AI in osebni prispevek
 
-AI je pripravil prilagoditve, opisane zgoraj, napisal test in ta povzetek. Osebni del dopolni po svojem preizkusu. Obstoječe refleksije ostajajo ohranjene.
+Ločeno: [odgovori](odgovori.md) in [AI-refleksija](AI_refleksija.md). AI je pomagal pri izvedbi, preizkusih in razlagi; dodatni osebni poseg in rezultat nista posebej dokumentirana.
 
-Preizkusi hitrega pri 160 px/s. Zapiši prednost tarč, izbiro nove igre ali nadgradnje, en stavek ideje in katere module ohraniš.
-
-**Dopolnim sam** — sprememba in razlog ___ / kaj sem opazil ___ / kako to razložim ___.
+Študent je potrdil, da je zagovor zaključen. Predhodni tehnični testi niso dokaz osebnega preizkusa.
 
 ### Dodatna preverjanja celotne igre pred končno revizijo
 
@@ -38,5 +36,5 @@ Preizkusi hitrega pri 160 px/s. Zapiši prednost tarč, izbiro nove igre ali nad
 
 ## Končna revizija 16. 12. 2026
 
-Seek, trije tipi, hitri od vala 2 in močni od vala 6, nagrade 10/15/30 točk, celotna skupna baza. Izbrana projektna pot A, izvedena v ločenem projektu Evakuacija. Ohranjeni so loop, input, trki in entitete. Nagrade in pragovi so posebnost LAB08, projekt ima lastno uravnoteženje. Starejši PASS zapisi so zgodovinski. AI-podprta revizija ne nadomešča osebne spremembe, razlage ali novega preizkusa v pravem brskalniku. Osebni izid: ___; lastni commit: ___.
+Seek, trije tipi, hitri od vala 2 in močni od vala 6, nagrade 10/15/30 točk, celotna skupna baza. Izbrana projektna pot A, izvedena v ločenem projektu Evakuacija. Ohranjeni so loop, input, trki in entitete. Nagrade in pragovi so posebnost LAB08, projekt ima lastno uravnoteženje. Starejši PASS zapisi so zgodovinski. AI-podprta revizija ne nadomešča osebne spremembe, razlage ali novega preizkusa v pravem brskalniku. Dodatni osebni izid in lastni commit nista posebej potrjena.
 Tehnični preizkus končne vsebine paketa: 3 × 8 kumulativnih skupin PASS in DONE v izoliranem JS okolju z nadomestnimi dogodki/Canvas (semena 1–3). To ni nov preizkus v pravem brskalniku.

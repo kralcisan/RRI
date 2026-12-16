@@ -72,19 +72,9 @@ Ponovljiv preizkus v brskalniku: `tests/campaign.html?seed=1&strategy=balanced` 
 
 Izhodiščni ZIP pri commitu 618f134df0b1f9e254991b508d7f9d5eef3a6224: razširjenih 42 datotek, vseh 42 se ujema s pripadajočim Git blob SHA-1 in CRC32, brez manjkajočih datotek ali napačnih relativnih JS uvozov. HTML nima zunanjih skriptnih virov. To je preverjanje celovitosti paketa, ne ponoven zagon v brskalniku. V tem koraku je bila dopolnjena dokumentacija, igralna koda in testna logika sta nespremenjeni. Rezultati prejšnjih simulacij zato ostanejo zgodovinski rezultati iste kode. Lokalni dostop do GitHuba iz okolja Chromium ni bil mogoč (DNS); novo dejansko testiranje brskalnika in zvoka ostaja odprto. Podrobno poročilo: [SKLADNOST.md](SKLADNOST.md).
 
-## Osebni preizkus na Windows — odprto
+## Osebni preizkus – razpoložljiva evidenca
 
-Razširi aktualni projektni ZIP, dvoklikni `ZAZENI.bat` ali izvedi `python zagon.py`, odpri igro ter obe strani testov. Pri aktualnem preizkusu pravil pričakuj 87 PASS in DONE, pri preizkusu poti pa WON in DONE; če pot zaradi naključnosti ne uspe, zabeleži tudi neuspeh in vzrok. Osebno preizkusi kontrolo sprinta, priklop, prehod, glasbo in učinke ter zabeleži dejansko trajanje igranja.
-
-| Podatek | Dejanski rezultat (izpolni študent) |
-|---|---|
-| Datum, Windows in brskalnik | ___ |
-| Zagon in obe strani testov (izpis) | ___ |
-| Osebno igranje, sektor in trajanje | ___ |
-| Zvok, glasnost in opažene težave | ___ |
-| Lastna sprememba, preverjanje in commit | ___ |
-
-Prazna polja pomenijo, da osebni preizkus ni potrjen; niso oznaka PASS.
+Uporabnik je zagnal lokalni strežnik, odprl igro na telefonu, poslal posnetke zaslona, poročal o zatikanju, premajhni areni, praznem zaslonu in napaki 404. Po popravku je potrdil, da mu je mobilni prikaz všeč. Ločeni rezultati Windows testnih strani, trajanje celotne osebne kampanje, izmerjen FPS/zvočna zakasnitev in samostojni programski posegi niso zabeleženi. Zagovori so zaključeni po potrditvi študenta. Naslednji odseki so kronološki tehnični zapisi, ne nove meritve.
 
 
 ## Fullscreen in dotik – 16. 12. 2026
@@ -116,3 +106,7 @@ Ponovitev po popravku: preverjeni vsi imenovani uvozi/izvozi JS, 5/5 simulacij z
 ## Sprotni napotki na računalniku
 
 Uporabnik je potrdil, da mu je aktualni mobilni prikaz všeč, in zahteval samo enake sprotne napotke na računalniku. V namizni veji izrisa je dodan prosojen pas na dnu arene z obstoječo funkcijo mobileHint(). Prikazan je le v PLAYING. Mobilna veja izrisa in vse druge igralne datoteke so nespremenjene. Ciljno preverjanje z nadomestnim Canvasom: 12 kontekstov napotkov, 6 neigralnih stanj brez napotka, 1 preverjanje mobilne veje (19/19 PASS). To ni fizični preizkus brskalnika.
+
+## Administrativni zaključek
+
+Uporabnikova potrditev sprejemljivega mobilnega prikaza dopolni starejše statuse odprtega fizičnega preizkusa, vendar ni dokaz izmerjenega FPS ali zvočne zakasnitve oziroma preizkusa vseh naprav in sektorjev. V tem koraku se igralna koda in testi ne spreminjajo; preverja se vsebina in integriteta arhivov, ne izvaja novih igralnih simulacij.
