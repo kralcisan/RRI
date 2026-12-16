@@ -2,18 +2,25 @@
 <html lang="sl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#08141d">
   <title>Last One Alive · Evakuacija</title>
   <link rel="icon" href="assets/cell.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <header><h1><i></i> LAST ONE ALIVE <span id="sector">/ EVAKUACIJA</span></h1>
-    <div class="mix"><button id="music" aria-pressed="true">B · Glasba vključena</button>
-    <button id="audio" aria-pressed="true">M · Zvok vključen</button></div>
+<main id="app" data-touch="false" data-state="MENU">
+  <header><h1><i></i><span class="brand">LAST ONE ALIVE</span><span id="sector">/ EVAKUACIJA</span></h1>
+    <div class="mix">
+      <button id="action" type="button">Začni</button>
+      <button id="fullscreen" type="button" aria-pressed="false" title="Celozaslonski način (F)">⛶ Fullscreen</button>
+      <button id="touch-mode" type="button" aria-pressed="false">Dotik</button>
+      <button id="music" type="button" aria-pressed="true" aria-label="Glasba">B · Glasba vključena</button>
+      <button id="audio" type="button" aria-pressed="true" aria-label="Zvok">M · Zvok vključen</button>
+    </div>
   </header>
-  <section aria-label="Stanje misije">
+  <section class="hud" aria-label="Stanje misije">
     <div><small>Zdravje</small><b id="hp"></b><meter id="health" min="0" max="30" value="30"></meter></div>
     <div><small id="objective">Baterije</small><b id="cells"></b></div>
     <div><small>Preostali čas</small><b id="time"></b></div>
@@ -21,9 +28,28 @@
     <div><small>Točke</small><b id="score"></b></div>
     <div><small>Rekord</small><b id="best"></b></div>
   </section>
-  <canvas id="game" width="960" height="540" aria-label="Pet sektorjev. Sledi navodilom pod areno in pojdi skozi vrata na desni.">Za igranje potrebuješ Canvas.</canvas>
+  <div class="stage">
+    <div id="arena"><canvas id="game" width="960" height="540" aria-label="Pet sektorjev. Sledi navodilom pod areno in pojdi skozi vrata na desni.">Za igranje potrebuješ Canvas.</canvas></div>
+    <div class="touch-panel move-panel" aria-label="Upravljanje gibanja">
+      <div id="move-stick" class="stick" aria-label="Virtualna palica za gibanje"><span class="stick-knob"></span></div>
+      <small>GIBANJE</small>
+      <button id="sprint" type="button" aria-pressed="false">Sprint</button>
+    </div>
+    <div class="touch-panel aim-panel" aria-label="Upravljanje streljanja">
+      <div id="aim-stick" class="stick" aria-label="Virtualna palica za merjenje in streljanje"><span class="stick-knob"></span></div>
+      <small>MERI / STRELJAJ</small>
+      <button id="interact" type="button">E · Uporabi</button>
+    </div>
+  </div>
   <div id="hint" role="status"></div>
-  <footer><span><kbd>WASD</kbd> Premik</span><span><kbd>Shift</kbd> Sprint</span><span><kbd>E</kbd> Poberi / odloži</span><span><kbd>Levi klik</kbd> Strel</span><span><kbd>P</kbd> Premor</span><span><kbd>R</kbd> Nov poskus</span></footer>
+  <div id="touch-upgrades" hidden aria-label="Izberi nadgradnjo">
+    <button type="button" id="perk-0"></button><button type="button" id="perk-1"></button><button type="button" id="perk-2"></button>
+  </div>
+  <p id="fullscreen-status" role="status" hidden></p>
+  <footer>
+    <div class="keyboard-note"><span><kbd>WASD</kbd> Premik</span><span><kbd>Shift</kbd> Sprint</span><span><kbd>E</kbd> Uporabi</span><span><kbd>Levi klik</kbd> Strel</span><span><kbd>P</kbd> Premor</span><span><kbd>R</kbd> Nov poskus</span><span><kbd>F</kbd> Fullscreen</span></div>
+    <div class="touch-note">Leva palica · gibanje | Desna palica · meri in streljaj | Sprint · preklop | E · uporabi <span class="rotate-note">· Za večjo areno obrni telefon vodoravno.</span></div>
+  </footer>
 </main>
 <script type="module" src="js/game.js"></script>
 </body>

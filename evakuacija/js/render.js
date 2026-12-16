@@ -4,6 +4,7 @@ import { world as w } from "./world.js";
 import { KINDS, walls, EXIT, ARRIVAL, sectors } from "./config.js";
 import { nearbyCell } from "./mission.js";
 import { aabbOverlap } from "./collision.js";
+import { syncControlUI, touchMode } from "./mobile.js";
 
 const ctx = w.ctx;
 const mint = "#6ef5d0";
@@ -225,7 +226,7 @@ function drawCharacters() {
   const pulse = p.hurtTimer > 0 && Math.ceil(p.hurtTimer * 10) % 2 === 0;
   const x = Math.round(p.x), y = Math.round(p.y);
   const suit = pulse ? white : mint;
-  const moving = w.keys.d || w.keys.a || w.keys.s || w.keys.w ||
+  const moving = w.touch.x || w.touch.y || w.keys.d || w.keys.a || w.keys.s || w.keys.w ||
     w.keys.arrowleft || w.keys.arrowright || w.keys.arrowup || w.keys.arrowdown;
   const step = moving ? Math.round(2*Math.sin(fx.time*18)) : 0;
   box(x+5,y+24+step,8,7,"#071217");
@@ -254,11 +255,11 @@ function drawCharacters() {
 }
 
 function hint() {
-  if (w.state==="MENU") return "Enter  ·  Začni pobeg skozi pet sektorjev";
-  if (w.state==="PAUSED") return "P  ·  Nadaljuj";
+  if (w.state==="MENU") return "Začni / Enter  ·  Pobeg skozi pet sektorjev";
+  if (w.state==="PAUSED") return "Nadaljuj / P";
   if (w.state==="TRANSITION") return "Sektor opravljen";
-  if (w.state==="UPGRADE") return "Pritisni 1, 2 ali 3 oziroma klikni izbrano kartico.";
-  if (w.state!=="PLAYING") return "R  ·  Začni znova v skladišču";
+  if (w.state==="UPGRADE") return touchMode() ? "Izberi nadgradnjo s tapom." : "Pritisni 1, 2 ali 3 oziroma klikni izbrano kartico.";
+  if (w.state!=="PLAYING") return "Nov poskus / R  ·  Začni znova v skladišču";
   if (w.unlocked) return w.door<1 ? "Vrata se odpirajo …" : "Pojdi skozi izhod čisto do desnega roba  →";
   if (w.level===4) {
     if (w.boss && !w.bossDefeated) return w.boss.target ? "Umakni se iz rdečega kroga!" : "Premagaj Varuha. Izogni se napadu v krogu.";
@@ -358,6 +359,7 @@ function overlay() {
 
 export function draw() {
   hud();
+  syncControlUI();
   if (w.state === "MENU") return menu();
   floor();
   drawExit();

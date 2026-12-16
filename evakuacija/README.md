@@ -12,6 +12,12 @@ Razširi ZIP in ob nameščenem Pythonu 3 dvoklikni ZAZENI.bat. Če uporabljaš 
 
 Zaganjalnik odpre brskalnik. Strežnik ustaviš s Ctrl+C. Uporablja standardno knjižnico in lokalni naslov [127.0.0.1:8176](http://127.0.0.1:8176/). Če je priključek zaseden, izbere prostega in ga izpiše. Rekord je vezan na brskalnik, profil in naslov s priključkom. V zasebnem načinu ali pri drugem naslovu morda ne bo prikazan. Med igro ne potrebuješ interneta.
 
+## Fullscreen in telefon
+
+Na računalniku klikni **Fullscreen** ali pritisni F; Esc zapre pravi celozaslonski način. Igra prilagodi izris prostoru brez spremembe logične arene 960 × 540. Na telefonu (priporočeno vodoravno) se prikažeta dve virtualni palici: leva za gibanje, desna za smer in neprekinjeno streljanje. Tapni Sprint za vklop/izklop, E · Uporabi za baterije in naprave ter Začni/Premor/Nadaljuj/Nov poskus za stanja. Nadgradnjo izbereš s tapom kartice ali dodatnega gumba. Dotik lahko ročno vklopiš/izklopiš v glavi. Ob premoru, prehodu, izgubi fokusa ali rotaciji se aktivni vhodi počistijo. Če mobilni brskalnik ne podpira Fullscreen API, se igra še vedno prilagodi vidnemu prostoru; na iPhonu lahko poskusiš dodati stran na začetni zaslon.
+
+Za igranje na telefonu priključi računalnik in telefon na isti zaupanja vreden Wi-Fi. V mapi evakuacija izvedi `python zagon.py --lan`, nato na telefonu odpri izpisani naslov IPv4 s priključkom (npr. http://192.168.1.10:8176/; uporabi dejanski izpis). Če je treba, dovoli Python v požarnem zidu samo za zasebno omrežje. Strežnik je v načinu --lan dosegljiv drugim napravam v lokalnem omrežju; ne preusmerjaj vrat na usmerjevalniku. Privzeti zagon ostane omejen na računalnik. Za konec Ctrl+C.
+
 ## Pot do helikopterja
 
 | Sektor | Naloga | Časovna meja |
@@ -49,9 +55,10 @@ Izhodišče so [Nikova igra](https://github.com/kralcisan/RRI/commit/df5de4186c0
 - game.js vodi zanko, prehode, poraz, zmago in rekord.
 - mission.js in upgrades.js obdelata naloge in nadgradnje.
 - player.js, input.js, collision.js, bullets.js in enemies.js skrbijo za gibanje, dogodke, trke, strele in nasprotnike. Projektil preveri celotno pot koraka (sweepAabb), ne le končnega pravokotnika. Oddaljene entitete izloči hiter široki preizkus.
+- mobile.js skrbi za merilo prikaza, fullscreen, virtualni palici in gumbe na dotik.
 - render.js, monsters.js, effects.js in audio.js skrbijo za grafiko, animacije in zvok.
 
-Grafika in sintetizirani zvoki so pripravljeni posebej za igro. Nova sredstva vključujejo SVG baterije, osem učinkov WAV, pet skladb OGG in grafiko Canvas, izdelane s pomočjo AI. CC0 1.0 je predlog, ne že potrjena licenca; potrditev je odprta. Izvor in status dovoljenj sta v [VIRI.md](assets/VIRI.md). Zombiji ne iščejo poti okoli zidov in se lahko prekrivajo. Igra je namenjena tipkovnici in miški. Shranjuje se le rekord, ne napredek kampanje. Pri zelo nizkem FPS se simulirani čas zaradi omejitve dt lahko upočasni. Osebni preizkus na Windows in poslušanje na predstavitvenem računalniku še nista potrjena.
+Grafika in sintetizirani zvoki so pripravljeni posebej za igro. Nova sredstva vključujejo SVG baterije, osem učinkov WAV, pet skladb OGG in grafiko Canvas, izdelane s pomočjo AI. CC0 1.0 je predlog, ne že potrjena licenca; potrditev je odprta. Izvor in status dovoljenj sta v [VIRI.md](assets/VIRI.md). Zombiji ne iščejo poti okoli zidov in se lahko prekrivajo. Igra podpira tipkovnico, miško in upravljanje na dotik; mobilni prikaz in zvok je treba še potrditi na dejanskih napravah. Shranjuje se le rekord, ne napredek kampanje. Pri zelo nizkem FPS se simulirani čas zaradi omejitve dt lahko upočasni. Osebni preizkus na Windows in poslušanje na predstavitvenem računalniku še nista potrjena.
 
 [GDD](GDD.md) · [Testi](TESTI.md) · [Zagovor](ZAGOVOR.md) · [AI-refleksija](AI-REFLEKSIJA.md) · [Poročilo o skladnosti](SKLADNOST.md)
 

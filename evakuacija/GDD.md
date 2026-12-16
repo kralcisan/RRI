@@ -60,7 +60,7 @@ MENU → Enter → PLAYING. Premor s P ali ob izgubi fokusa ustavi simulacijo in
 
 ## 9. Vmesnik
 
-HUD kaže sektor, zdravje, cilj, čas, val, točke in rekord. Na strehi sta ločeno prikazana čas do prihoda in preostali čas do poraza. Ob šefu vidiš njegovo palico. Merilnik priklopa ostane viden tudi nad temnim prelivom elektrarne. Pod platnom so sprotni namigi. M upravlja vse zvoke, B glasbo. Visokokontrastni svetli napisi na temni podlagi, ikone in številke dopolnjujejo barve; navodila in številke so podane tudi besedilno v HTML. Tipke 1–3 omogočajo izbiro nadgradnje brez klika. Nastavitev zmanjšanega gibanja omeji delce in premik plavajočih napisov, ne vseh animacij. Popolna dostopnost brez vida in upravljanje na dotik nista zagotovljena.
+HUD kaže sektor, zdravje, cilj, čas, val, točke in rekord. Na strehi sta ločeno prikazana čas do prihoda in preostali čas do poraza. Ob šefu vidiš njegovo palico. Merilnik priklopa ostane viden tudi nad temnim prelivom elektrarne. Pod platnom so sprotni namigi. M upravlja vse zvoke, B glasbo. Visokokontrastni svetli napisi na temni podlagi, ikone in številke dopolnjujejo barve; navodila in številke so podane tudi besedilno v HTML. Tipke 1–3 omogočajo izbiro nadgradnje brez klika. Nastavitev zmanjšanega gibanja omeji delce in premik plavajočih napisov, ne vseh animacij. Dodana sta celozaslonski način in upravljanje na dotik z dvema palicama, sprint preklopom ter gumbi za interakcijo in stanja. Popolna dostopnost brez vida ni zagotovljena; mobilni preizkus na fizični napravi ostaja odprt.
 
 ## 10. Grafika in zvok
 
@@ -77,7 +77,7 @@ Natančna imena datotek, opis izvora in stanje dovoljenja so v VIRI.md.
 
 ## 11. Tehnika
 
-HTML5 Canvas 960 × 540, CSS, vanilla JavaScript, ES Modules in requestAnimationFrame. Vstop je index.html, videz style.css, zanka js/game.js; 14 modulov in assets/ so vključeni v ZIP. Zagon prek lokalnega Python HTTP strežnika, brez zunanjega igralnega pogona, Phaser, Three.js, Unity ali Unreal in brez namestitve JS paketov. Zgornja meja dt je 0,05 s. AABB in ločeno razreševanje osi omogočata drsenje. Pri projektilu sweepAabb izračuna prvi čas prekrivanja vzdolž celotnega premika; bližja tarča ima prednost, zid pa ustavi strel. Preboj lahko zadene dve različni tarči tudi v istem koraku. Hiter široki preizkus izloči oddaljene entitete pred izračunom natančnega časa trka. DOM merilnik zdravja in barva časovnika se posodobita le ob spremembi. localStorage shrani rekord, ob omejeni shrambi ostane na voljo znotraj seje.
+HTML5 Canvas 960 × 540, CSS, vanilla JavaScript, ES Modules in requestAnimationFrame. Vstop je index.html, videz style.css, zanka js/game.js; 15 modulov in assets/ so vključeni v ZIP. Zagon prek lokalnega Python HTTP strežnika, brez zunanjega igralnega pogona, Phaser, Three.js, Unity ali Unreal in brez namestitve JS paketov. Zgornja meja dt je 0,05 s. AABB in ločeno razreševanje osi omogočata drsenje. Pri projektilu sweepAabb izračuna prvi čas prekrivanja vzdolž celotnega premika; bližja tarča ima prednost, zid pa ustavi strel. Preboj lahko zadene dve različni tarči tudi v istem koraku. Hiter široki preizkus izloči oddaljene entitete pred izračunom natančnega časa trka. DOM merilnik zdravja in barva časovnika se posodobita le ob spremembi. localStorage shrani rekord, ob omejeni shrambi ostane na voljo znotraj seje.
 
 ## 12. Razlika od LAB08
 
@@ -87,7 +87,7 @@ Preživetje samo po sebi ne odpre vrat. Potrebni so izpolnjeni cilji in odločit
 
 Sledenje lahko obstane ob zidu. Odmakni se v prehod. Pri težavah z zvokom ostanejo grafični namigi. Za kratek prikaz uporabi prvi sektor in po potrebi ločeno pokaži avtomatski preizkus poti; na zagovoru je obvezno tudi lastno igranje.
 
-**Izven obsega (ne bom delal):** večigralski način, 3D ali zunanji igralni/fizikalni pogon, odprt ali proceduralno ustvarjen svet, trgovina in inventar, shranjevanje napredka kampanje, mobilno upravljanje na dotik ter napredno iskanje poti okoli ovir. Prednost imajo obstoječih pet sektorjev, zanesljiv zagon in razumljiv zagovor. Minimalni vertical slice: začetek v skladišču, prevzem in priklop baterije, trki in streljanje, izpolnitev treh dostav oziroma poraz, izhod in ponovni poskus po porazu. Za rez ob časovni stiski se odpove dodatnim učinkom in novim mehanikam, ne osnovnemu igrivemu krogu. Ne trdimo, da je bil ta rez ločeno oddan ali da ga je preizkusil sošolec.
+**Izven obsega (ne bom delal):** večigralski način, 3D ali zunanji igralni/fizikalni pogon, odprt ali proceduralno ustvarjen svet, trgovina in inventar, shranjevanje napredka kampanje, napredno iskanje poti okoli ovir. Prednost imajo obstoječih pet sektorjev, zanesljiv zagon in razumljiv zagovor. Minimalni vertical slice: začetek v skladišču, prevzem in priklop baterije, trki in streljanje, izpolnitev treh dostav oziroma poraz, izhod in ponovni poskus po porazu. Za rez ob časovni stiski se odpove dodatnim učinkom in novim mehanikam, ne osnovnemu igrivemu krogu. Ne trdimo, da je bil ta rez ločeno oddan ali da ga je preizkusil sošolec.
 
 ## 14. Dnevnik
 
@@ -98,3 +98,6 @@ Sledenje lahko obstane ob zidu. Odmakni se v prehod. Pri težavah z zvokom ostan
 16. 12. 2026 · Uravnoteženje s pomočjo AI: petsekundni releji, premik prvega vala elektrarne, zmernejše okrepitve na ploščadi, Varuh s 60 HP ter močnejša regeneracija. Ohranjenih je vseh sedem nadgradenj in pet sektorjev. Osnovni HP, hitrost, škoda, časovne meje in prihod helikopterja niso spremenjeni. Simulacije štirih strategij in omejitve so zapisane v TESTI.md.
 
 16. 12. 2026 · Pregled skladnosti s profesorjevim BRIEF, MEJNIKI, OCENJEVANJE, GDD predlogo in DIDAKTIKA-AI; dopolnitev pitcha, vedenja entitet, dostopnosti, assetov in minimalnega reza. Glej [SKLADNOST.md](SKLADNOST.md). Igralna koda ostaja nespremenjena.
+
+
+16. 12. 2026 · Po zaključku zagovorov na uporabnikovo zahtevo dodana odzivna predstavitev, Fullscreen API z rezervnim prikazom, dvojni virtualni palici in zagon na telefonu prek lokalnega Wi-Fi. Pravila, logična arena, sektorji in uravnoteženje ostanejo enaki.
