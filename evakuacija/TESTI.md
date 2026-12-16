@@ -96,3 +96,5 @@ Dodan je [mobilni test](tests/mobile.html) s 22 preverjanji: vklop dotika, razme
 ## Mobilna optimizacija – naslednja revizija
 
 Odziv uporabnika: zagon prek lokalnega omrežja deluje; prvotni mobilni način je počasen. Izris zmanjšan na 640 × 360 (55,6 % manj pikslov) in ciljno 30 FPS, simulacija uporablja korake 1/60 s; možen preklop na 960 × 540/60 FPS. To so nastavitve, ne izmerjene sličice na telefonu. Statična arena in meni se predizrišeta, dinamična maska teme je predpomnjena. Dodana analogna palica in izbirna pomoč AUTO. Dejanski fizični mobilni test po spremembah ostaja odprt.
+
+Ponovitev po optimizaciji: 870/870 obstoječih preverjanj (10 semen), 34/34 mobilnih preverjanj, štiri od štirih kampanj na semenu 1 z izidom WON. Dodatno nadzorovan klic mobilne zanke pri 30 FPS potrdi eno simulacijsko sekundo po 30 intervalih. Preizkusi uporabljajo nadomestne dogodke, DOM, Canvas in zvok; niso meritev realnega FPS, temperature, baterije ali uporabnosti fizičnega telefona. Na telefonu ostane odprt preizkus izrisa in odzivnosti v obeh orientacijah.
