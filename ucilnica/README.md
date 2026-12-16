@@ -28,3 +28,6 @@ Aktualni paketi so preverjeni glede celovitosti, lokalnih odvisnosti in simulira
 
 
 Dopolnitev po mobilnem posnetku: kompaktna ležeča postavitev z eno vrstico HUD/premor, skritim opozorilom in zaznavo samostojne spletne aplikacije. Projektni ZIP posodobljen, 46 datotek; fizični preizkus nove postavitve še ni potrjen.
+
+
+Aktualni projektni paket (16. 12. 2026): celovita mobilna prenova z odzivno kamero, HUD na platnu, plavajočimi palicami, privzetim AUTO, rAF brez omejitve 30 FPS in Web Audio učinki. Desktop in pet sektorjev ohranjeni. 46 datotek; fizični test telefona še ni potrjen. Laboratorijski ZIP-i ostanejo nespremenjeni.
