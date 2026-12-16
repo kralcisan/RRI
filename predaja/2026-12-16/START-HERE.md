@@ -24,3 +24,8 @@ V korenski mapi obstoječega repozitorija:
     git switch --track origin/predaja-rri-2026-12-16
 
 Če lokalna veja že obstaja, uporabi git switch predaja-rri-2026-12-16 in git pull --ff-only. Ne prepisuj lokalnih sprememb. Repozitorij je javen; za branje zadostuje dostop do GitHuba, za pisanje potrebuje račun ustrezna dovoljenja. Predaja ne vključuje podatkov računa, gesel ali popolnega prepisa zasebnega klepeta, ampak vse projektno gradivo in delovni povzetek.
+
+
+## Aktualizacija po zagovorih in mobilni nadgradnji
+
+Uporabnik je potrdil, da so vsi zagovori vaj in projektne igre zaključeni. Ne nadaljuj simulacij zagovora kot obveznosti. Ostaja oddaja v spletno učilnico. Na uporabnikovo zahtevo je bila po zagovorih dodana prilagoditev projekta na fullscreen in telefon: 15 modulov, dve virtualni palici, sprint in E, začetek/premor/nadaljevanje/ponovni poskus brez tipkovnice, izbira nadgradenj na dotik, odzivna arena z ohranjenimi logičnimi koordinatami 960 × 540, zagon z python zagon.py --lan. Aktualni oddajni commit e9d6d3bdc9ea910fcd9d8af2b58cc6005df07e32. Projektni ZIP posodobljen, 46 datotek, SHA256 4a630f40baa566e2326e903d41b8cbab1583d9b267fee83fd23bc1fce3d86b98. Osem laboratorijskih ZIP-ov je nespremenjenih. Izolirani testi: 870/870 obstoječih, 22/22 mobilnih, 4/4 kampanje seme 1; fizični test telefona in fullscreen ni potrjen. Odgovori in ločene refleksije v predajni veji ostanejo ohranjeni kot predhodno pripravljeni osnutki, niso vključeni v laboratorijske ZIP-e. Za dokončno oddajo upoštevaj dejanska navodila učilnice. Ta aktualizacija ima prednost pred starejšim načrtom zagovorov in opisom ZIP-a zgoraj.

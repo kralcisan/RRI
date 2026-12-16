@@ -44,3 +44,7 @@ Za vsak sklop navedi: kaj je AI predlagal, kaj si sam zagnal in razumel, kaj si 
 Grafika in zvok · Na uporabnikovo pobudo je AI pripravil izvirno glasbo in zvoke, videz pošasti, animacije, vizualne odzive in pripadajoče teste. Osebni preizkus za dopolnitev — primerjaj glasnost glasbe pri 0,32 in 0,18 ter zapiši, pri kateri bolje razločiš zadetek od poraza pošasti. Moja ugotovitev ___
 
 Razširitev kampanje · AI je pripravil pet sektorjev, nadgradnje, šefa, glasbo in preizkus poti. Po svojem igranju dopolni, katero sposobnost si izbral in zakaj. Primerjaj dve nastavitvi `seconds` za generatorje v `sectors` v `config.js`, preizkusi spremenjeno lego ovire in izmeri vpliv na pot. Zapiši, katere predloge si ohranil, kaj si sam spremenil ter kako si spremembo preveril. Moj zapis ___
+
+## Dodatek po zagovoru
+
+Uporabnik je potrdil zaključene zagovore vaj in projekta ter zahteval fullscreen in mobilno upravljanje. AI je pripravil prilagoditev prikaza, virtualnih palic in lokalnega zaganjalnika. To je AI-podprta dodatna sprememba, ne potrjeno samostojno delo. Osebni preizkus na telefonu: ___ (dopolni po dejanskem igranju).

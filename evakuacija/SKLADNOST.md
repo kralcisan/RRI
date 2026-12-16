@@ -70,3 +70,7 @@ Igrivost in tehnika imata konkretne dokaze v kodi in simulacijah. Zasnova in dok
 5. Preveri navodila in rok v učilnici, oddaj dogovorjeni paket ali povezavo in shrani potrdilo.
 
 Tehnična priprava je zaključena v pregledanem obsegu. Osebno delo, dovoljenja in dejanska oddaja niso zaključeni s tem poročilom.
+
+## Dopolnitev 16. 12. 2026
+
+Uporabnik je potrdil, da so zagovori vaj in projekta zaključeni. Oddaja v Arnes še ni potrjena. Na njegovo zahtevo sta naknadno dodana fullscreen in dotik; merila prvotne revizije so zgodovinski posnetek. Fizični preizkus mobilnega brskalnika in zvoka ostaja odprt.

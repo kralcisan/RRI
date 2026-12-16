@@ -16,6 +16,9 @@ export function updatePlayer(dt) {
   if (keys.a || keys.arrowleft) dx -= 1;
   if (keys.d || keys.arrowright) dx += 1;
 
+  dx += world.touch.x;
+  dy += world.touch.y;
+
   // Normalizacija zagotovi enako hitrost tudi po diagonali.
   if (dx !== 0 || dy !== 0) {
     const len = Math.hypot(dx, dy);
@@ -24,7 +27,7 @@ export function updatePlayer(dt) {
   }
 
   // Ob držanju Shifta uporabimo večjo hitrost.
-  const speed = player.speed * (keys.shift && !world.carrying ? SPRINT_MULTIPLIER : 1);
+  const speed = player.speed * ((keys.shift || world.touch.sprint) && !world.carrying ? SPRINT_MULTIPLIER : 1);
 
   moveWithWalls(player, dx * speed * dt, dy * speed * dt);
 }

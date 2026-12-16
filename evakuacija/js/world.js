@@ -10,6 +10,7 @@ export const world = {
 
   state: "MENU",
   mouse: { x: 0, y: 0, down: false, clicked: false, visible: false },
+  touch: { x: 0, y: 0, sprint: false, aimX: 0, aimY: 0, firing: false, shot: false },
   bullets: [],
   shotTimer: 0,
   pack: null,

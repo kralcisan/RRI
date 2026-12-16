@@ -9,6 +9,7 @@ import { bindControls, clearInput } from "./input.js";
 import { world as w } from "./world.js";
 import { updatePlayer, resetPlayer, collectPack, hurtPlayer } from "./player.js";
 import { draw } from "./render.js";
+import { syncTouchAim } from "./mobile.js";
 import { has, resetPerks, offerPerks, applyPerk } from "./upgrades.js";
 
 let lastTime = null;
@@ -123,7 +124,9 @@ export function update(dt) {
     w.player.x = Math.min(w.player.x, w.W - w.player.w - 24);
   }
   w.shotTimer = Math.max(0, w.shotTimer - dt);
-  if (w.mouse.down || w.mouse.clicked) shoot();
+  syncTouchAim();
+  if (w.mouse.down || w.mouse.clicked || w.touch.firing || w.touch.shot) shoot();
+  w.touch.shot = false;
   w.mouse.clicked = false;
   updateBullets(dt);
   updateHealth(dt);

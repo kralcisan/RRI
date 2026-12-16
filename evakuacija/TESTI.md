@@ -85,3 +85,10 @@ Razširi aktualni projektni ZIP, dvoklikni `ZAZENI.bat` ali izvedi `python zagon
 | Lastna sprememba, preverjanje in commit | ___ |
 
 Prazna polja pomenijo, da osebni preizkus ni potrjen; niso oznaka PASS.
+
+
+## Fullscreen in dotik – 16. 12. 2026
+
+Po zahtevani prilagoditvi sta ostali logična arena 960 × 540 in osnovna pravila nespremenjeni. Ponovljena obstoječa preverjanja v izoliranem JS okolju: **87/87 × 10 = 870 PASS** (semena 1–10). Štiri kampanje (seme 1, balanced, defense, mobility, recovery): vse WON/DONE. To so simulirani preizkusi z nadomestnim DOM, Canvas in medijskim predvajalnikom, ne pravi mobilni brskalnik.
+
+Dodan je [mobilni test](tests/mobile.html) s 22 preverjanji: vklop dotika, razmerje 16:9, mrtva cona, začetek, leva in desna palica hkrati, spust in preklic, sprint, prevzem in odlaganje, prepoved sprinta med nošenjem, premor/nadaljevanje, rotacija, kratek dotik med frejmoma, izbira nadgradnje, poraz, ponovni začetek in izklop dotika. V izoliranem okolju: 22/22 PASS in DONE. Za fizični preizkus odpri /tests/mobile.html na lokalnem strežniku. Preveri še dejansko celozaslonsko funkcijo, varne robove, obe orientaciji, dva prsta in gumba, zvok, Wi-Fi ter odhod v ozadje na iOS/Android. Teh fizičnih preizkusov ne označujemo kot opravljenih.

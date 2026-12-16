@@ -19,3 +19,6 @@ Razširi posamezni ZIP, odpri README v mapi LAB0X oziroma evakuacija in sledi na
 [Končno poročilo o reviziji vseh oddaj](REVIZIJA-ODDAJ.md) · [Poročilo skladnosti projekta](../evakuacija/SKLADNOST.md) · [Izvorna koda LAB08](../starter/) · [Projekt](../evakuacija/) · [Zagovori](../ZAGOVOR.md).
 
 Aktualni paketi so preverjeni glede celovitosti, lokalnih odvisnosti in simuliranih testov. Ponovno dejansko testiranje na Windows, osebne dopolnitve, potrditev licence projekta in oddaja v Arnes ostajajo odprti. ZIP je posnetek in se po urejanju kode ne osveži samodejno.
+
+
+16. 12. 2026: uporabnik je potrdil zaključene zagovore. Projektni ZIP je naknadno osvežen zaradi fullscreena in dotika; 46 datotek, nov SHA256 v manifestu. Laboratorijski ZIP-i ostajajo identični. Mobilni zagon: `python zagon.py --lan` v mapi evakuacija, isti zasebni Wi-Fi. Simulirani testi so uspešni; fizični preizkus telefona še ni potrjen. Oddaja Arnes ostaja odprta.

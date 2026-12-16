@@ -1,6 +1,7 @@
 import { toggleSound, toggleMusic, stopSounds, syncMusic } from "./audio.js";
 import { interact } from "./mission.js";
 import { world } from "./world.js";
+import { bindMobile, resetTouch, toggleFullscreen } from "./mobile.js";
 
 // Ob pritisku zabeležimo, da je tipka pritisnjena.
 window.addEventListener("keydown", (e) => {
@@ -21,6 +22,7 @@ window.addEventListener("keyup", (e) => {
   }
 });
 export function clearInput() {
+  resetTouch();
   Object.assign(world.mouse, { down: false, clicked: false, visible: false, x: 0, y: 0 });
   for (const key in world.keys) world.keys[key] = false;
 }
@@ -33,6 +35,12 @@ function pause() {
 }
 
 export function bindControls(resetGame, choose) {
+  const action = () => {
+    if (["MENU", "GAME_OVER", "WON"].includes(world.state)) resetGame();
+    else if (world.state === "PLAYING") pause();
+    else if (world.state === "PAUSED") { world.state = "PLAYING"; syncMusic(); }
+  };
+  bindMobile(action, choose, interact, clearInput);
   world.canvas.addEventListener("click", e => {
     if (world.state !== "UPGRADE") return;
     mouseOnCanvas(e);
@@ -56,6 +64,7 @@ export function bindControls(resetGame, choose) {
     if (k === "enter" && world.state === "MENU") resetGame();
     if (k === "r" && ["GAME_OVER", "WON"].includes(world.state)) resetGame();
     if (k === "b") toggleMusic();
+    if (k === "f") { e.preventDefault(); toggleFullscreen(); }
     if (k === "e") interact();
     if (k === "p") {
       if (world.state === "PLAYING") pause();
