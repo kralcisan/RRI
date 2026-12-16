@@ -104,3 +104,6 @@ Sledenje lahko obstane ob zidu. Odmakni se v prehod. Pri težavah z zvokom ostan
 
 
 16. 12. 2026 · Po uporabnikovem mobilnem preizkusu (igra dosegljiva, vendar šteka) dodatno uveden mobilni način 640 × 360/30 FPS z ločeno simulacijo 60 korakov/s, predizrisanimi statičnimi plastmi, manj delci, preprostejšimi svetlobnimi učinki in kompaktnim HUD-om. Dodana analogna palica in izbirno samodejno merjenje na vidno tarčo; izklopljeno privzeto, ročno merjenje prevlada. Desktop ostane 960 × 540. Meritev FPS na fizičnem telefonu še ni opravljena.
+
+
+16. 12. 2026 · Aktualna mobilna prenova nadomešča predhodni 30 FPS prikaz. Kamera zapolni viewport in sledi igralcu, HUD je izrisan v zaslonskih koordinatah, indikator kaže cilj zunaj kadra. Plavajoča palica, AUTO privzeto (možnost izklopa), ročno merjenje in kontekstna interakcija. Izris z rAF, 60 simulacijskih korakov/s, predizrisane poze pošasti, Web Audio za učinke z rezervnim HTMLAudio, glasba ostaja ločen predvajalnik. Pet sektorjev, trki, pravila, sredstva in desktop ostanejo. Fizični mobilni test odprt.

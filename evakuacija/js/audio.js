@@ -12,14 +12,17 @@ let musicEnabled = true;
 // Kratki učinki se lahko prekrivajo tudi pri držanju miške.
 const sounds = {};
 const volumes = { pickup: .55, connect: .6, won: .7, lost: .7, shot: .48, hit: .31, kill: .64, alarm: .48 };
-for (const name of Object.keys(volumes)) {
-  const count = ["shot", "kill", "hit"].includes(name) ? 3 : 1;
-  sounds[name] = Array.from({ length: count }, () => {
-    const sound = new Audio("assets/" + name + ".wav");
-    sound.volume = volumes[name];
-    sound.preload = "auto";
-    return sound;
-  });
+// Rezervne predvajalnike ustvarimo šele ob prvem potrebnem zvoku.
+function poolFor(name){
+  if(!(name in volumes))return null;
+  if(!sounds[name]){
+    const count=["shot","kill","hit"].includes(name)?3:1;
+    sounds[name]=Array.from({length:count},()=>{
+      const sound=new Audio("assets/"+name+".wav");
+      sound.volume=volumes[name];sound.preload="auto";return sound;
+    });
+  }
+  return sounds[name];
 }
 
 // En AudioContext, preddekodirani učinki, brez ponovnega nalaganja na strel.
@@ -48,20 +51,21 @@ function webSound(name){
   const now=context.currentTime;
   if(now-(lastPlayed.get(name)??-Infinity)<gaps[name])return true;
   if(voices.size>=8)return true;
+  let source,gain;
   try{
-    const source=context.createBufferSource(),gain=context.createGain();
+    source=context.createBufferSource();gain=context.createGain();
     source.buffer=buffers.get(name);gain.gain.value=volumes[name];
     source.connect(gain);gain.connect(context.destination);
     voices.add(source);lastPlayed.set(name,now);
     source.onended=()=>{voices.delete(source);source.disconnect();gain.disconnect();};
     source.start();return true;
-  }catch{return false;}
+  }catch{if(source){voices.delete(source);try{source.disconnect()}catch{}}if(gain){try{gain.disconnect()}catch{}}return false;}
 }
 export function audioStatus(){return {decoded:buffers.size,active:voices.size,state:context?.state||"fallback"};}
 export function play(name) {
   if (!enabled) return;
   if(touchMode()&&webSound(name))return;
-  const pool = sounds[name];
+  const pool = poolFor(name);
   if(!pool)return;
   // V varčnem načinu ne ponavljamo istega učinka, dokler se že predvaja.
   if(fastMobile() && pool.some(s=>s.paused===false && !s.ended)) return;

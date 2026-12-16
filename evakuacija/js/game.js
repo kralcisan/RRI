@@ -13,15 +13,15 @@ import { syncTouchAim, touchMode } from "./mobile.js";
 import { has, resetPerks, offerPerks, applyPerk } from "./upgrades.js";
 
 let lastTime = null;
-let accumulated = 0, lastDraw = -Infinity, previousMobile = false;
-// Mobilni izris in simulacija sta ločena: 60 logičnih korakov/s tudi pri 30 FPS.
+let accumulated = 0, previousMobile = false;
+// Mobilni izris in simulacija sta ločena: 60 logičnih korakov/s neodvisno od frekvence izrisa.
 export function mobileSteps(remainder, elapsed) {
   const step = 1/60;
   const total = Math.min(.1, Math.max(0,remainder)+Math.max(0,elapsed));
   const count = Math.min(6,Math.floor((total+1e-9)/step));
   return {count, remainder:Math.max(0,total-count*step)};
 }
-const recordKey = location.search === "?test" ? "loa.test.best" : "loa.campaign.best";
+const recordKey = ["?test","?test-desktop"].includes(location.search) ? "loa.test.best" : "loa.campaign.best";
 export function parseRecord(value) {
   const n = Number(value);
   return Number.isSafeInteger(n) && n >= 0 ? n : 0;
@@ -54,7 +54,6 @@ function enterSector(index) {
   startMusic();
   lastTime = null;
   accumulated = 0;
-  lastDraw = -Infinity;
 }
 
 export function resetGame() {
@@ -172,7 +171,7 @@ function loop(timestamp) {
 
   const mobile = touchMode();
   if (mobile !== previousMobile) {
-    accumulated=0; lastDraw=-Infinity; previousMobile=mobile;
+    accumulated=0; previousMobile=mobile;
   }
   if (mobile) {
     const next=mobileSteps(accumulated,dt);

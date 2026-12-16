@@ -11,11 +11,18 @@ parser.add_argument("--lan", action="store_true", help="Dovoli dostop iz lokalne
 args = parser.parse_args()
 os.chdir(Path(__file__).resolve().parent)
 SimpleHTTPRequestHandler.extensions_map.update({".js": "text/javascript", ".svg": "image/svg+xml"})
+class GameHandler(SimpleHTTPRequestHandler):
+    def end_headers(self):
+        # Ob ponovnem odprtju ne uporabi zastarelih skript in sloga.
+        if self.path.split("?", 1)[0].endswith((".js", ".css", ".html", "/")):
+            self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
 host = "0.0.0.0" if args.lan else "127.0.0.1"
 try:
-    server = ThreadingHTTPServer((host, 8176), SimpleHTTPRequestHandler)
+    server = ThreadingHTTPServer((host, 8176), GameHandler)
 except OSError:
-    server = ThreadingHTTPServer((host, 0), SimpleHTTPRequestHandler)
+    server = ThreadingHTTPServer((host, 0), GameHandler)
 with server:
     url = f"http://127.0.0.1:{server.server_port}/"
     print("Igra", url, "\nTesti", url + "tests/check.html", "\nZa konec pritisni Ctrl+C.", flush=True)

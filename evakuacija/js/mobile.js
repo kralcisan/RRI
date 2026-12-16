@@ -256,6 +256,6 @@ export function bindMobile(action, choose, interact, clearInput) {
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(fitCanvas).observe(arena);
   // Ob rotaciji prekličemo aktivna prijema, da se nič ne zatakne.
   window.addEventListener("orientationchange",clearInput);
-  setMode(window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(hover: none)").matches);
+  setMode(location.search!=="?test-desktop" && (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(hover: none)").matches));
   window.visualViewport?.addEventListener("resize",fitCanvas);
 }
