@@ -1,5 +1,5 @@
 import { world } from "./world.js";
-import { fastMobile } from "./mobile.js";
+import { fastMobile, touchMode } from "./mobile.js";
 
 const sparks = [];
 const labels = [];
@@ -66,7 +66,9 @@ export function drawEffects() {
     ctx.fillStyle = l.color;
     ctx.fillText(l.text, l.x, l.y);
   }
-  if (fx.hurt > 0 && fastMobile()) {
+  if (fx.hurt > 0 && touchMode()) {
+    // Mobilni rob poškodbe se izriše v koordinatah zaslona v render.js.
+  } else if (fx.hurt > 0 && fastMobile()) {
     ctx.globalAlpha=Math.min(.65,fx.hurt*1.6);
     ctx.fillStyle="#ff3355";
     ctx.fillRect(0,0,W,5);ctx.fillRect(0,H-5,W,5);ctx.fillRect(0,0,5,H);ctx.fillRect(W-5,0,5,H);

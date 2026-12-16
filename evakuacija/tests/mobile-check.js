@@ -1,7 +1,7 @@
 import {world as w} from "../js/world.js";
 import {update,resetGame,mobileSteps} from "../js/game.js";
-import {draw} from "../js/render.js";
-import {fitSize,stickVector,touchMode,fastMobile,nearestVisibleEnemy,mobileFrameInterval} from "../js/mobile.js";
+import {draw,edgeMarker} from "../js/render.js";
+import {fitSize,stickVector,touchMode,fastMobile,nearestVisibleEnemy,mobileFrameInterval,viewportSize,renderSize,cameraView} from "../js/mobile.js";
 import {offerPerks} from "../js/upgrades.js";
 const el=id=>document.getElementById(id);
 function check(ok,msg){if(!ok)throw Error(msg);parent.report("PASS "+msg);}
@@ -13,11 +13,22 @@ function pointer(id,type,pointerId,dx=0,dy=0){
 try {
   if(!touchMode())el("touch-mode").click();
   check(touchMode(),"ročni vklop dotika");
-  check(fastMobile()&&w.canvas.width===640&&w.canvas.height===360&&w.W===960&&w.H===540,"nižja ločljivost brez spremembe logične arene");
-  check(near(mobileFrameInterval(),1000/30),"ciljni izris 30 FPS");
+  const v=viewportSize(),lo=renderSize(v.width,v.height);
+  check(fastMobile()&&w.canvas.width===lo.width&&w.canvas.height===lo.height&&w.W===960&&w.H===540,"odzivni izris, logična arena nespremenjena");
+  check(near(mobileFrameInterval(),1000/60),"brez omejitve na 30 FPS");
   el("quality").click();
-  check(!fastMobile()&&w.canvas.width===960&&w.canvas.height===540&&near(mobileFrameInterval(),1000/60),"preklop na polni izris");
+  const hi=renderSize(v.width,v.height,true);
+  check(!fastMobile()&&w.canvas.width===hi.width&&w.canvas.height===hi.height,"preklop kakovosti");
   el("quality").click();
+  for(const [width,height] of [[390,844],[844,390],[320,568],[1024,768]]){
+    const c=cameraView(width,height,480,270);
+    check(c.x>=0&&c.y>=0&&c.x+c.width<=960+1e-6&&c.y+c.height<=540+1e-6&&near(c.width*c.scale,width)&&near(c.height*c.scale,height),"kamera "+width+"x"+height+" brez popačenja");
+    const l=cameraView(width,height,16,16),r=cameraView(width,height,944,524);
+    check(l.x===0&&l.y===0&&near(r.x+r.width,960)&&near(r.y+r.height,540),"kamera doseže robove "+width+"x"+height);
+  }
+  const portrait=cameraView(390,844,480,270);
+  const marker=edgeMarker(portrait,{x:950,y:270},390,844);
+  check(marker&&marker.x>195&&marker.x<390,"puščica do cilja zunaj kamere");
   let remainder=0,total=0;
   for(let i=0;i<30;i++){const s=mobileSteps(remainder,1/30);total+=s.count;remainder=s.remainder;}
   check(total===60&&near(remainder,0),"60 simulacijskih korakov pri 30 FPS");
@@ -32,7 +43,9 @@ try {
   check(near(a.width/a.height,16/9)&&a.width<=390&&a.height<=800&&near(b.width/b.height,16/9)&&b.width<=850&&b.height<=260,"razmerje 16:9 v obeh orientacijah");
   check(stickVector(1,1,40).x===0&&near(Math.hypot(stickVector(40,-40,40).x,stickVector(40,-40,40).y),1),"mrtva cona in normalizacija");
   el("action").click();
-  check(w.state==="PLAYING","začetek brez tipkovnice");
+  check(w.state==="PLAYING"&&w.touch.auto,"začetek in privzeti AUTO brez tipkovnice");
+  el("auto-fire").click();
+  check(!w.touch.auto,"ročno izključen AUTO");
   w.enemies.forEach(e=>e.speed=0);
   pointer("move-stick","pointerdown",11,.4,0);
   const x=w.player.x;
@@ -76,7 +89,7 @@ try {
   el("auto-fire").click();update(.01);
   check(w.touch.auto&&w.bullets.length===1&&w.bullets[0].vx>0,"AUTO strel z običajnim cooldownom");
   el("action").click();
-  check(!w.touch.auto&&w.state==="PAUSED","AUTO se izklopi ob pavzi");
+  check(w.touch.auto&&w.state==="PAUSED","pavza ohrani nastavitev AUTO, simulacija miruje");
   el("action").click();
   w.state="UPGRADE";offerPerks();draw();
   check(!el("touch-upgrades").hidden&&w.choices.length===3,"nadgradnje na dotik");
@@ -86,6 +99,12 @@ try {
   check(w.state==="GAME_OVER","poraz");
   el("action").click();
   check(w.state==="PLAYING"&&w.level===0&&w.perks.length===0,"ponovni začetek na dotik");
+  // Plavajoča palica: prvi dotik določi izhodišče, naslednji premik spremeni smer.
+  pointer("game","pointerdown",51,-.2,0);
+  pointer("game","pointermove",51,.15,0);
+  check(w.touch.x>0,"plavajoča palica na areni");
+  pointer("game","pointercancel",51);
+  check(!w.touch.x&&!w.touch.y,"preklic plavajoče palice");
   el("touch-mode").click();
   check(!touchMode()&&!w.touch.x&&!w.touch.firing,"izklop dotika");
   check(w.canvas.width===960&&w.canvas.height===540,"izklop dotika obnovi polni izris");

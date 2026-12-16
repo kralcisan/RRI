@@ -186,3 +186,37 @@ main[data-touch="true"][data-state="PLAYING"] #fullscreen-status { display:none 
   main[data-touch="true"][data-state="PLAYING"] #auto-fire[aria-pressed="true"],
   main[data-touch="true"][data-state="PLAYING"] #sprint[aria-pressed="true"] { background:#226f60 }
 }
+
+/* Mobile-first viewport. HUD je na platnu; nobena kontrola ne jemlje prostora areni. */
+main[data-touch="true"],main[data-touch="true"][data-state="PLAYING"] {
+  display:block;position:relative;width:100%;height:100vh;height:100dvh;
+  padding:0;gap:0;overflow:hidden;background:#08141d;touch-action:none;
+  --stick-size:clamp(80px,23vmin,116px);
+}
+main[data-touch="true"] .stage,main[data-touch="true"][data-state="PLAYING"] .stage {
+  position:absolute;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);display:block;overflow:hidden;
+}
+main[data-touch="true"] #arena {position:absolute;inset:0;display:block;border-radius:0}
+main[data-touch="true"] #game {display:block;width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto;outline:0;image-rendering:auto;touch-action:none}
+main[data-touch="true"] .hud,main[data-touch="true"] #hint,main[data-touch="true"] footer,main[data-touch="true"] #fullscreen-status {display:none!important}
+main[data-touch="true"] header {position:absolute;z-index:5;left:calc(env(safe-area-inset-left,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px);bottom:calc(env(safe-area-inset-bottom,0px) + 12px);top:auto;display:flex;justify-content:center;flex-direction:column;gap:6px;padding:8px;background:#0b1c26ec;border-radius:12px}
+main[data-touch="true"] header h1 {display:none}
+main[data-touch="true"] .mix {justify-content:center;flex-wrap:wrap;gap:5px}
+main[data-touch="true"] .mix button {min-height:44px;font-size:12px}
+main[data-touch="true"][data-state="PLAYING"] header {top:calc(env(safe-area-inset-top,0px) + 5px);right:calc(env(safe-area-inset-right,0px) + 5px);left:auto;bottom:auto;padding:0;background:none;display:block}
+main[data-touch="true"][data-state="PLAYING"] #action {width:48px;min-width:48px;min-height:44px;font-size:20px;padding:0}
+main[data-touch="true"][data-state="PLAYING"] #fullscreen {display:none}
+main[data-touch="true"] .touch-panel,main[data-touch="true"][data-state="PLAYING"] .touch-panel {position:absolute;z-index:3;bottom:8px;width:var(--stick-size);display:flex;gap:4px;padding:0;pointer-events:none}
+main[data-touch="true"] .move-panel {left:8px}
+main[data-touch="true"] .aim-panel {right:8px}
+main[data-touch="true"] .touch-panel small {display:none}
+main[data-touch="true"] .stick {pointer-events:auto;background:#10232b66;border-color:#a6c5cc99}
+main[data-touch="true"] .stick.floating {position:fixed;z-index:7;transform:translate(-50%,-50%);pointer-events:none}
+main[data-touch="true"] .touch-panel button {pointer-events:auto;min-height:44px;font-size:11px;padding:5px 8px;background:#14232edb}
+main[data-touch="true"] #interact[data-ready="true"] {background:#7e602b;border-color:#ffe0a2;color:white}
+main[data-touch="true"] .action-pair {flex-wrap:nowrap;gap:4px}
+main[data-touch="true"] #auto-fire[aria-pressed="true"],main[data-touch="true"] #sprint[aria-pressed="true"] {background:#226f60}
+main[data-touch="true"] #touch-upgrades {position:absolute;z-index:6;left:calc(env(safe-area-inset-left,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px);top:50%;transform:translateY(-20%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+main[data-touch="true"] #touch-upgrades button {min-height:56px;padding:10px;font-size:13px}
+main[data-touch="true"][data-state="UPGRADE"] header {display:none}
+@media(orientation:portrait){main[data-touch="true"] #touch-upgrades {grid-template-columns:1fr;max-width:420px;margin:auto}main[data-touch="true"] .touch-panel {bottom:16px}}

@@ -119,3 +119,21 @@ export function drawMonster(ctx, e, playerX) {
   }
   ctx.restore();
 }
+
+/* Celotna poza je predizrisana; mobilni izris sovražnika je en drawImage. */
+const mobileSprites=new Map();
+export function drawMobileMonster(ctx,e,playerX){
+  const fast=e.kind==="runner",step=Math.round(Math.sin(e.phase||0)*(fast?2:1));
+  const left=playerX<e.x+e.w/2;
+  const key=[e.kind,e.color,step,left,e.flash>.055].join("|");
+  let tile=mobileSprites.get(key);
+  if(!tile){
+    tile=document.createElement("canvas");tile.width=tile.height=44;
+    const pen=tile.getContext("2d");pen.imageSmoothingEnabled=false;
+    drawMonster(pen,{...e,x:6,y:4,w:32,phase:Math.asin(step/(fast?2:1))},left?0:100);
+    if(mobileSprites.size>=128)mobileSprites.clear();
+    mobileSprites.set(key,tile);
+  }
+  const scale=e.w/32;
+  ctx.drawImage(tile,Math.round(e.x-6*scale),Math.round(e.y-4*scale),44*scale,44*scale);
+}

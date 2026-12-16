@@ -9,19 +9,19 @@ import { bindControls, clearInput } from "./input.js";
 import { world as w } from "./world.js";
 import { updatePlayer, resetPlayer, collectPack, hurtPlayer } from "./player.js";
 import { draw } from "./render.js";
-import { syncTouchAim, touchMode, mobileFrameInterval } from "./mobile.js";
+import { syncTouchAim, touchMode } from "./mobile.js";
 import { has, resetPerks, offerPerks, applyPerk } from "./upgrades.js";
 
 let lastTime = null;
-let accumulated = 0, lastDraw = -Infinity, previousMobile = false;
-// Mobilni izris in simulacija sta ločena: 60 logičnih korakov/s tudi pri 30 FPS.
+let accumulated = 0, previousMobile = false;
+// Mobilni izris in simulacija sta ločena: 60 logičnih korakov/s neodvisno od frekvence izrisa.
 export function mobileSteps(remainder, elapsed) {
   const step = 1/60;
   const total = Math.min(.1, Math.max(0,remainder)+Math.max(0,elapsed));
   const count = Math.min(6,Math.floor((total+1e-9)/step));
   return {count, remainder:Math.max(0,total-count*step)};
 }
-const recordKey = location.search === "?test" ? "loa.test.best" : "loa.campaign.best";
+const recordKey = ["?test","?test-desktop"].includes(location.search) ? "loa.test.best" : "loa.campaign.best";
 export function parseRecord(value) {
   const n = Number(value);
   return Number.isSafeInteger(n) && n >= 0 ? n : 0;
@@ -54,7 +54,6 @@ function enterSector(index) {
   startMusic();
   lastTime = null;
   accumulated = 0;
-  lastDraw = -Infinity;
 }
 
 export function resetGame() {
@@ -172,7 +171,7 @@ function loop(timestamp) {
 
   const mobile = touchMode();
   if (mobile !== previousMobile) {
-    accumulated=0; lastDraw=-Infinity; previousMobile=mobile;
+    accumulated=0; previousMobile=mobile;
   }
   if (mobile) {
     const next=mobileSteps(accumulated,dt);
@@ -181,12 +180,7 @@ function loop(timestamp) {
       update(1/60);
       if(lastTime===null) { accumulated=0; break; }
     }
-    const interval=mobileFrameInterval();
-    if(timestamp-lastDraw>=interval-1) {
-      draw();
-      // Ne izgubimo vsake druge sličice zaradi malih nihanj časovnega žiga.
-      lastDraw=timestamp-(Math.max(0,timestamp-lastDraw-interval)%interval||0);
-    }
+    draw(); // Vsaka razpoložljiva sličica, brez prisilne meje 30 FPS.
   } else {
     update(Math.min(dt,0.05));
     draw();

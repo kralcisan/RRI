@@ -50,3 +50,5 @@ Razširitev kampanje · AI je pripravil pet sektorjev, nadgradnje, šefa, glasbo
 Uporabnik je potrdil zaključene zagovore vaj in projekta ter zahteval fullscreen in mobilno upravljanje. AI je pripravil prilagoditev prikaza, virtualnih palic in lokalnega zaganjalnika. To je AI-podprta dodatna sprememba, ne potrjeno samostojno delo. Osebni preizkus na telefonu: ___ (dopolni po dejanskem igranju).
 
 Uporabnik je potrdil, da je igro odprl na telefonu, a je poročal o zatikanju in neprilagojenem videzu. AI je nato pripravil mobilno optimizacijo in izbirno pomoč pri merjenju. Osebni preizkus po optimizaciji in dejanska izboljšava FPS še nista potrjena.
+
+Po primerjavi javno dostopnih referenčnih iger Bat Invasion in Survival: The Final Wave je uporabnik zahteval celovito mobilno prenovo. AI je implementiral lastno kamero, zaslonski HUD, plavajoče kontrole, AUTO, predizrisane poze in Web Audio za učinke. Koda ali grafika referenčnih iger ni kopirana. Osebni preizkus po tej prenovi še ni potrjen.

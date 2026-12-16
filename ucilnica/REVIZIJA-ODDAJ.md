@@ -66,3 +66,8 @@ Aktualni projektni ZIP: 46 datotek, 50 vnosov z mapami, 648341 bajtov, SHA256 `2
 ## Kompaktna ležeča postavitev
 
 Aktualni projektni ZIP: 46 datotek, 50 vnosov, 652830 bajtov, SHA256 `d1a9e6c298183c6c643f6741068ade7ef4132efffcd45ef40282b4015e3fbce8`. Šest spremenjenih vnosov preverjenih po bajtih in CRC32, 44 nespremenjenih vnosov ohranjenih bajtno identično. Mobilni HUD/premor v eni vrstici, prepoznava samostojnega prikaza, brez fullscreen opozorila med igro. Predhodni rezultati simulacij niso nova serija testov; fizični prikaz nove postavitve ni potrjen. Laboratorijski ZIP-i ostanejo nespremenjeni.
+
+
+## Aktualna celovita mobilna prenova
+
+Projektni ZIP: 46 datotek, 50 vnosov, 672099 bajtov, SHA256 `7aaf29b1eb2bee33973de259192523e5afd3a4fc2fdd35e24c442b8bd8c24777`. 17 posodobljenih vnosov je preverjenih po bajtih in CRC32, 33 ostalih vnosov je ohranjenih bajtno identično. Pred objavo: 870 regresijskih, 46 mobilnih preverjanj, štiri uspešne simulirane kampanje, en časovni preizkus; dodatno osem preverjanj Web Audio modula z nadomestnim AudioContext. Dejanski FPS, odzivnost, zvok in prikaz na fizičnem telefonu še niso izmerjeni. Vseh osem laboratorijskih ZIP-ov je nespremenjenih.
