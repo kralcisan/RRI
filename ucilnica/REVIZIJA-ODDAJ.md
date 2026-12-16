@@ -51,3 +51,8 @@ LAB08 sedaj uporablja nagrade 10/15/30, zato po šestih valovih pričakujemo 710
 ## Pred dejansko oddajo
 
 Za vsak ZIP odpri lokalni README, preveri zagon v pravem brskalniku in konzolo, odigraj zahtevano vajo ter opravi lastno spremembo in razlago. Pri projektu potrdi še licenco, osebno refleksijo, preizkus sošolca in zagovor. Preveri roke ter dejanski način oddaje v Arnes učilnici. Dostopa do učilnice in potrdila oddaje nimamo. Tehnično pripravljeni paketi niso dokaz opravljenega predmeta. Ne izmišljaj osebnih rezultatov. Če osebno spremeniš kodo, osveži njen GDD/test in ponovno sestavi isti ZIP ter SHA256.
+
+
+## Naknadna sprememba projekta – fullscreen in telefon (16. 12. 2026)
+
+Prejšnja tabela je zgodovinski posnetek revizije commita 0545d6c. Aktualni projektni ZIP ima 46 datotek (50 vnosov z mapami), 630137 bajtov in SHA256 `4a630f40baa566e2326e903d41b8cbab1583d9b267fee83fd23bc1fce3d86b98`. Vključen je mobile.js in dva mobilna testa. Vsi spremenjeni vnosi se ujemajo z izvornimi datotekami in CRC32; 33 nespremenjenih vnosov je ohranjenih bajtno identično, vključno s stisnjenimi podatki. Osem laboratorijskih ZIP-ov ni spremenjenih. Skupaj je zdaj 187 datotek v devetih paketih. Po spremembi: 870/870 obstoječih preverjanj, 22/22 mobilnih preverjanj, štiri kampanje (seme 1) WON v izoliranem JS okolju. Pravi mobilni brskalnik, fullscreen, fizični dotik in zvok še niso preizkušeni. Zgodovinski rezultati 44/48 niso nova serija testov. Uporabnik potrjuje zaključene zagovore; oddaja Arnes še ni potrjena.
