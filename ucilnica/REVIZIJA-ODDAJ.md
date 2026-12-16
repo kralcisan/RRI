@@ -76,3 +76,8 @@ Projektni ZIP: 46 datotek, 50 vnosov, 672099 bajtov, SHA256 `7aaf29b1eb2bee33973
 ## Popravek zagona mobilnega prikaza
 
 46 datotek, 50 vnosov, 668611 bajtov, SHA256 `eaa9bbdec37196d5ca599505aa3614acf6b1873833ff99726c2a32d426fa1e8c`. Osem spremenjenih vnosov preverjenih po bajtih in CRC32, 42 ohranjenih. 5/5 simulacij zagona, 870/870 regresijskih, 46/46 mobilnih preverjanj, 4/4 kampanje WON. Vse v nadomestnem JS okolju; fizični test iPhona še odprt. LAB ZIP-i nespremenjeni.
+
+
+## Sprotni napotki samo na računalniku
+
+Uporabnik je potrdil, da je z mobilnim prikazom zadovoljen. Dodan je zgolj namizni izris obstoječih kratkih napotkov na dnu arene. 19/19 ciljnih simuliranih preverjanj. Mobilna veja izrisa in vse druge igralne datoteke ostanejo nespremenjene. ZIP: 46 datotek, 50 vnosov, 669427 bajtov, SHA256 `a38cc26856ad024efa7b6f448c96ee994a94c77d8cf1e4e13eb76825db846e3d`; dva posodobljena vnosa preverjena po bajtih in CRC32, 48 nespremenjenih. LAB ZIP-i nespremenjeni.
