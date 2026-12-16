@@ -61,3 +61,8 @@ Prejšnja tabela je zgodovinski posnetek revizije commita 0545d6c. Aktualni proj
 ## Optimizacija mobilnega izrisa (po uporabnikovem preizkusu)
 
 Aktualni projektni ZIP: 46 datotek, 50 vnosov z mapami, 648341 bajtov, SHA256 `2808a581f356c1d7420a5c5def7dc3a1ad48e97e353dd19727a45a84ba9ed501`. Štirinajst posodobljenih vnosov je primerjanih z izvornimi bajti in CRC32; 36 nespremenjenih vnosov je ohranjenih bajtno identično. Osem laboratorijskih ZIP-ov ostane nespremenjenih. Ponovljeni simulirani testi: 870/870 obstoječih, 34/34 mobilnih, 4/4 kampanje (seme 1), nadzorovana mobilna zanka s pravilnim simulacijskim časom. Zmanjšanje izrisnih pikslov ni meritev dejanskega FPS. Fizični preizkus optimizacije na telefonu ostaja odprt. Oddaja Arnes še ni potrjena.
+
+
+## Kompaktna ležeča postavitev
+
+Aktualni projektni ZIP: 46 datotek, 50 vnosov, 652830 bajtov, SHA256 `d1a9e6c298183c6c643f6741068ade7ef4132efffcd45ef40282b4015e3fbce8`. Šest spremenjenih vnosov preverjenih po bajtih in CRC32, 44 nespremenjenih vnosov ohranjenih bajtno identično. Mobilni HUD/premor v eni vrstici, prepoznava samostojnega prikaza, brez fullscreen opozorila med igro. Predhodni rezultati simulacij niso nova serija testov; fizični prikaz nove postavitve ni potrjen. Laboratorijski ZIP-i ostanejo nespremenjeni.

@@ -341,7 +341,8 @@ function hud() {
   setText("cells", w.level===4 ? Math.max(0,Math.ceil(ARRIVAL-w.elapsed-1e-9))+" s" : w.delivered+" / "+w.sector.targets.length);
   setText("wave", w.wave || "–");
   setText("score", w.score);
-  setText("hint", hint());
+  const message=hint();
+  setText("hint", touchMode() ? message.replace(/pritisni E/g,"tapni UPORABI").replace(/Z E/g,"Z gumbom UPORABI").replace(/E  ·  /g,"UPORABI · ") : message);
 }
 
 function menu() {

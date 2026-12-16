@@ -69,3 +69,7 @@ Mobilni regresijski test: [tests/mobile.html](tests/mobile.html). V izoliranem J
 ## Mobilna optimizacija
 
 Mobilni način privzeto uporablja 640 × 360 izris (44,4 % pikslov prvotnega 960 × 540), cilj 30 FPS in 60 simulacijskih korakov/s. V meniju ali premoru izberi **60 FPS · Gladko** za polno ločljivost. Statična tla, ovire in meni se predizrišejo v pomožno platno; v hitrem načinu so delci, sledi, svetlobni učinki in prekrivanje enakih zvokov omejeni. V vodoravnem načinu sta večji palici v spodnjih kotih, med igro je HUD skrčen; nastavitve so dostopne med premorom. Leva palica omogoča analogno hitrost. **AUTO** je izbirna pomoč, ki strelja na najbližjega vidnega nasprotnika, ko je strel pripravljen; ne strelja skozi zidove. Ročno merjenje ima prednost. Auto se izklopi ob premoru, prehodu, rotaciji ali ponovnem začetku. Privzeta pravila in hitrost projektilov so nespremenjeni.
+
+### Ležeči prikaz iz začetnega zaslona
+
+Na iPhonu odpri naslov igre v Safariju, izberi Dodaj na začetni zaslon in Odpri kot spletno aplikacijo, nato zaženi ikono v ležečem položaju. Med igranjem se HUD in premor združita v eno vrstico; opozorilo o fullscreen ne zmanjšuje več arene. Če je zaznan samostojni prikaz, je gumb Fullscreen skrit. Logično razmerje 16 : 9 in varni robovi ostanejo. Kontrole so delno prosojne v spodnjih kotih. Za lokalni strežnik mora računalnik ostati vklopljen. Ne gre za popolno offline PWA.
