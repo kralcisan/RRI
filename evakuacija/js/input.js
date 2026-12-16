@@ -1,4 +1,4 @@
-import { toggleSound, toggleMusic, stopSounds, syncMusic } from "./audio.js";
+import { toggleSound, toggleMusic, stopSounds, syncMusic, unlockMobileAudio } from "./audio.js";
 import { interact } from "./mission.js";
 import { world } from "./world.js";
 import { bindMobile, resetTouch, toggleFullscreen, touchMode } from "./mobile.js";
@@ -36,11 +36,14 @@ function pause() {
 
 export function bindControls(resetGame, choose) {
   const action = () => {
+    unlockMobileAudio();
     if (["MENU", "GAME_OVER", "WON"].includes(world.state)) resetGame();
     else if (world.state === "PLAYING") pause();
     else if (world.state === "PAUSED") { world.state = "PLAYING"; syncMusic(); }
   };
   bindMobile(action, choose, interact, clearInput);
+  document.addEventListener("pointerdown",unlockMobileAudio,{passive:true});
+  document.addEventListener("click",unlockMobileAudio,{passive:true});
   world.canvas.addEventListener("click", e => {
     if (touchMode() || world.state !== "UPGRADE") return;
     mouseOnCanvas(e);

@@ -1,10 +1,10 @@
-import { drawMonster } from "./monsters.js";
+import { drawMonster, drawMobileMonster } from "./monsters.js";
 import { drawEffects, fx } from "./effects.js";
 import { world as w } from "./world.js";
 import { KINDS, walls, EXIT, ARRIVAL, sectors } from "./config.js";
 import { nearbyCell } from "./mission.js";
 import { aabbOverlap } from "./collision.js";
-import { syncControlUI, touchMode, fastMobile } from "./mobile.js";
+import { syncControlUI, touchMode, fastMobile, viewportSize, cameraView } from "./mobile.js";
 
 let ctx = w.ctx;
 let floorCache=null, floorKey="", menuCache=null, menuKey="";
@@ -55,7 +55,7 @@ function floorGeometry() {
 function cachedLayer(key, cache, painter) {
   if(cache && cache.key===key) return cache;
   const layer=document.createElement("canvas");
-  layer.width=w.canvas.width; layer.height=w.canvas.height;
+  layer.width=touchMode()?960:w.canvas.width; layer.height=touchMode()?540:w.canvas.height;
   const previous=ctx;
   ctx=layer.getContext("2d");
   try { ctx.setTransform(layer.width/w.W,0,0,layer.height/w.H,0,0); painter(); }
@@ -154,7 +154,7 @@ function machine(c) {
   box(c.x+3,c.y+3,58,58,"#182631");
   for(let i=0;i<5;i++) box(c.x+8+i*10,c.y+47,7,9,color);
   label((w.level===2?"G":"R")+c.number,c.x+32,c.y+36,23,color);
-  if(w.level===2 || c===w.cells[0]) label("E",c.x+32,c.y-6,15,white);
+  if(w.level===2 || c===w.cells[0]) label(touchMode()?"◆":"E",c.x+32,c.y-6,15,white);
 }
 
 function dark() {
@@ -199,6 +199,7 @@ function bossWarning() {
     arc(x,y,68,"#ff466e");
     arc(x,y,Math.max(1,68*boss.cooldown/1.4),"#ff9b80");
   }
+  if(touchMode())return;
   box(260,13,440,36,"#081321ed");
   box(265,41,430*boss.hp/boss.maxHp,5,"#ff466e");
   label("VARUH  /  "+boss.hp+" HP",480,34,16,white);
@@ -231,7 +232,7 @@ function drawItems() {
       box(c.x+2,c.y+4,24,6,"#144369");
       box(c.x+4,c.y+14,8,9,"#26769a");
       box(c.x+15,c.y+16,10,3,"#26769a");
-      label("E",c.x+14,c.y-6,15,white);
+      label(touchMode()?"◆":"E",c.x+14,c.y-6,15,white);
       continue;
     }
     if (w.level>=2) { machine(c); continue; }
@@ -246,7 +247,7 @@ function drawItems() {
     }
     if (cell.naturalWidth) ctx.drawImage(cell, c.x, c.y);
     else box(c.x, c.y, 28, 28, gold);
-    label("E", c.x + 14, c.y < 21 ? c.y + 44 : c.y - 9, 14, gold);
+    label(touchMode()?"◆":"E", c.x + 14, c.y < 21 ? c.y + 44 : c.y - 9, 14, gold);
   }
   if (w.pack) {
     const { x, y } = w.pack;
@@ -259,7 +260,7 @@ function drawItems() {
 function drawCharacters() {
   for (const e of w.enemies) {
     const { x, y, w: size } = e;
-    drawMonster(ctx, e, w.player.x + w.player.w/2);
+    (touchMode()?drawMobileMonster:drawMonster)(ctx, e, w.player.x + w.player.w/2);
     if (e.maxHp > 1) {
       const top = y < 8 ? y + size + 2 : y - 6;
       box(x, top, size, 4, "#08161e");
@@ -402,35 +403,108 @@ function overlay() {
   label(w.sector.name + "    ·    " + w.score + " točk    ·    Val " + w.wave, 480, 337, 18, gold);
 }
 
-export function draw() {
-  ctx=w.ctx;
-  ctx.setTransform(w.canvas.width/w.W,0,0,w.canvas.height/w.H,0,0);
-  ctx.imageSmoothingEnabled=false;
-  // HUD največ 10-krat/s v mobilnem načinu; ob spremembi stanja takoj.
-  const now=fx.time;
-  if(!touchMode() || w.state!==hudState || now<hudTime || now-hudTime>=.1-1e-9){
-    hud();hudTime=now;hudState=w.state;
+
+function worldScene(){
+  floor();drawExit();drawItems();drawCharacters();
+  if(w.level===3&&!w.unlocked)dark();
+  drawCharge();if(w.level===4)bossWarning();
+}
+function mobileHint(){
+  if(w.unlocked)return w.door<1?"Vrata se odpirajo":"Pojdi skozi izhod →";
+  if(w.level===4)return w.boss&&!w.bossDefeated?(w.boss.target?"Umakni se iz kroga!":"Premagaj Varuha"):"Preživi do helikopterja";
+  if(w.active)return "Ostani na napravi";
+  if(w.carrying)return aabbOverlap(w.player,EXIT)?"Priklapljanje baterije":"Nesi baterijo do izhoda →";
+  if(w.level===3)return "Aktiviraj rele R"+(w.delivered+1);
+  if(w.level===2)return "Aktiviraj generator";
+  if(w.level===1)return "Zberi modre kartice";
+  return "Poberi rumeno baterijo";
+}
+export function objectivePoint(){
+  if(w.unlocked||w.carrying)return {x:EXIT.x+EXIT.w/2,y:EXIT.y+EXIT.h/2};
+  if(w.level===4)return w.boss&&!w.bossDefeated?{x:w.boss.x+w.boss.w/2,y:w.boss.y+w.boss.h/2}:null;
+  if(w.active)return {x:w.active.x+w.active.w/2,y:w.active.y+w.active.h/2};
+  let best=null,dist=Infinity;
+  for(const c of w.level===3?w.cells.slice(0,1):w.cells){
+    const d=(c.x-w.player.x)**2+(c.y-w.player.y)**2;
+    if(d<dist){dist=d;best=c}
   }
-  syncControlUI();
-  if (w.state === "MENU") {
+  return best?{x:best.x+best.w/2,y:best.y+best.h/2}:null;
+}
+export function edgeMarker(camera,target,width,height){
+  if(!target)return null;
+  const x=(target.x-camera.x)*camera.scale,y=(target.y-camera.y)*camera.scale;
+  if(x>=0&&x<=width&&y>=0&&y<=height)return null;
+  const dx=x-width/2,dy=y-height/2;
+  const t=Math.max(0,Math.min((width/2-24)/Math.max(Math.abs(dx),1e-9),(height/2-62)/Math.max(Math.abs(dy),1e-9)));
+  return {x:width/2+dx*t,y:height/2+dy*t,angle:Math.atan2(dy,dx)};
+}
+function mobileHud(v,camera){
+  const width=v.width,height=v.height,hw=Math.max(100,width-64),part=hw/3;
+  const secs=Math.max(0,Math.ceil(w.remaining)),clock=Math.floor(secs/60)+":"+String(secs%60).padStart(2,"0");
+  box(5,5,hw,43,"#07141ddd");
+  label("HP "+w.player.hp+"/"+w.player.maxHp,12,21,13,mint,"left");
+  box(12,29,Math.max(20,part-18),5,"#385361");
+  box(12,29,Math.max(20,part-18)*w.player.hp/w.player.maxHp,5,mint);
+  label(w.level===4?"VARUH / HELI":"CILJ "+w.delivered+"/"+w.sector.targets.length,5+part,21,12,gold,"left");
+  label(clock,5+part,36,13,secs<=15?"#ff8c8a":white,"left");
+  label("TOČKE",5+part*2,20,10,"#9cb4bf","left");label(String(w.score),5+part*2,36,14,white,"left");
+  const marker=edgeMarker(camera,objectivePoint(),width,height);
+  if(marker){
+    ctx.save();ctx.translate(marker.x,marker.y);ctx.rotate(marker.angle);
+    ctx.fillStyle=gold;ctx.beginPath();ctx.moveTo(11,0);ctx.lineTo(-7,-7);ctx.lineTo(-7,7);ctx.closePath();ctx.fill();ctx.restore();
+    label("CILJ",marker.x,marker.y+19,10,gold);
+  }
+  if(w.level===4&&w.boss&&!w.bossDefeated){
+    const bw=Math.min(220,width*.55);box((width-bw)/2,52,bw,7,"#141d2a");
+    box((width-bw)/2,52,bw*w.boss.hp/w.boss.maxHp,7,"#ff466e");
+  }
+  const msg=mobileHint(),top=height>width?height-156:height-16,tw=Math.min(width-20,Math.max(120,msg.length*6.6));
+  box((width-tw)/2,top-13,tw,21,"#07141ddd");label(msg,width/2,top+2,12,mint);
+  const i=nearbyCell(),ready=w.state==="PLAYING"&&!w.unlocked&&(w.carrying||(i>=0&&(w.level!==3||i===0)));
+  const button=document.getElementById("interact"),caption=w.carrying?"ODLOŽI":w.level<2?"POBERI":"UPORABI";
+  if(button.dataset.ready!==String(ready))button.dataset.ready=String(ready);
+  if(button.textContent!==caption)button.textContent=caption;
+  if(fx.hurt>0){
+    ctx.globalAlpha=Math.min(.65,fx.hurt*1.6);box(0,0,width,4,"#ff3355");box(0,height-4,width,4,"#ff3355");ctx.globalAlpha=1;
+  }
+}
+function mobileScreen(v){
+  const width=v.width,height=v.height,center=height*.30,size=Math.max(16,Math.min(32,width/17));
+  box(0,0,width,height,"#0b202b");
+  if(w.state==="MENU"){
+    label("LAST ONE ALIVE",width/2,center-30,size,white);
+    label("EVAKUACIJA",width/2,center,size+4,gold);
+    label("Pet sektorjev · pobeg do helikopterja",width/2,center+26,13,mint);
+    label("Povleci po areni za premik. AUTO strelja.",width/2,center+47,12,white);
+    label("Za ročni strel uporabi desno palico.",width/2,center+64,12,white);
+  }else{
+    const title=w.state==="UPGRADE"?"IZBERI NADGRADNJO":w.state==="PAUSED"?"PREMOR":w.state==="WON"?"EVAKUACIJA USPEŠNA":"MISIJA NI USPELA";
+    label(title,width/2,center,size,w.state==="GAME_OVER"?"#ff9288":mint);
+    label(w.state==="UPGRADE"?sectors[w.level+1].name:w.state==="GAME_OVER"?w.reason:w.sector.name+" · "+w.score+" točk",width/2,center+26,14,white);
+  }
+}
+export function draw(){
+  ctx=w.ctx;ctx.imageSmoothingEnabled=false;syncControlUI();
+  if(touchMode()){
+    const v=viewportSize(),sx=w.canvas.width/v.width,sy=w.canvas.height/v.height;
+    ctx.setTransform(sx,0,0,sy,0,0);
+    if(!["PLAYING","TRANSITION"].includes(w.state)){mobileScreen(v);return;}
+    const camera=cameraView(v.width,v.height,w.player.x+w.player.w/2,w.player.y+w.player.h/2);
+    ctx.setTransform(sx*camera.scale,0,0,sy*camera.scale,-camera.x*sx*camera.scale,-camera.y*sy*camera.scale);
+    worldScene();ctx.setTransform(sx,0,0,sy,0,0);mobileHud(v,camera);
+    if(w.fade>0){ctx.globalAlpha=Math.min(1,w.fade/.65);box(0,0,v.width,v.height,"#06111c");label(w.sector.name,v.width/2,v.height/2,24,white);ctx.globalAlpha=1;}
+    return;
+  }
+  ctx.setTransform(w.canvas.width/w.W,0,0,w.canvas.height/w.H,0,0);hud();
+  if(w.state==="MENU"){
     const key=w.canvas.width+"x"+w.canvas.height;
     menuCache=cachedLayer(key,menuCache,menu);
     return ctx.drawImage(menuCache.layer,0,0,w.W,w.H);
   }
-  floor();
-  drawExit();
-  drawItems();
-  drawCharacters();
-  if (w.level===3 && !w.unlocked) dark();
-  drawCharge();
-  if (w.level===4) bossWarning();
-  if (w.state==="UPGRADE") return upgradeScreen();
-  if (w.state==="PAUSED" || w.state==="WON" || w.state==="GAME_OVER") overlay();
-  if (w.fade>0 && (w.state==="PLAYING" || w.state==="TRANSITION")) {
-    ctx.save();
-    ctx.globalAlpha = w.fade/.65;
-    box(0,0,w.W,w.H,"#06111c");
-    label(w.sector.name,480,275,32,white);
-    ctx.restore();
+  worldScene();
+  if(w.state==="UPGRADE")return upgradeScreen();
+  if(["PAUSED","WON","GAME_OVER"].includes(w.state))overlay();
+  if(w.fade>0&&["PLAYING","TRANSITION"].includes(w.state)){
+    ctx.save();ctx.globalAlpha=w.fade/.65;box(0,0,w.W,w.H,"#06111c");label(w.sector.name,480,275,32,white);ctx.restore();
   }
 }
