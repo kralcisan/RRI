@@ -48,3 +48,5 @@ Razširitev kampanje · AI je pripravil pet sektorjev, nadgradnje, šefa, glasbo
 ## Dodatek po zagovoru
 
 Uporabnik je potrdil zaključene zagovore vaj in projekta ter zahteval fullscreen in mobilno upravljanje. AI je pripravil prilagoditev prikaza, virtualnih palic in lokalnega zaganjalnika. To je AI-podprta dodatna sprememba, ne potrjeno samostojno delo. Osebni preizkus na telefonu: ___ (dopolni po dejanskem igranju).
+
+Uporabnik je potrdil, da je igro odprl na telefonu, a je poročal o zatikanju in neprilagojenem videzu. AI je nato pripravil mobilno optimizacijo in izbirno pomoč pri merjenju. Osebni preizkus po optimizaciji in dejanska izboljšava FPS še nista potrjena.

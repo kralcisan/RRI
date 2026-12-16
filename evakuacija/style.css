@@ -70,3 +70,63 @@ main:not([data-state="PLAYING"]) .stick { opacity:.45 }
   footer { font-size:10px; line-height:14px } .rotate-note { display:none }
 }
 @media(pointer:coarse) { button { -webkit-tap-highlight-color:transparent } }
+
+/* Mobilni igralni vmesnik: arena ima prednost, kontrole so ob palcih. */
+#quality,#auto-fire { display:none }
+main[data-touch="true"] { --stick-size:clamp(96px,29vmin,148px); gap:4px; background:#08141d; }
+main[data-touch="true"] #quality,main[data-touch="true"] #auto-fire { display:inline-block }
+main[data-touch="true"] header { flex-wrap:nowrap; min-height:40px }
+main[data-touch="true"] h1 { flex:1; min-width:0; font-size:12px; letter-spacing:0 }
+main[data-touch="true"] h1 i,main[data-touch="true"] h1 .brand { display:none }
+main[data-touch="true"] #sector { font-size:12px; overflow:hidden; text-overflow:ellipsis }
+main[data-touch="true"] .mix { gap:3px; flex-wrap:wrap }
+main[data-touch="true"] .mix button { min-height:38px; padding:4px 8px; font-size:11px }
+main[data-touch="true"][data-state="PLAYING"] :is(#quality,#touch-mode,#music,#audio) { display:none }
+main[data-touch="true"] #action { min-width:72px; min-height:40px; font-size:13px }
+main[data-touch="true"] .hud { grid-template-columns:repeat(4,minmax(0,1fr)); border-radius:5px }
+main[data-touch="true"] .hud div { padding:3px 6px; border-top:0; }
+main[data-touch="true"] .hud div:nth-child(4),main[data-touch="true"] .hud div:nth-child(6) { display:none }
+main[data-touch="true"] .hud small { font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+main[data-touch="true"] .hud b { font-size:17px }
+main[data-touch="true"] #hint { font-size:12px; line-height:1.25; padding:5px; }
+main[data-touch="true"] .stage { position:relative }
+main[data-touch="true"] #arena { border-radius:5px; place-items:center }
+main[data-touch="true"] canvas { image-rendering:pixelated }
+main[data-touch="true"] .touch-panel { gap:4px; }
+main[data-touch="true"] .touch-panel small { font-size:10px; color:#bcd3de }
+main[data-touch="true"] .touch-panel button { min-height:44px; font-size:12px; letter-spacing:.3px; }
+.action-pair { display:flex; gap:4px; justify-content:center; flex-wrap:wrap; width:100% }
+#auto-fire { border-color:#607b8b; min-width:52px }
+#auto-fire[aria-pressed="true"] { background:#226f60; border-color:#68ebcb }
+main[data-touch="true"]:not([data-state="PLAYING"]) .touch-panel { visibility:hidden; pointer-events:none }
+main[data-touch="true"][data-state="PLAYING"] footer { display:none }
+main[data-touch="true"] #touch-upgrades { gap:6px; padding:4px; }
+main[data-touch="true"] #touch-upgrades button { font:600 13px system-ui,sans-serif; min-height:56px; padding:8px; background:#193d43; color:#bfffee; }
+@media(orientation:portrait) {
+  main[data-touch="true"] header { flex-wrap:wrap; }
+  main[data-touch="true"] .stage { grid-template-areas:"arena arena" "move aim"; grid-template-columns:1fr 1fr; grid-template-rows:minmax(0,1fr) auto; gap:4px; }
+  main[data-touch="true"] .touch-panel { padding:5px 0 12px; }
+  main[data-touch="true"] #arena { place-items:end center }
+  main[data-touch="true"] #touch-upgrades { grid-template-columns:1fr; }
+  main[data-touch="true"] #touch-upgrades button { min-height:44px; }
+}
+@media(orientation:landscape) {
+  main[data-touch="true"] { --stick-size:clamp(76px,29vmin,128px); padding:4px; padding:max(4px,env(safe-area-inset-top)) max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left)); }
+  main[data-touch="true"] .stage { grid-template-areas:"arena"; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); gap:0 }
+  main[data-touch="true"] #arena { grid-area:arena }
+  main[data-touch="true"] .touch-panel { position:absolute; z-index:2; bottom:4px; width:var(--stick-size); justify-content:flex-end; background:none }
+  main[data-touch="true"] .move-panel { left:3px }
+  main[data-touch="true"] .aim-panel { right:3px }
+  main[data-touch="true"] .stick { background:#142a3699; border-color:#a6c5cc9c; }
+  main[data-touch="true"] .stick-knob { opacity:.9 }
+  main[data-touch="true"] .touch-panel small { display:none }
+  main[data-touch="true"] .touch-panel button { width:auto; min-width:0; min-height:38px; padding:4px; font-size:11px }
+  main[data-touch="true"] .action-pair { gap:3px; flex-wrap:nowrap; }
+  main[data-touch="true"] #auto-fire { min-width:36px }
+  main[data-touch="true"] .mix button { min-height:34px }
+  main[data-touch="true"] header { min-height:35px }
+  main[data-touch="true"] #action { min-height:34px }
+  main[data-touch="true"] #hint { font-size:11px; }
+  main[data-touch="true"] #touch-upgrades button { min-height:44px; }
+  main[data-touch="true"] footer { font-size:10px; }
+}

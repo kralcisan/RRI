@@ -20,8 +20,8 @@ export function updatePlayer(dt) {
   dy += world.touch.y;
 
   // Normalizacija zagotovi enako hitrost tudi po diagonali.
-  if (dx !== 0 || dy !== 0) {
-    const len = Math.hypot(dx, dy);
+  const len = Math.hypot(dx, dy);
+  if (len > 1) {
     dx /= len;
     dy /= len;
   }

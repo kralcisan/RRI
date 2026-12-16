@@ -101,3 +101,6 @@ Sledenje lahko obstane ob zidu. Odmakni se v prehod. Pri težavah z zvokom ostan
 
 
 16. 12. 2026 · Po zaključku zagovorov na uporabnikovo zahtevo dodana odzivna predstavitev, Fullscreen API z rezervnim prikazom, dvojni virtualni palici in zagon na telefonu prek lokalnega Wi-Fi. Pravila, logična arena, sektorji in uravnoteženje ostanejo enaki.
+
+
+16. 12. 2026 · Po uporabnikovem mobilnem preizkusu (igra dosegljiva, vendar šteka) dodatno uveden mobilni način 640 × 360/30 FPS z ločeno simulacijo 60 korakov/s, predizrisanimi statičnimi plastmi, manj delci, preprostejšimi svetlobnimi učinki in kompaktnim HUD-om. Dodana analogna palica in izbirno samodejno merjenje na vidno tarčo; izklopljeno privzeto, ročno merjenje prevlada. Desktop ostane 960 × 540. Meritev FPS na fizičnem telefonu še ni opravljena.
