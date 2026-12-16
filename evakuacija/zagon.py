@@ -12,6 +12,12 @@ args = parser.parse_args()
 os.chdir(Path(__file__).resolve().parent)
 SimpleHTTPRequestHandler.extensions_map.update({".js": "text/javascript", ".svg": "image/svg+xml"})
 class GameHandler(SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        # Nov, unikaten URL za celoten graf relativnih skript in sredstev.
+        if path.startswith("/mobile5/"):
+            path = "/" + path[len("/mobile5/"):]
+        return super().translate_path(path)
+
     def end_headers(self):
         # Ob ponovnem odprtju ne uporabi zastarelih skript in sloga.
         if self.path.split("?", 1)[0].endswith((".js", ".css", ".html", "/")):
@@ -40,7 +46,7 @@ with server:
             pass
         for ip in sorted(ips):
             if not ip.startswith("127.") and ip != "0.0.0.0":
-                print(f"Telefon (isti Wi-Fi): http://{ip}:{server.server_port}/", flush=True)
+                print(f"Telefon (isto omrežje): http://{ip}:{server.server_port}/mobile5/", flush=True)
         print("Če naslov ne deluje, preveri IPv4 z ipconfig in požarni zid za zasebna omrežja. Ne odpiraj vrat usmerjevalnika.", flush=True)
     webbrowser.open(url)
     try:

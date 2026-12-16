@@ -484,7 +484,7 @@ function mobileScreen(v){
   }
 }
 export function draw(){
-  ctx=w.ctx;ctx.imageSmoothingEnabled=false;syncControlUI();
+  ctx=w.ctx;if(!ctx)throw Error("Canvas 2D ni na voljo");ctx.imageSmoothingEnabled=false;syncControlUI();
   if(touchMode()){
     const v=viewportSize(),sx=w.canvas.width/v.width,sy=w.canvas.height/v.height;
     ctx.setTransform(sx,0,0,sy,0,0);

@@ -160,6 +160,7 @@ w.fade = 0;
 bindControls(resetGame, choose);
 
 function loop(timestamp) {
+  try {
   // Ob prvi sličici začnemo brez časovnega preskoka.
   if (lastTime === null) {
     lastTime = timestamp;
@@ -186,7 +187,13 @@ function loop(timestamp) {
     draw();
   }
 
+  window.rriReady?.();
   requestAnimationFrame(loop);
+  } catch (error) {
+    console.error(error);
+    if(window.rriError)window.rriError(error);
+    else throw error;
+  }
 }
 
 // Zaženemo glavno zanko.

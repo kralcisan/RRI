@@ -43,7 +43,7 @@ export function fitSize(width, height) {
 
 function applyResolution(){fitCanvas();}
 function fitCanvas(){
-  const width=arena.clientWidth,height=arena.clientHeight;
+  const width=arena.clientWidth||(enabled?Math.floor(window.innerWidth||w.W):0),height=arena.clientHeight||(enabled?Math.floor(window.innerHeight||w.H):0);
   if(!(width>0&&height>0))return;
   if(enabled){
     viewWidth=width;viewHeight=height;
@@ -258,4 +258,5 @@ export function bindMobile(action, choose, interact, clearInput) {
   window.addEventListener("orientationchange",clearInput);
   setMode(location.search!=="?test-desktop" && (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(hover: none)").matches));
   window.visualViewport?.addEventListener("resize",fitCanvas);
+  requestAnimationFrame(fitCanvas);
 }
