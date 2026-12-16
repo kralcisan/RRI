@@ -33,3 +33,7 @@ Vseh devet vrstic naj vrne PASS. Po potrebi odpri vsak razpakiran paket in prebe
 [Kontrolne vsote](SHA256.txt) · [Revizija](REVIZIJA-ODDAJ.md) · [Projekt](../evakuacija/) · [AI-refleksija projekta](../evakuacija/AI-REFLEKSIJA.md) · [Skladnost](../evakuacija/SKLADNOST.md).
 
 Vse igralne datoteke in testi so v končni administrativni pripravi nespremenjeni. Starejši paketi in podatki v zgodovinskih zapisih niso aktualna oddaja.
+
+## Končna revizija GDD (16. 12. 2026)
+
+LAB03–08 imajo vsak samostojen, izpolnjen GDD z vsemi 14 poglavji predloge P16, dejanskimi tedenskimi mehanikami, omejitvami in datirano razvojno evidenco. V vsakem ZIP-u je `docs/moj-GDD.md`; repozitorijske kopije so v `oddaje/teden_N/docs/moj-GDD.md`, korenski `docs/moj-GDD.md` je LAB08. Projektni `evakuacija/GDD.md` je usklajen z dejansko končno mobilno/namizno izvedbo. LAB01 in LAB02 sta nespremenjena. Datum 28. 10. 2026 je potrjen s commitom LAB03, 15. 12. 2026 je datum skupnega izvoza; posamičnih datumov LAB04–08 ne izmišljamo. Sedem ZIP-ov je obnovljenih, igralne datoteke in testi so ohranjeni.
