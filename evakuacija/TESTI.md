@@ -110,3 +110,5 @@ Preverjeno v izoliranem JS okolju: 87 pravil × 10 semen = 870 PASS; 46 mobilnih
 ## Poročilo uporabnika: prazen zaslon
 
 Po objavi mobilne prenove je uporabnik poročal, da se nič ne prikaže. Natančen vzrok na napravi še ni potrjen. Odstranjene so prekrivajoče se stare mobilne postavitve, dodan je ločen lokalni URL za svež predpomnilnik, rezervna velikost viewporta in vidna diagnostika zagona ter prvega izrisa. Popravek ne spreminja igralnih pravil. Fizični preizkus na uporabnikovi napravi ostaja odprt.
+
+Ponovitev po popravku: preverjeni vsi imenovani uvozi/izvozi JS, 5/5 simulacij zagona in prvih igralnih sličic (390×844, 844×390, 320×568, začetna velikost 0×0, desktop 1366×768), 870/870 regresijskih, 46/46 mobilnih preverjanj in 4/4 kampanje WON. Uporabljen nadomestni DOM in strožji nadomestni Canvas, ne fizični Safari. Natančen vzrok praznega zaslona še ni potrjen.
