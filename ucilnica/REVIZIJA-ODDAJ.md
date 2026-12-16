@@ -71,3 +71,8 @@ Aktualni projektni ZIP: 46 datotek, 50 vnosov, 652830 bajtov, SHA256 `d1a9e6c298
 ## Aktualna celovita mobilna prenova
 
 Projektni ZIP: 46 datotek, 50 vnosov, 672099 bajtov, SHA256 `7aaf29b1eb2bee33973de259192523e5afd3a4fc2fdd35e24c442b8bd8c24777`. 17 posodobljenih vnosov je preverjenih po bajtih in CRC32, 33 ostalih vnosov je ohranjenih bajtno identično. Pred objavo: 870 regresijskih, 46 mobilnih preverjanj, štiri uspešne simulirane kampanje, en časovni preizkus; dodatno osem preverjanj Web Audio modula z nadomestnim AudioContext. Dejanski FPS, odzivnost, zvok in prikaz na fizičnem telefonu še niso izmerjeni. Vseh osem laboratorijskih ZIP-ov je nespremenjenih.
+
+
+## Popravek zagona mobilnega prikaza
+
+46 datotek, 50 vnosov, 668611 bajtov, SHA256 `eaa9bbdec37196d5ca599505aa3614acf6b1873833ff99726c2a32d426fa1e8c`. Osem spremenjenih vnosov preverjenih po bajtih in CRC32, 42 ohranjenih. 5/5 simulacij zagona, 870/870 regresijskih, 46/46 mobilnih preverjanj, 4/4 kampanje WON. Vse v nadomestnem JS okolju; fizični test iPhona še odprt. LAB ZIP-i nespremenjeni.

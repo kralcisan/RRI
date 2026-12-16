@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#08141d">
   <title>Last One Alive · Evakuacija</title>
   <link rel="icon" href="assets/cell.svg">
-  <link rel="stylesheet" href="style.css?mobile=4">
+  <link rel="stylesheet" href="style.css?mobile=5">
 </head>
 <body>
 <main id="app" data-touch="false" data-state="MENU" data-quality="fast">
@@ -52,6 +52,34 @@
     <div class="touch-note">Leva: premik · desna: strel · AUTO: pomoč pri merjenju · UPORABI: predmet <span class="rotate-note">· Obrni telefon vodoravno za večjo areno.</span></div>
   </footer>
 </main>
-<script type="module" src="js/game.js"></script>
+<div id="startup" role="status" style="position:fixed;z-index:100;top:0;right:0;bottom:0;left:0;background:#08141d;color:#e4f0ef;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px;font:16px system-ui">
+  <strong>LAST ONE ALIVE</strong><p id="startup-message">Nalagam igro …</p>
+  <button id="startup-retry" type="button" hidden>Poskusi znova</button>
+  <small>Mobilni popravek · 5</small>
+</div>
+<script>
+(function(){
+  var panel=document.getElementById("startup"),msg=document.getElementById("startup-message"),retry=document.getElementById("startup-retry");
+  var ready=false,failed=false;
+  function showError(reason){
+    var description=String(reason&&reason.message||reason||"neznana napaka");
+    if(description.indexOf("ResizeObserver loop")!==-1)return;
+    failed=true;panel.hidden=false;panel.style.display="flex";
+    msg.textContent="Napaka pri zagonu ali izrisu: "+description;
+    retry.hidden=false;
+  }
+  window.rriReady=function(){
+    if(failed)return;
+    ready=true;panel.hidden=true;panel.style.display="none";
+  };
+  window.rriError=showError;
+  window.addEventListener("error",function(e){if(e.message)showError(e.error||e.message);});
+  retry.addEventListener("click",function(){location.reload();});
+  setTimeout(function(){if(!ready&&!failed)showError("Prva sličica se ni izrisala. Osveži stran.");},12000);
+})();
+</script>
+<script type="module">
+import("./js/game.js").catch(window.rriError);
+</script>
 </body>
 </html>

@@ -106,3 +106,9 @@ Uporabnik je s posnetkom potrdil zagon z začetnega zaslona. Zaradi dveh zgornji
 ## Aktualna celovita mobilna prenova
 
 Preverjeno v izoliranem JS okolju: 87 pravil × 10 semen = 870 PASS; 46 mobilnih preverjanj (kamera štirih razmerij, robovi, indikator cilja, AUTO, analogno gibanje, dva prsta, preklic, prehodi, ponovni začetek), 4 kampanje na semenu 1 z izidom WON in en nadzorovan časovni preizkus (60 intervalov = 1 s simulacije). Zvočni modul je dodatno preizkušen z nadomestnim AudioContext, fetch in HTMLAudio: 8/8 preverjanj (8 dekodiranj, omejitev ponavljanja, ponovni strel, meja 8 glasov, ustavitev, mute, fallback, desktop). To ni fizična meritev FPS ali zakasnitve; pravi iOS/Android, postavitev, zvok in odzivnost ostajajo za osebni preizkus. Starejši opisi 30 FPS so zgodovinski. Spremembe dokumentacije in testnega načina ne spreminjajo osnovnih igralnih pravil.
+
+## Poročilo uporabnika: prazen zaslon
+
+Po objavi mobilne prenove je uporabnik poročal, da se nič ne prikaže. Natančen vzrok na napravi še ni potrjen. Odstranjene so prekrivajoče se stare mobilne postavitve, dodan je ločen lokalni URL za svež predpomnilnik, rezervna velikost viewporta in vidna diagnostika zagona ter prvega izrisa. Popravek ne spreminja igralnih pravil. Fizični preizkus na uporabnikovi napravi ostaja odprt.
+
+Ponovitev po popravku: preverjeni vsi imenovani uvozi/izvozi JS, 5/5 simulacij zagona in prvih igralnih sličic (390×844, 844×390, 320×568, začetna velikost 0×0, desktop 1366×768), 870/870 regresijskih, 46/46 mobilnih preverjanj in 4/4 kampanje WON. Uporabljen nadomestni DOM in strožji nadomestni Canvas, ne fizični Safari. Natančen vzrok praznega zaslona še ni potrjen.

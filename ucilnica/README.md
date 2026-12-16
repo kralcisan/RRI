@@ -31,3 +31,5 @@ Dopolnitev po mobilnem posnetku: kompaktna ležeča postavitev z eno vrstico HUD
 
 
 Aktualni projektni paket (16. 12. 2026): celovita mobilna prenova z odzivno kamero, HUD na platnu, plavajočimi palicami, privzetim AUTO, rAF brez omejitve 30 FPS in Web Audio učinki. Desktop in pet sektorjev ohranjeni. 46 datotek; fizični test telefona še ni potrjen. Laboratorijski ZIP-i ostanejo nespremenjeni.
+
+Popravek mobilnega zagona: enotna CSS postavitev, vidna diagnostika, nov lokalni URL /mobile5/. Dejanski vzrok praznega zaslona še ni potrjen na telefonu. ZIP posodobljen.
