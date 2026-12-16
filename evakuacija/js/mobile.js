@@ -10,7 +10,19 @@ const sticks = [];
 let enabled = false;
 let quality = "fast";
 export const fastMobile = () => enabled && quality === "fast";
-export const mobileFrameInterval = () => fastMobile() ? 1000/30 : 1000/60;
+export const mobileFrameInterval = () => 1000/60;
+let autoPreference=true,viewWidth=960,viewHeight=540;
+export const viewportSize=()=>({width:viewWidth,height:viewHeight});
+export function renderSize(width,height,high=false){
+  const budget=high?1000000:480000;
+  const scale=Math.min(high?1.5:1,Math.sqrt(budget/Math.max(1,width*height)));
+  return {width:Math.max(1,Math.round(width*scale)),height:Math.max(1,Math.round(height*scale))};
+}
+export function cameraView(width,height,px,py){
+  const scale=Math.max(width/w.W,height/w.H)*(height>width?1.12:1);
+  const vw=Math.min(w.W,width/scale),vh=Math.min(w.H,height/scale);
+  return {x:Math.max(0,Math.min(w.W-vw,px-vw/2)),y:Math.max(0,Math.min(w.H-vh,py-vh/2)),width:vw,height:vh,scale};
+}
 let lastUI = "";
 let bound = false;
 
@@ -29,59 +41,65 @@ export function fitSize(width, height) {
   return { width:w.W*scale, height:w.H*scale };
 }
 
-function applyResolution() {
-  const width = fastMobile() ? 640 : w.W;
-  const height = fastMobile() ? 360 : w.H;
-  if (w.canvas.width !== width || w.canvas.height !== height) {
-    w.canvas.width=width; w.canvas.height=height;
+function applyResolution(){fitCanvas();}
+function fitCanvas(){
+  const width=arena.clientWidth,height=arena.clientHeight;
+  if(!(width>0&&height>0))return;
+  if(enabled){
+    viewWidth=width;viewHeight=height;
+    const size=renderSize(width,height,quality==="smooth");
+    if(w.canvas.width!==size.width||w.canvas.height!==size.height){w.canvas.width=size.width;w.canvas.height=size.height;}
+    if(w.canvas.style.width!=="100%")w.canvas.style.width="100%";
+    if(w.canvas.style.height!=="100%")w.canvas.style.height="100%";
+  }else{
+    if(w.canvas.width!==w.W||w.canvas.height!==w.H){w.canvas.width=w.W;w.canvas.height=w.H;}
+    const size=fitSize(width,height);
+    w.canvas.style.width=size.width+"px";w.canvas.style.height=size.height+"px";
   }
   app.dataset.quality=quality;
 }
-function fitCanvas() {
-  const size = fitSize(arena.clientWidth, arena.clientHeight);
-  if (size.width > 0 && size.height > 0) {
-    w.canvas.style.width = size.width + "px";
-    w.canvas.style.height = size.height + "px";
-  }
-}
-
-function bindStick(el, change, stop) {
-  const knob = el.querySelector(".stick-knob");
-  let pointer = null;
-  function move(e) {
-    if (pointer !== e.pointerId) return;
+function bindStick(el,change,stop,allowFloating){
+  const knob=el.querySelector(".stick-knob");
+  let pointer=null,surface=null,ox=0,oy=0,radius=1,floating=false;
+  function move(e){
+    if(pointer!==e.pointerId)return;
     e.preventDefault();
-    const rect = el.getBoundingClientRect();
-    const v = stickVector(e.clientX-rect.left-rect.width/2, e.clientY-rect.top-rect.height/2, Math.min(rect.width,rect.height)*.32);
-    knob.style.transform = "translate("+v.knobX+"px,"+v.knobY+"px)";
+    const v=stickVector(e.clientX-ox,e.clientY-oy,radius);
+    knob.style.transform="translate("+v.knobX+"px,"+v.knobY+"px)";
     change(v);
   }
-  function release(cancel = true) {
-    const id = pointer;
-    pointer = null;
-    knob.style.transform = "";
-    if (id !== null && el.hasPointerCapture?.(id)) {
-      try { el.releasePointerCapture(id); } catch {}
-    }
+  function release(cancel=true){
+    const id=pointer,node=surface;pointer=null;surface=null;
+    knob.style.transform="";
+    if(floating){el.classList?.remove("floating");el.style.left="";el.style.top="";floating=false;}
+    if(id!==null&&node?.hasPointerCapture?.(id)){try{node.releasePointerCapture(id)}catch{}}
     stop(cancel);
   }
-  el.addEventListener("pointerdown", e => {
-    if (!enabled || w.state !== "PLAYING" || pointer !== null || e.button !== 0) return;
+  function down(e,node,isFloating){
+    if(!enabled||w.state!=="PLAYING"||pointer!==null||e.button!==0)return;
+    if(isFloating&&(e.pointerType!=="touch"||!allowFloating(e)))return;
     e.preventDefault();
-    pointer = e.pointerId;
-    try { el.setPointerCapture?.(pointer); } catch {}
+    const rect=el.getBoundingClientRect();
+    radius=Math.max(12,Math.min(rect.width,rect.height)*.32);
+    pointer=e.pointerId;surface=node;floating=isFloating;
+    ox=isFloating?e.clientX:rect.left+rect.width/2;oy=isFloating?e.clientY:rect.top+rect.height/2;
+    if(floating){el.classList?.add("floating");el.style.left=ox+"px";el.style.top=oy+"px";}
+    try{node.setPointerCapture?.(pointer)}catch{}
     move(e);
-  });
-  el.addEventListener("pointermove", move);
-  el.addEventListener("pointerup", e => { if (pointer === e.pointerId) { e.preventDefault(); release(false); } });
-  el.addEventListener("pointercancel", e => { if (pointer === e.pointerId) release(true); });
-  el.addEventListener("lostpointercapture", e => { if (pointer === e.pointerId) release(true); });
+  }
+  for(const node of [el,w.canvas]){
+    node.addEventListener("pointerdown",e=>down(e,node,node===w.canvas));
+    node.addEventListener("pointermove",move);
+    node.addEventListener("pointerup",e=>{if(pointer===e.pointerId){e.preventDefault();release(false)}});
+    node.addEventListener("pointercancel",e=>{if(pointer===e.pointerId)release(true)});
+    node.addEventListener("lostpointercapture",e=>{if(pointer===e.pointerId)release(true)});
+  }
   sticks.push(release);
 }
 
 export function resetTouch() {
   for (const release of sticks) release(true);
-  Object.assign(w.touch,{x:0,y:0,sprint:false,aimX:0,aimY:0,firing:false,shot:false,auto:false});
+  Object.assign(w.touch,{x:0,y:0,sprint:false,aimX:0,aimY:0,firing:false,shot:false,auto:enabled&&autoPreference});
 }
 
 // Cilj je relativno na trenutni položaj, tudi med sočasnim gibanjem.
@@ -131,6 +149,7 @@ function updateFullscreen() {
   const full = !!fullElement();
   app.dataset.standalone=String(standaloneMode() && !full);
   if (app.dataset.standalone==="true") get("fullscreen-status").hidden=true;
+  get("fullscreen").hidden=standaloneMode()&&!full || !(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
   get("fullscreen").setAttribute("aria-pressed",String(full));
   get("fullscreen").textContent = full ? "⛶ Izhod" : "⛶ Fullscreen";
   fitCanvas();
@@ -168,7 +187,8 @@ export function syncControlUI() {
   lastUI = signature;
   app.dataset.state = w.state;
   const action = get("action");
-  action.textContent = ({MENU:"Začni",PLAYING:"Premor",PAUSED:"Nadaljuj",WON:"Nov poskus",GAME_OVER:"Nov poskus",TRANSITION:"Prehod",UPGRADE:"Izberi nadgradnjo"})[w.state] || "Začni";
+  action.setAttribute("aria-label",w.state==="PLAYING"?"Premor":"Začni ali nadaljuj");
+  action.textContent = enabled&&w.state==="PLAYING"?"Ⅱ":({MENU:"Začni",PLAYING:"Premor",PAUSED:"Nadaljuj",WON:"Nov poskus",GAME_OVER:"Nov poskus",TRANSITION:"Prehod",UPGRADE:"Izberi nadgradnjo"})[w.state] || "Začni";
   action.disabled = ["TRANSITION","UPGRADE"].includes(w.state);
   const sprint = get("sprint");
   sprint.setAttribute("aria-pressed",String(w.touch.sprint));
@@ -176,7 +196,7 @@ export function syncControlUI() {
   get("auto-fire").setAttribute("aria-pressed",String(w.touch.auto));
   get("auto-fire").textContent=w.touch.auto ? "AUTO ON" : "AUTO";
   get("auto-fire").disabled=w.state!=="PLAYING";
-  get("quality").textContent=quality==="fast" ? "30 FPS · Hitro" : "60 FPS · Gladko";
+  get("quality").textContent=quality==="fast" ? "Izris: varčen" : "Izris: kakovosten";
   get("quality").setAttribute("aria-pressed",String(quality==="smooth"));
   sprint.disabled = w.state !== "PLAYING";
   get("interact").disabled = w.state !== "PLAYING";
@@ -193,8 +213,9 @@ export function bindMobile(action, choose, interact, clearInput) {
   function setMode(value) {
     clearInput();
     enabled = value;
-    applyResolution();
     app.dataset.touch = String(value);
+    w.touch.auto=enabled&&autoPreference;
+    applyResolution();
     get("touch-mode").setAttribute("aria-pressed",String(value));
     lastUI = "";
     syncControlUI();
@@ -202,7 +223,7 @@ export function bindMobile(action, choose, interact, clearInput) {
   }
   bound = true;
   updateFullscreen();
-  bindStick(get("move-stick"), v=>{ w.touch.x=v.x*v.strength; w.touch.y=v.y*v.strength; },()=>{ w.touch.x=0; w.touch.y=0; });
+  bindStick(get("move-stick"), v=>{ w.touch.x=v.x*v.strength; w.touch.y=v.y*v.strength; },()=>{ w.touch.x=0; w.touch.y=0; },e=>{const r=w.canvas.getBoundingClientRect();return w.touch.auto||e.clientX<r.left+r.width/2;});
   bindStick(get("aim-stick"), v=>{
     w.touch.firing = !!(v.x || v.y);
     if (w.touch.firing) { w.touch.aimX=v.x; w.touch.aimY=v.y; w.touch.shot=true; }
@@ -211,7 +232,7 @@ export function bindMobile(action, choose, interact, clearInput) {
     w.touch.firing=false;
     if (cancel) w.touch.shot=false;
     w.mouse.visible=false;
-  });
+  },e=>{const r=w.canvas.getBoundingClientRect();return !w.touch.auto&&e.clientX>=r.left+r.width/2;});
   get("action").addEventListener("click",()=>{ action(); syncControlUI(); });
   get("touch-mode").addEventListener("click",()=>setMode(!enabled));
   get("sprint").addEventListener("click",()=>{
@@ -219,7 +240,7 @@ export function bindMobile(action, choose, interact, clearInput) {
   });
   get("interact").addEventListener("click",()=>{ interact(); syncControlUI(); });
   get("auto-fire").addEventListener("click",()=>{
-    if(w.state==="PLAYING"){w.touch.auto=!w.touch.auto;if(!w.touch.auto)w.mouse.visible=false;syncControlUI();}
+    if(w.state==="PLAYING"){w.touch.auto=!w.touch.auto;autoPreference=w.touch.auto;if(!w.touch.auto)w.mouse.visible=false;syncControlUI();}
   });
   get("quality").addEventListener("click",()=>{
     if(!enabled)return;
@@ -235,5 +256,6 @@ export function bindMobile(action, choose, interact, clearInput) {
   if (typeof ResizeObserver !== "undefined") new ResizeObserver(fitCanvas).observe(arena);
   // Ob rotaciji prekličemo aktivna prijema, da se nič ne zatakne.
   window.addEventListener("orientationchange",clearInput);
-  setMode(window.matchMedia("(pointer: coarse)").matches);
+  setMode(window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(hover: none)").matches);
+  window.visualViewport?.addEventListener("resize",fitCanvas);
 }

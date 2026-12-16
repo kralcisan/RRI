@@ -9,7 +9,7 @@ import { bindControls, clearInput } from "./input.js";
 import { world as w } from "./world.js";
 import { updatePlayer, resetPlayer, collectPack, hurtPlayer } from "./player.js";
 import { draw } from "./render.js";
-import { syncTouchAim, touchMode, mobileFrameInterval } from "./mobile.js";
+import { syncTouchAim, touchMode } from "./mobile.js";
 import { has, resetPerks, offerPerks, applyPerk } from "./upgrades.js";
 
 let lastTime = null;
@@ -181,12 +181,7 @@ function loop(timestamp) {
       update(1/60);
       if(lastTime===null) { accumulated=0; break; }
     }
-    const interval=mobileFrameInterval();
-    if(timestamp-lastDraw>=interval-1) {
-      draw();
-      // Ne izgubimo vsake druge sličice zaradi malih nihanj časovnega žiga.
-      lastDraw=timestamp-(Math.max(0,timestamp-lastDraw-interval)%interval||0);
-    }
+    draw(); // Vsaka razpoložljiva sličica, brez prisilne meje 30 FPS.
   } else {
     update(Math.min(dt,0.05));
     draw();

@@ -1,7 +1,7 @@
 import { toggleSound, toggleMusic, stopSounds, syncMusic } from "./audio.js";
 import { interact } from "./mission.js";
 import { world } from "./world.js";
-import { bindMobile, resetTouch, toggleFullscreen } from "./mobile.js";
+import { bindMobile, resetTouch, toggleFullscreen, touchMode } from "./mobile.js";
 
 // Ob pritisku zabeležimo, da je tipka pritisnjena.
 window.addEventListener("keydown", (e) => {
@@ -42,7 +42,7 @@ export function bindControls(resetGame, choose) {
   };
   bindMobile(action, choose, interact, clearInput);
   world.canvas.addEventListener("click", e => {
-    if (world.state !== "UPGRADE") return;
+    if (touchMode() || world.state !== "UPGRADE") return;
     mouseOnCanvas(e);
     const {x,y} = world.mouse;
     if (y < 185 || y > 360) return;
@@ -83,6 +83,7 @@ function releaseMissingButton(e) {
 window.addEventListener("mousemove", releaseMissingButton);
 
 function mouseOnCanvas(e) {
+  if(touchMode())return;
   if (e.type === "mousemove") releaseMissingButton(e);
   const rect = world.canvas.getBoundingClientRect();
   world.mouse.x = (e.clientX - rect.left) * world.W / rect.width;
@@ -93,7 +94,7 @@ function mouseOnCanvas(e) {
 world.canvas.addEventListener("mousemove", mouseOnCanvas);
 world.canvas.addEventListener("mouseleave", () => { world.mouse.visible = false; });
 world.canvas.addEventListener("mousedown", (e) => {
-  if (e.button !== 0 || world.state !== "PLAYING") return;
+  if (touchMode() || e.button !== 0 || world.state !== "PLAYING") return;
   mouseOnCanvas(e);
   world.mouse.down = true;
   world.mouse.clicked = true; // Ujamemo tudi kratek klik med slikama.
