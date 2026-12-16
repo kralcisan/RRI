@@ -121,15 +121,23 @@ export function syncTouchAim() {
   return true;
 }
 
+export function standaloneMode() {
+  return (typeof navigator !== "undefined" && navigator.standalone === true) ||
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.matchMedia("(display-mode: fullscreen)").matches;
+}
 function fullElement() { return document.fullscreenElement || document.webkitFullscreenElement; }
 function updateFullscreen() {
   const full = !!fullElement();
+  app.dataset.standalone=String(standaloneMode() && !full);
+  if (app.dataset.standalone==="true") get("fullscreen-status").hidden=true;
   get("fullscreen").setAttribute("aria-pressed",String(full));
   get("fullscreen").textContent = full ? "⛶ Izhod" : "⛶ Fullscreen";
   fitCanvas();
 }
 export async function toggleFullscreen() {
   const status = get("fullscreen-status");
+  if (standaloneMode() && !fullElement()) { status.hidden=true; updateFullscreen(); return; }
   try {
     if (fullElement()) {
       const exit = document.exitFullscreen || document.webkitExitFullscreen;
@@ -145,6 +153,10 @@ export async function toggleFullscreen() {
   } catch {
     status.textContent = "Brskalnik ne dovoli pravega fullscreena. Igra že zapolni vidni prostor; na iPhonu jo lahko dodaš na začetni zaslon.";
     status.hidden = false;
+    if (enabled && w.state==="PLAYING") {
+      // Opozorilo ne sme stalno zmanjševati arene. Prikaže se v premoru.
+      get("fullscreen").textContent="⛶";
+    }
   }
   updateFullscreen();
 }
@@ -189,6 +201,7 @@ export function bindMobile(action, choose, interact, clearInput) {
     fitCanvas();
   }
   bound = true;
+  updateFullscreen();
   bindStick(get("move-stick"), v=>{ w.touch.x=v.x*v.strength; w.touch.y=v.y*v.strength; },()=>{ w.touch.x=0; w.touch.y=0; });
   bindStick(get("aim-stick"), v=>{
     w.touch.firing = !!(v.x || v.y);
@@ -214,6 +227,8 @@ export function bindMobile(action, choose, interact, clearInput) {
   });
   for (let i=0;i<3;i++) get("perk-"+i).addEventListener("click",()=>{ choose(i); syncControlUI(); });
   get("fullscreen").addEventListener("click",toggleFullscreen);
+  const standaloneQuery=window.matchMedia("(display-mode: standalone)");
+  standaloneQuery.addEventListener?.("change",updateFullscreen);
   document.addEventListener("fullscreenchange",updateFullscreen);
   document.addEventListener("webkitfullscreenchange",updateFullscreen);
   window.addEventListener("resize",fitCanvas);
