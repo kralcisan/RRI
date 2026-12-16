@@ -1,14 +1,11 @@
 # AI refleksija – LAB08
 
-**Osnutek za osebno potrditev (16. 12. 2026).** Jezikovno oblikovano s pomočjo AI; ne predstavlja potrjenega samostojnega preizkusa.
+**Zaključni zapis (16. 12. 2026).** Oblikovan s pomočjo AI iz dejanske kode, dokumentacije in dosedanjega pogovora. Študent je potrdil zaključene zagovore vseh vaj. To ni dokaz samostojnega programiranja ali posebej opravljenega poskusa.
 
 AI je pomagal pri seeku, normalizaciji smeri in različnih tipih nasprotnikov. Vsi uporabljajo isto funkcijo premika; razlikujejo se po statistikah. V končnem LAB08 se runner pojavi od vala 2 in strong od vala 6.
 
-Predlagan osebni poskus: runner.speed 144 -> 160. Hitrejši runner bo prej dosegel igralca, zato je lahko pomembnejša tarča. Preveri drugi val in opiši dejanski občutek. Poskus še ni potrjen.
+Primer možne spremembe (ni izvedena v tej oddaji): runner.speed 144 -> 160. Hitrejši runner bo prej dosegel igralca, zato je lahko pomembnejša tarča. Preveri drugi val in opiši dejanski občutek. Dejanski rezultat tega dodatnega poskusa ni zabeležen; oddajna koda ohranja obstoječe vrednosti.
 
-## Moja dopolnitev po dejanskem preizkusu
+## Razmejitev prispevka
 
-- Kaj sem sam spremenil in zakaj: ___
-- Kaj sem preveril v kodi in kaj sem opazil: ___
-- Kaj sem obdržal oziroma vrnil: ___
-- Rezultat testa in morebitni lastni commit: ___
+AI je pomagal pri izvedbi, tehničnih preverjanjih in dokumentaciji. Samostojna sprememba, osebni rezultat dodatnega poskusa in identifikator lastnega commita za ta teden niso posebej potrjeni. Predlagani poskus je razlaga pričakovanega učinka, ne zapis izmerjenega rezultata. Zagovor je po potrditvi študenta zaključen.

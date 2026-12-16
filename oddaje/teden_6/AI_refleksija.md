@@ -1,14 +1,11 @@
 # AI refleksija – LAB06
 
-**Osnutek za osebno potrditev (16. 12. 2026).** Jezikovno oblikovano s pomočjo AI; ne predstavlja potrjenega samostojnega preizkusa.
+**Zaključni zapis (16. 12. 2026).** Oblikovan s pomočjo AI iz dejanske kode, dokumentacije in dosedanjega pogovora. Študent je potrdil zaključene zagovore vseh vaj. To ni dokaz samostojnega programiranja ali posebej opravljenega poskusa.
 
 AI je pomagal pri HP, hurtTimer, GAME_OVER in ponovnem začetku. Zaščita po zadetku prepreči škodo vsako sličico, min/max omejita zdravje.
 
-Predlagan osebni poskus: HURT_COOLDOWN 1 -> 0,7 s. Pričakujem pogostejšo škodo ob stiku in težje preživetje. Preveri tudi premor in R. Poskus še ni potrjen.
+Primer možne spremembe (ni izvedena v tej oddaji): čas zaščite po zadetku 1 -> 0,7 s. Pričakujem pogostejšo škodo ob stiku in težje preživetje. Preveri tudi premor in R. Dejanski rezultat tega dodatnega poskusa ni zabeležen; oddajna koda ohranja obstoječe vrednosti.
 
-## Moja dopolnitev po dejanskem preizkusu
+## Razmejitev prispevka
 
-- Kaj sem sam spremenil in zakaj: ___
-- Kaj sem preveril v kodi in kaj sem opazil: ___
-- Kaj sem obdržal oziroma vrnil: ___
-- Rezultat testa in morebitni lastni commit: ___
+AI je pomagal pri izvedbi, tehničnih preverjanjih in dokumentaciji. Samostojna sprememba, osebni rezultat dodatnega poskusa in identifikator lastnega commita za ta teden niso posebej potrjeni. Predlagani poskus je razlaga pričakovanega učinka, ne zapis izmerjenega rezultata. Zagovor je po potrditvi študenta zaključen.

@@ -10,7 +10,7 @@ Pobegni iz okuženega industrijskega kompleksa skozi pet sektorjev: prenašaj ba
 
 ## 3. Svet
 
-Pet povezanih industrijskih prostorov ima lastne ovire, barve in glasbo. Zelene oznake kažejo izhod, rumen obroč v temi označi naslednji rele, rdeč krog napoveduje napad. Ton je napet industrijski akcijski pobeg. Preverljivo izhodišče je učna Top-down Zombie Survival in Last One Alive LAB08; Dungeon Escape iz gradiv je primer sorodnega napredovanja skozi prostore, ne potrjen osebni navdih. Drugih referenčnih iger študent še ni navedel. Canvas 2D omogoča neposreden nadzor nad preglednimi pravokotnimi trki, pogledom od zgoraj in časovno zanko.
+Pet povezanih industrijskih prostorov ima lastne ovire, barve in glasbo. Zelene oznake kažejo izhod, rumen obroč v temi označi naslednji rele, rdeč krog napoveduje napad. Ton je napet industrijski akcijski pobeg. Preverljivo izhodišče je učna Top-down Zombie Survival in Last One Alive LAB08; Dungeon Escape iz gradiv je primer sorodnega napredovanja skozi prostore, ne potrjen osebni navdih. Za mobilno prenovo je študent posredoval referenčni igri Bat Invasion in Survival: The Final Wave; povezavi in vloga sta v razvojnem dnevniku. Canvas 2D omogoča neposreden nadzor nad preglednimi pravokotnimi trki, pogledom od zgoraj in časovno zanko.
 
 ## 4. Jedrne mehanike
 
@@ -60,7 +60,7 @@ MENU → Enter → PLAYING. Premor s P ali ob izgubi fokusa ustavi simulacijo in
 
 ## 9. Vmesnik
 
-HUD kaže sektor, zdravje, cilj, čas, val, točke in rekord. Na strehi sta ločeno prikazana čas do prihoda in preostali čas do poraza. Ob šefu vidiš njegovo palico. Merilnik priklopa ostane viden tudi nad temnim prelivom elektrarne. Pod platnom so sprotni namigi. M upravlja vse zvoke, B glasbo. Visokokontrastni svetli napisi na temni podlagi, ikone in številke dopolnjujejo barve; navodila in številke so podane tudi besedilno v HTML. Tipke 1–3 omogočajo izbiro nadgradnje brez klika. Nastavitev zmanjšanega gibanja omeji delce in premik plavajočih napisov, ne vseh animacij. Dodana sta celozaslonski način in upravljanje na dotik z dvema palicama, sprint preklopom ter gumbi za interakcijo in stanja. Popolna dostopnost brez vida ni zagotovljena; mobilni preizkus na fizični napravi ostaja odprt.
+HUD kaže sektor, zdravje, cilj, čas, val, točke in rekord. Na strehi sta ločeno prikazana čas do prihoda in preostali čas do poraza. Ob šefu vidiš njegovo palico. Merilnik priklopa ostane viden tudi nad temnim prelivom elektrarne. Na računalniku so sprotni namigi pod platnom in v areni; na telefonu HUD in napotki ležijo na platnu. M upravlja vse zvoke, B glasbo. Visokokontrastni svetli napisi na temni podlagi, ikone in številke dopolnjujejo barve; navodila in številke so podane tudi besedilno v HTML. Tipke 1–3 omogočajo izbiro nadgradnje brez klika. Nastavitev zmanjšanega gibanja omeji delce in premik plavajočih napisov, ne vseh animacij. Dodana sta celozaslonski način in upravljanje na dotik z dvema palicama, sprint preklopom ter gumbi za interakcijo in stanja. Popolna dostopnost brez vida ni zagotovljena; uporabnik je potrdil sprejemljiv mobilni prikaz, celovite meritve na fizični napravi pa niso zabeležene.
 
 ## 10. Grafika in zvok
 
@@ -81,7 +81,7 @@ HTML5 Canvas 960 × 540, CSS, vanilla JavaScript, ES Modules in requestAnimation
 
 ## 12. Razlika od LAB08
 
-Preživetje samo po sebi ne odpre vrat. Potrebni so izpolnjeni cilji in odločitev o sposobnosti za naslednji sektor. Na koncu je treba združiti preživetje, poraz šefa in prihod na izhod. Obseg je izvedljiv, ker nadgrajuje obstoječi 2D loop, trke, vhod in entitete brez omrežja ali novega pogona. Merilo končano: igriv krog, pet sektorjev s ponovnim začetkom, navodila za zagon, sledljivi asseti, usklajen GDD, testi in pripravljen 5–8-minutni demo. Osebni zagovor, licenca in refleksija niso potrjeni.
+Preživetje samo po sebi ne odpre vrat. Potrebni so izpolnjeni cilji in odločitev o sposobnosti za naslednji sektor. Na koncu je treba združiti preživetje, poraz šefa in prihod na izhod. Obseg je izvedljiv, ker nadgrajuje obstoječi 2D loop, trke, vhod in entitete brez omrežja ali novega pogona. Merilo končano: igriv krog, pet sektorjev s ponovnim začetkom, navodila za zagon, sledljivi asseti, usklajen GDD, testi in pripravljen 5–8-minutni demo. Zagovor je po potrditvi študenta zaključen. AI-refleksija je usklajena z dokumentiranim prispevkom; samostojni posegi in licenca niso posebej potrjeni.
 
 ## 13. Tveganja in plan B
 
@@ -91,7 +91,7 @@ Sledenje lahko obstane ob zidu. Odmakni se v prehod. Pri težavah z zvokom ostan
 
 ## 14. Dnevnik
 
-15. 12. 2026 · Prenašanje in časovni priklop na osnovi LAB08, nato animacije pošasti, glasba in učinki. Razširitev iste igre na pet sektorjev, sedem nadgradenj in evakuacijo. Pri preizkusu so bile odstranjene podvojene okrepitve na ploščadi. Pri izvedbi in testih je pomagal AI. Osebne spremembe dopiši v [refleksijo](AI-REFLEKSIJA.md).
+15. 12. 2026 · Prenašanje in časovni priklop na osnovi LAB08, nato animacije pošasti, glasba in učinki. Razširitev iste igre na pet sektorjev, sedem nadgradenj in evakuacijo. Pri preizkusu so bile odstranjene podvojene okrepitve na ploščadi. Pri izvedbi in testih je pomagal AI. Dokumentirani prispevki so v [refleksiji](AI-REFLEKSIJA.md).
 
 16. 12. 2026 · Tehnična stabilizacija s pomočjo AI: zvezno preverjanje trkov projektilov, vrstni red zadetkov, izgubljen spust miške, natančni časovni pragovi, veljavnost rekorda ter varnejša izbira nadgradenj. Brez novih mehanik ali spremembe časovnih omejitev, HP in hitrosti. Rezultati regresij so v TESTI.md.
 
@@ -107,3 +107,5 @@ Sledenje lahko obstane ob zidu. Odmakni se v prehod. Pri težavah z zvokom ostan
 
 
 16. 12. 2026 · Aktualna mobilna prenova nadomešča predhodni 30 FPS prikaz. Kamera zapolni viewport in sledi igralcu, HUD je izrisan v zaslonskih koordinatah, indikator kaže cilj zunaj kadra. Plavajoča palica, AUTO privzeto (možnost izklopa), ročno merjenje in kontekstna interakcija. Izris z rAF, 60 simulacijskih korakov/s, predizrisane poze pošasti, Web Audio za učinke z rezervnim HTMLAudio, glasba ostaja ločen predvajalnik. Pet sektorjev, trki, pravila, sredstva in desktop ostanejo. Fizični mobilni test odprt.
+
+16. 12. 2026 · Po popravku zagona je uporabnik sprejel mobilni prikaz. Na njegovo zahtevo dodani enaki napotki v namizni areni brez mobilnih sprememb. Vsi zagovori zaključeni po potrditvi študenta. Dosedanji zapisi so razvojna zgodovina; aktualni način opiše README. Administrativna revizija ne spreminja igralne kode.

@@ -1,14 +1,11 @@
 # AI refleksija – LAB07
 
-**Osnutek za osebno potrditev (16. 12. 2026).** Jezikovno oblikovano s pomočjo AI; ne predstavlja potrjenega samostojnega preizkusa.
+**Zaključni zapis (16. 12. 2026).** Oblikovan s pomočjo AI iz dejanske kode, dokumentacije in dosedanjega pogovora. Študent je potrdil zaključene zagovore vseh vaj. To ni dokaz samostojnega programiranja ali posebej opravljenega poskusa.
 
 AI je pomagal pri modelu valov, točkah in HUD-u. Nov val nastane po izpraznitvi seznama sovražnikov, točke dobim šele ob porazu nasprotnika.
 
-Predlagan osebni poskus: WAVE_GROWTH 2 -> 1. Šesti val bi imel 10 namesto 15 nasprotnikov. Preveri drugi val in občutek težavnosti. Poskus še ni potrjen.
+Primer možne spremembe (ni izvedena v tej oddaji): v izrazu za število nasprotnikov 5 + 2 × (n − 1) spremeni prirastek 2 v 1. Šesti val bi imel 10 namesto 15 nasprotnikov. Preveri drugi val in občutek težavnosti. Dejanski rezultat tega dodatnega poskusa ni zabeležen; oddajna koda ohranja obstoječe vrednosti.
 
-## Moja dopolnitev po dejanskem preizkusu
+## Razmejitev prispevka
 
-- Kaj sem sam spremenil in zakaj: ___
-- Kaj sem preveril v kodi in kaj sem opazil: ___
-- Kaj sem obdržal oziroma vrnil: ___
-- Rezultat testa in morebitni lastni commit: ___
+AI je pomagal pri izvedbi, tehničnih preverjanjih in dokumentaciji. Samostojna sprememba, osebni rezultat dodatnega poskusa in identifikator lastnega commita za ta teden niso posebej potrjeni. Predlagani poskus je razlaga pričakovanega učinka, ne zapis izmerjenega rezultata. Zagovor je po potrditvi študenta zaključen.

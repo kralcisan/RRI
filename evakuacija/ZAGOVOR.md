@@ -1,5 +1,7 @@
 # Predstavitev v šestih minutah
 
+**Status (16. 12. 2026): zagovor zaključen po potrditvi študenta.** Spodaj je ohranjeno učno gradivo, ne zapis dejanskega poteka ali ocene.
+
 | Čas | Kaj pokažeš | Ključna misel |
 |---|---|---|
 | 0:00–0:40 | Naslov in cilj | V skladišču priklopi tri baterije; nato prečkaj še štiri sektorje in pobegni s helikopterjem. Tovor omeji sprint. |
@@ -51,3 +53,5 @@ Za spremembo v živo spremeni trajanje zagona generatorja v sectors v config.js,
 ## Naknadna prilagoditev po zaključenem zagovoru
 
 Po uporabnikovi potrditvi, da so zagovori zaključeni, sta dodana fullscreen in dotik. mobile.js izračuna prikaz 16:9 brez spremembe logičnih koordinat, loči prijema virtualnih palic in počisti vhod ob premoru. Prava mobilna združljivost se potrdi z osebnim testom.
+
+Aktualno: mobilni prikaz uporablja odzivno kamero, zaslonski HUD in Web Audio učinke; uporabnik je po popravku potrdil sprejemljiv prikaz. Namizni napotki so dodani naknadno brez mobilnih sprememb.

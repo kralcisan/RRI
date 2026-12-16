@@ -1,5 +1,7 @@
 # Last One Alive · priprava na štiri zagovore
 
+**Status (16. 12. 2026): vsi zagovori zaključeni po potrditvi študenta.** Spodaj je ohranjeno učno gradivo, ne zapis dejanskega poteka ali ocene.
+
 Najprej odgovori brez lista. Nato odpri povezavo in pokaži del kode. Številke vrstic veljajo za paket LAB08.
 
 ## 1 · LAB01 in LAB02 — GDD, gibanje in Git

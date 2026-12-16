@@ -1,3 +1,15 @@
+# Aktualni status predaje – končna administrativna priprava
+
+16. 12. 2026 · Oddajni commit c0d458e15f270eb1662411f740f3c23ec7bd3d1a.
+
+**Vsi zagovori laboratorijskih vaj in projekta so zaključeni po potrditvi študenta.** Oddaja v Arnes še ni potrjena. Aktualni paketi so vseh devet ZIP-ov v ucilnica/; odgovori in AI-refleksije so usklajeni in vključeni v vsak LAB paket. Prvotni refleksiji LAB01/LAB02 ostaneta. Projekt vključuje dnevnik NAPAKE-IN-PRISPEVEK.md in razmejitev AI pomoči ter dokumentiranih uporabnikovih predlogov in mobilnega preizkusa. Uporabnik je sprejel trenutni mobilni prikaz; igralna koda, testi, zaganjalnik in sredstva so nespremenjeni glede na 3ee7727. Noben samostojni poseg ali osebni rezultat ni izmišljen.
+
+Preverjanje: 9/9 SHA256, 204/204 CRC32 vnosov, 200 datotek, varne poti in dokumentacija v arhivih. Projektni ZIP: 47 datotek, 672002 bajtov, SHA256 f6acf58f8f8fb135f91dacb54472dfac30a51c9b451ee01f2393dbf147e36a7e. Manifest je ucilnica/SHA256.txt; poročilo je ucilnica/REVIZIJA-ODDAJ.md. Končna priprava ne podeli licence ali potrdi neodvisnega preizkusa sošolca in ne pomeni že izvedene oddaje. Ne nadaljuj starih simulacij zagovorov in ne spreminjaj igralne kode.
+
+Naslednji korak: prenesi aktualno oddajno vejo z git pull --ff-only, preveri SHA256 in dejanska navodila/rok učilnice, naloži devet ZIP-ov ter shrani potrdilo oddaje. Starejši zapisi pod črto so zgodovina in ne veljajo kot aktualen seznam obveznosti.
+
+---
+
 # CHECKPOINT – RRI
 
 Datum 16. 12. 2026. Zadnji preverjeni izhodiščni commit 0545d6c17abb1ccb7ee2bf2916c12275003e809f.

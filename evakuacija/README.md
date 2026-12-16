@@ -49,7 +49,7 @@ Med štirimi prehodi izbereš po eno izmed treh ponujenih nadgradenj. Vitalnost:
 
 ## Koda in avtorstvo
 
-Izhodišče so [Nikova igra](https://github.com/kralcisan/RRI/commit/df5de4186c0ae97c93b8179e41f0a83c72b99e81), [gradiva predmeta](https://github.com/rpritr/RRI) in LAB08. Iz laboratorijske osnove ostajajo gibanje, trki, projektili in sledenje. Novost projekta so prenos baterij z omejitvijo sprinta, spreminjanje nalog in okolja, izbira sposobnosti in pogoj za evakuacijo. AI je pomagal pri zasnovi, izvedbi, sredstvih, preizkusih in dokumentaciji. Osebne spremembe zapiši v [refleksijo](AI-REFLEKSIJA.md).
+Izhodišče so [Nikova igra](https://github.com/kralcisan/RRI/commit/df5de4186c0ae97c93b8179e41f0a83c72b99e81), [gradiva predmeta](https://github.com/rpritr/RRI) in LAB08. Iz laboratorijske osnove ostajajo gibanje, trki, projektili in sledenje. Novost projekta so prenos baterij z omejitvijo sprinta, spreminjanje nalog in okolja, izbira sposobnosti in pogoj za evakuacijo. AI je pomagal pri zasnovi, izvedbi, sredstvih, preizkusih in dokumentaciji. Dokumentirani prispevki, napake in razmejitev AI pomoči so v [refleksiji](AI-REFLEKSIJA.md) in [razvojnem dnevniku](NAPAKE-IN-PRISPEVEK.md).
 
 - config.js in world.js določata podatke in trenutno stanje.
 - game.js vodi zanko, prehode, poraz, zmago in rekord.
@@ -58,19 +58,21 @@ Izhodišče so [Nikova igra](https://github.com/kralcisan/RRI/commit/df5de4186c0
 - mobile.js skrbi za merilo prikaza, fullscreen, virtualni palici in gumbe na dotik.
 - render.js, monsters.js, effects.js in audio.js skrbijo za grafiko, animacije in zvok.
 
-Grafika in sintetizirani zvoki so pripravljeni posebej za igro. Nova sredstva vključujejo SVG baterije, osem učinkov WAV, pet skladb OGG in grafiko Canvas, izdelane s pomočjo AI. CC0 1.0 je predlog, ne že potrjena licenca; potrditev je odprta. Izvor in status dovoljenj sta v [VIRI.md](assets/VIRI.md). Zombiji ne iščejo poti okoli zidov in se lahko prekrivajo. Igra podpira tipkovnico, miško in upravljanje na dotik; mobilni prikaz in zvok je treba še potrditi na dejanskih napravah. Shranjuje se le rekord, ne napredek kampanje. Na računalniku je dt omejen na 0,05 s. Na telefonu je logika ločena od izrisa, z omejenim dohitevanjem največ šestih korakov, zato se pri daljših zastojih lahko čas še vedno upočasni. Osebni preizkus na Windows in poslušanje na predstavitvenem računalniku še nista potrjena.
+Grafika in sintetizirani zvoki so pripravljeni posebej za igro. Nova sredstva vključujejo SVG baterije, osem učinkov WAV, pet skladb OGG in grafiko Canvas, izdelane s pomočjo AI. CC0 1.0 je predlog, ne že potrjena licenca; potrditev je odprta. Izvor in status dovoljenj sta v [VIRI.md](assets/VIRI.md). Zombiji ne iščejo poti okoli zidov in se lahko prekrivajo. Igra podpira tipkovnico, miško in upravljanje na dotik; uporabnik je potrdil sprejemljiv mobilni prikaz na svojem telefonu; objektivne meritve in širša združljivost niso potrjene. Shranjuje se le rekord, ne napredek kampanje. Na računalniku je dt omejen na 0,05 s. Na telefonu je logika ločena od izrisa, z omejenim dohitevanjem največ šestih korakov, zato se pri daljših zastojih lahko čas še vedno upočasni. Ločeni rezultati osebnega preizkusa na Windows in poslušanja na predstavitvenem računalniku niso zabeleženi.
 
 [GDD](GDD.md) · [Testi](TESTI.md) · [Zagovor](ZAGOVOR.md) · [AI-refleksija](AI-REFLEKSIJA.md) · [Poročilo o skladnosti](SKLADNOST.md)
 
-Pred oddajo osebno izvedi cikel generate → run → understand → change → test → explain za večje AI predloge, dopolni refleksijo in preizkus na Windows ter preveri dovoljenja za sredstva. Potrdi tudi dejanska navodila učilnice in izvedi predstavitev; pripravljena dokumentacija ne nadomešča lastnega dela in zagovora.
+Zagovori so po potrditvi študenta zaključeni. Refleksija loči dokumentirane predloge, preizkuse in AI posege; dodatni osebni programski posegi niso posebej potrjeni. Pred oddajo preveri dovoljenja za sredstva in dejanska navodila učilnice. Oddaja še ni potrjena.
 
 
 ## Aktualna mobilna prenova
 
 Platno zapolni vidni prostor v varnih robovih, kamera sledi igralcu z ohranjenimi proporci in HUD je na platnu. AUTO je privzet in ohrani izbiro med sektorji ter po premoru; ročni strel ima prednost, zidovi še vedno ustavijo projektil. Izbirni nastavitvi izrisa: varčen (do približno 480.000 pikslov) in kakovosten (do približno milijon). Izris poteka z requestAnimationFrame brez omejitve na 30 FPS; logika ostaja 60 korakov/s z omejenim dohitevanjem. Pošasti imajo predizrisane poze, statična arena ostane predpomnjena. Web Audio dekodira osem kratkih učinkov enkrat; največ osem sočasnih glasov in minimalni razmik za ponovitve. Če Web Audio ni na voljo, se uporabi HTMLAudio. Glasba ostaja en HTMLAudio predvajalnik z izvirnimi skladbami, desktop ohranja obstoječi zvočni način.
 
-[Test mobilne logike](tests/mobile.html). Prejšnje meritve so zgodovinske. Nova serija: 870 regresijskih, 46 mobilnih, štiri uspešne kampanje, en časovni preizkus in osem preverjanj zvočnega modula v simuliranem okolju. Fizični iPhone in dejanski FPS/zvočna zakasnitev še niso preverjeni. Za zagon na telefonu uporabi python zagon.py --lan in odpri lokalni naslov. Po posodobitvi zapri in ponovno odpri stran oziroma spletno aplikacijo.
+[Test mobilne logike](tests/mobile.html). Prejšnje meritve so zgodovinske. Nova serija: 870 regresijskih, 46 mobilnih, štiri uspešne kampanje, en časovni preizkus in osem preverjanj zvočnega modula v simuliranem okolju. Uporabnik je naknadno potrdil, da mu je popravljeni mobilni prikaz všeč; izmerjena FPS in zvočna zakasnitev nista potrjena. Za zagon na telefonu uporabi python zagon.py --lan in odpri lokalni naslov. Po posodobitvi zapri in ponovno odpri stran oziroma spletno aplikacijo.
 
 ## Popravek zagona mobilnega prikaza
 
 Če se po nadgradnji prikaže prazen zaslon, ponovno zaženi `python zagon.py --lan` in odpri novi naslov iz izpisa, ki se konča z `/mobile5/`. Tako tudi vsi relativni JS moduli dobijo svež URL in se izognemo mešanju predhodne različice iz predpomnilnika. Enotna mobilna CSS postavitev uporablja eksplicitne robove in polno velikost platna. Zagonski zaslon se skrije šele po prvem uspešnem izrisu; v primeru napake izpiše sporočilo. Na šolskem strežniku še vedno deluje običajni index.html; `/mobile5/` je lokalni alias zaganjalnika.
+
+Na računalniku so med igranjem isti kratki sprotni napotki tudi v prosojnem pasu znotraj arene. Mobilna veja izrisa pri tej spremembi ni bila spremenjena.

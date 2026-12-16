@@ -22,16 +22,13 @@ Aktivna je prvotna skripta game.js. Zgodnje zamisli o sprintu je nadomestil GDD 
 
 Kaj je feedback? Krajša palica sporoči izgubo HP, odštevanje je pravilo.
 
-## AI in osebna dopolnitev
+## AI in osebni prispevek
 
-AI je pregledal izvirnik, napisal test in ta povzetek. Osebni del dopolni po svojem preizkusu. Obstoječe refleksije ostajajo ohranjene.
+Ločeno: [odgovori](odgovori.md) in [AI-refleksija](AI_refleksija.md). Ohranjena je prvotna dokumentacija osebnih prilagoditev iz tega tedna.
 
-Preberi svoje tri stare izbire in pojasni razliko med ×4 in današnjim ×3.
-
-**Dopolnim sam** — sprememba in razlog ___ / kaj sem opazil ___ / kako to razložim ___.
-
+Študent je potrdil, da je zagovor zaključen. Predhodni tehnični testi niso dokaz osebnega preizkusa.
 
 ## Končna revizija 16. 12. 2026
 
-Premik WASD, zelena barva (zavestna mini sprememba), 320 px/s, normalizacija in robovi; brez sovražnikov. Starejši PASS zapisi so zgodovinski. AI-podprta revizija ne nadomešča osebne spremembe, razlage ali novega preizkusa v pravem brskalniku. Osebni izid: ___; lastni commit: ___.
+Premik WASD, zelena barva (zavestna mini sprememba), 320 px/s, normalizacija in robovi; brez sovražnikov. Starejši PASS zapisi so zgodovinski. AI-podprta revizija ne nadomešča osebne spremembe, razlage ali novega preizkusa v pravem brskalniku. Osebne navedbe so v prvotnih odgovorih in refleksiji.
 Tehnični preizkus končne vsebine paketa: 3 × 1 kumulativnih skupin PASS in DONE v izoliranem JS okolju z nadomestnimi dogodki/Canvas (semena 1–3). To ni nov preizkus v pravem brskalniku.

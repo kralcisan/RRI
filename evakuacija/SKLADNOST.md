@@ -1,7 +1,7 @@
 # Last One Alive · Evakuacija — končni pregled skladnosti
 
 Datum: 16. 12. 2026. Predmet RRI/P16. Veja: oddaje-rri-2026.
-Pregledana igralna koda: [618f134](https://github.com/kralcisan/RRI/commit/618f134df0b1f9e254991b508d7f9d5eef3a6224). Ta pregled dopolni dokumentacijo, ne spreminja igralne kode.
+Pregledana igralna koda: [618f134](https://github.com/kralcisan/RRI/commit/618f134df0b1f9e254991b508d7f9d5eef3a6224). To je zgodovinski pregled prvotne kode; aktualni status po mobilni prenovi, sprejemu prikaza in zaključku zagovorov je na koncu. Administrativna revizija ne spreminja igralne kode.
 
 ## 1. Izvirna merila
 
@@ -61,16 +61,13 @@ Igrivost in tehnika imata konkretne dokaze v kodi in simulacijah. Zasnova in dok
 - To niso novi testi v Chromiumu, meritve FPS, dokaz delujočih zvočnikov ali rezultati človeškega igranja. Lokalni GitHub prenos ni uspel zaradi DNS, zato realni brskalniški preizkus ostaja odprt. Starejši Qt rezultati veljajo za starejšo kodo.
 - Igralna koda v tem koraku ni spremenjena; ni nove različice, veje ali dodatnih mehanik.
 
-## 6. Pred oddajo — dejanja študenta
+## 6. Aktualno stanje za oddajo (16. 12. 2026)
 
-1. Preveri izvorno učno kodo in izbrano dovoljenje za nova sredstva; potrdi obseg pravic v VIRI.md. CC0 trenutno ni podeljen. Izvorni predmetni repo nima najdene datoteke LICENSE, čeprav README predvideva študentsko kopiranje za predmet.
-2. Razpakiraj zadnji ZIP; na Windows zaženi igro in oba testa, preveri konzolo, zvok, vidnost, nadzor in dejanski čas. Naj sošolec brez dodatne razlage odigra 1–2 minuti; zapiši njegov dejanski odziv. Ne izmišljaj izidov.
-3. Za večje AI sklope sam preberi, spremeni vedenje, testiraj in razloži. Zapiši lastne spremembe in commit v AI-REFLEKSIJA.md. Osveži GDD, teste in ZIP, če spremembe obdržiš.
-4. Izvedi 6-minutni demo, razloži update/dt, vhod, AABB/sweepAabb in življenjski cikel entitete brez lista.
-5. Preveri navodila in rok v učilnici, oddaj dogovorjeni paket ali povezavo in shrani potrdilo.
+- Študent je potrdil zaključene zagovore vseh laboratorijskih vaj in projekta. Prvotni status točke 20 je zgodovinski; natančen potek, trajanje in uradna ocena niso zabeleženi.
+- Tehnična koda ostaja na stanju pred administrativno revizijo (3ee7727). Dodana sta mobilni način in namizni napotki. Uporabnik je dejansko preizkusil mobilno različico, prijavil napake in naknadno potrdil, da mu je prikaz všeč.
+- Točka 19: refleksija je usklajena z dokumentiranimi predlogi in praktičnimi odzivi. Samostojni posegi v posamezne večje AI sklope in osebni commiti niso posebej potrjeni.
+- Točka 15: neodvisni 1–2-minutni preizkus sošolca ni potrjen; študentov mobilni preizkus ga ne nadomešča.
+- Točka 11: vir sredstev je dokumentiran; dovoljenja oziroma predlagana CC0 licenca niso potrjeni.
+- Točka 21: oddajni paketi so pripravljeni; dejanska oddaja, rok in potrdilo Arnes niso preverjeni.
 
-Tehnična priprava je zaključena v pregledanem obsegu. Osebno delo, dovoljenja in dejanska oddaja niso zaključeni s tem poročilom.
-
-## Dopolnitev 16. 12. 2026
-
-Uporabnik je potrdil, da so zagovori vaj in projekta zaključeni. Oddaja v Arnes še ni potrjena. Na njegovo zahtevo sta naknadno dodana fullscreen in dotik; merila prvotne revizije so zgodovinski posnetek. Fizični preizkus mobilnega brskalnika in zvoka ostaja odprt.
+Prvotna matrika 16/4/1 ni nova ocena aktualnega projekta. Podatki o testih so v TESTI.md, razvojni prispevek v AI-REFLEKSIJA.md in NAPAKE-IN-PRISPEVEK.md. Pred nalaganjem preveri dejanska navodila učilnice in pravice do sredstev. Ne pripisujemo nepotrjenih izidov ali samostojnega dela.

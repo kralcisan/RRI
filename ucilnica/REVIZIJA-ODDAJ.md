@@ -81,3 +81,30 @@ Projektni ZIP: 46 datotek, 50 vnosov, 672099 bajtov, SHA256 `7aaf29b1eb2bee33973
 ## Sprotni napotki samo na računalniku
 
 Uporabnik je potrdil, da je z mobilnim prikazom zadovoljen. Dodan je zgolj namizni izris obstoječih kratkih napotkov na dnu arene. 19/19 ciljnih simuliranih preverjanj. Mobilna veja izrisa in vse druge igralne datoteke ostanejo nespremenjene. ZIP: 46 datotek, 50 vnosov, 669427 bajtov, SHA256 `a38cc26856ad024efa7b6f448c96ee994a94c77d8cf1e4e13eb76825db846e3d`; dva posodobljena vnosa preverjena po bajtih in CRC32, 48 nespremenjenih. LAB ZIP-i nespremenjeni.
+
+
+## Končna administrativna priprava – 16. 12. 2026
+
+Vsi zagovori laboratorijskih vaj in projekta so zaključeni po potrditvi študenta. Dejanska oddaja v Arnes ni potrjena. Igralna koda, testi, zaganjalnik in sredstva ostanejo na stanju pred administrativno revizijo (3ee7727); v tem koraku se spreminja zgolj dokumentacija in njeno pakiranje.
+
+LAB01: dopolnjen odgovor za pripravo na teden 2; prvotna refleksija ostane. LAB02: prvotna odgovora in refleksija ostaneta. LAB03–08: ločeni odgovori in AI-refleksije iz predaje vključeni v repo in pakete, odprti predlagani poskusi ločeni od dejansko dokumentiranega dela. Vseh osem paketov ima povezave na zapise, odgovore in refleksije. LAB08 vsebuje usklajen zgodovinski načrt prehoda na projekt in status zagovorov. Projekt: usklajeni README, GDD, AI-refleksija, skladnost, testi, status zagovora in dodan NAPAKE-IN-PRISPEVEK.md. Uporabnikova potrditev mobilnega prikaza ni meritev FPS. Samostojnih programskih posegov ne pripisujemo brez potrditve; licenca, neodvisni preizkus sošolca in potrdilo Arnes ostajajo nepotrjeni.
+
+| Paket | Datoteke | Bajti | SHA256 |
+|---|---:|---:|---|
+| RRI-LAB01.zip | 13 | 22961 | `c915ed6b37cecd4d4b5651f2c39072d64f87cee82584161fe8acd84b3f6b6bc7` |
+| RRI-LAB02.zip | 17 | 19616 | `9677a06c377cdf277885756f0e3bbd197279753a01c28d78ee8dd9bde27ad75f` |
+| RRI-LAB03.zip | 17 | 22235 | `3adf93dd240a1854c6b829a23e3f7af40fe727b23745b44eff648014612f1c3c` |
+| RRI-LAB04.zip | 19 | 24941 | `8d7ab2e194faff256358d490fa63c94c85728764ccb81c57ba4c55746373a0f5` |
+| RRI-LAB05.zip | 20 | 28958 | `9f86a9647dcc66c8b412d7fec1774090220e03b24070ea8aa763e65b574c53dc` |
+| RRI-LAB06.zip | 20 | 32125 | `1b8725cac45f900fdb38cbd7659dbec234bfa6eb5af056fb57447c2efa03b0c8` |
+| RRI-LAB07.zip | 20 | 35302 | `2fd7721e24be591b9a8b3a340045db371121cc60f9cf7905cad3258d800bdc9b` |
+| RRI-LAB08.zip | 27 | 60976 | `a82c154b6eadcfd3c3e8260721e3175c68ee0ee70d599b7d2144f1d1de6f0f56` |
+| RRI-PROJEKT-Evakuacija.zip | 47 | 672002 | `f6acf58f8f8fb135f91dacb54472dfac30a51c9b451ee01f2393dbf147e36a7e` |
+
+Skupaj 200 datotek v devetih arhivih (brez štirih imeniških vnosov projekta). Pred obnovo je bila za vsak paket preverjena prejšnja SHA256. Vseh osem laboratorijskih paketov je ponovno prebranih v izoliranem JS okolju; CRC32 vseh vnosov in bajti nespremenjenih datotek se ujemajo. V projektu so novi oziroma spremenjeni Markdown vnosi preverjeni po bajtih in CRC32, vsi ostali lokalni zapisi (vključno s stisnjenimi podatki) pa so bajtno identični prejšnjemu paketu. Manifest vsebuje izračunane SHA256 obnovljenih arhivov. V tem koraku ne izvajamo nove serije igralnih simulacij; dosedanji tehnični testi ostajajo zgodovinska evidenca iste kode.
+
+Za oddajo v učilnico uporabi devet aktualnih datotek iz ucilnica/, ne starega paketa v predaja/. Preveri dejansko predpisani format in pravice do sredstev. Ne oddajaj ponovno zagovorov na podlagi starejših kontrolnih seznamov.
+
+### Zaključno preverjanje pred objavo
+
+Ponovno prebranih vseh devet arhivov iz pripravljenega Git commita 329628c; SHA256 9/9 PASS, celoten CRC32 204/204 vnosov (200 datotek, štiri mape), vključno s 15 deflate vnosi projekta, varne relativne poti brez podvojitev, vsi zahtevani tedenski zapisi/odgovori/refleksije in projektni razvojni dnevnik prisotni. Primerjava celotnih Git dreves s 3ee7727 potrjuje brez izbrisov, samo dovoljene dokumentacijske spremembe in devet ZIP-ov; nobena igralna, testna, zagonska ali medijska datoteka ni spremenjena. Prvotni refleksiji LAB01/LAB02 in odgovori LAB02 so ohranjeni identično. Ni nove igralne simulacije ali osebnega preizkusa.
