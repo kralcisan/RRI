@@ -22,3 +22,6 @@ Aktualni paketi so preverjeni glede celovitosti, lokalnih odvisnosti in simulira
 
 
 16. 12. 2026: uporabnik je potrdil zaključene zagovore. Projektni ZIP je naknadno osvežen zaradi fullscreena in dotika; 46 datotek, nov SHA256 v manifestu. Laboratorijski ZIP-i ostajajo identični. Mobilni zagon: `python zagon.py --lan` v mapi evakuacija, isti zasebni Wi-Fi. Simulirani testi so uspešni; fizični preizkus telefona še ni potrjen. Oddaja Arnes ostaja odprta.
+
+
+16. 12. 2026: po odzivu uporabnika o zatikanju dodan optimiziran mobilni izris (privzeto 640 × 360, cilj 30 FPS, simulacija 60 korakov/s), kompaktni HUD, analogno gibanje in izbirno merjenje AUTO. Aktualni projektni ZIP ima 46 datotek in novo kontrolno vsoto v manifestu. Osem laboratorijskih ZIP-ov je nespremenjenih. Nov fizični preizkus telefona še ni potrjen.

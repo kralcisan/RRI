@@ -1,4 +1,5 @@
 import { world } from "./world.js";
+import { fastMobile } from "./mobile.js";
 
 const button = document.getElementById("audio");
 const musicButton = document.getElementById("music");
@@ -23,6 +24,8 @@ for (const name of Object.keys(volumes)) {
 export function play(name) {
   if (!enabled) return;
   const pool = sounds[name];
+  // V varčnem načinu ne ponavljamo istega učinka, dokler se že predvaja.
+  if(fastMobile() && pool.some(s=>s.paused===false && !s.ended)) return;
   const sound = pool.shift();
   pool.push(sound);
   sound.currentTime = 0;

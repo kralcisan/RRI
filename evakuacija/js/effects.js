@@ -1,4 +1,5 @@
 import { world } from "./world.js";
+import { fastMobile } from "./mobile.js";
 
 const sparks = [];
 const labels = [];
@@ -15,7 +16,8 @@ export function resetEffects() {
 // Kot delcev izračunamo brez dodatnih naključnih števil.
 export function burst(x, y, color, count, speed) {
   if (reduced) return;
-  for (let i = 0; i < count && sparks.length < 140; i++) {
+  if(fastMobile()) count=Math.min(5,count);
+  for (let i = 0; i < count && sparks.length < (fastMobile()?28:140); i++) {
     const angle = i * 2.4 + fx.time;
     const v = speed * (.45 + (i % 5) / 7);
     const life = .12 + (i % 6) * .045;
@@ -64,7 +66,11 @@ export function drawEffects() {
     ctx.fillStyle = l.color;
     ctx.fillText(l.text, l.x, l.y);
   }
-  if (fx.hurt > 0) {
+  if (fx.hurt > 0 && fastMobile()) {
+    ctx.globalAlpha=Math.min(.65,fx.hurt*1.6);
+    ctx.fillStyle="#ff3355";
+    ctx.fillRect(0,0,W,5);ctx.fillRect(0,H-5,W,5);ctx.fillRect(0,0,5,H);ctx.fillRect(W-5,0,5,H);
+  } else if (fx.hurt > 0) {
     ctx.globalAlpha = fx.hurt * (reduced ? .55 : 1.6);
     const edge = ctx.createRadialGradient(W/2,H/2,170,W/2,H/2,550);
     edge.addColorStop(0,"#ff335500");

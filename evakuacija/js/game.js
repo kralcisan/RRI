@@ -9,10 +9,18 @@ import { bindControls, clearInput } from "./input.js";
 import { world as w } from "./world.js";
 import { updatePlayer, resetPlayer, collectPack, hurtPlayer } from "./player.js";
 import { draw } from "./render.js";
-import { syncTouchAim } from "./mobile.js";
+import { syncTouchAim, touchMode, mobileFrameInterval } from "./mobile.js";
 import { has, resetPerks, offerPerks, applyPerk } from "./upgrades.js";
 
 let lastTime = null;
+let accumulated = 0, lastDraw = -Infinity, previousMobile = false;
+// Mobilni izris in simulacija sta ločena: 60 logičnih korakov/s tudi pri 30 FPS.
+export function mobileSteps(remainder, elapsed) {
+  const step = 1/60;
+  const total = Math.min(.1, Math.max(0,remainder)+Math.max(0,elapsed));
+  const count = Math.min(6,Math.floor((total+1e-9)/step));
+  return {count, remainder:Math.max(0,total-count*step)};
+}
 const recordKey = location.search === "?test" ? "loa.test.best" : "loa.campaign.best";
 export function parseRecord(value) {
   const n = Number(value);
@@ -45,6 +53,8 @@ function enterSector(index) {
   w.fade = index === 0 ? 0 : .65;
   startMusic();
   lastTime = null;
+  accumulated = 0;
+  lastDraw = -Infinity;
 }
 
 export function resetGame() {
@@ -124,8 +134,8 @@ export function update(dt) {
     w.player.x = Math.min(w.player.x, w.W - w.player.w - 24);
   }
   w.shotTimer = Math.max(0, w.shotTimer - dt);
-  syncTouchAim();
-  if (w.mouse.down || w.mouse.clicked || w.touch.firing || w.touch.shot) shoot();
+  const touchShot = syncTouchAim();
+  if (w.mouse.down || w.mouse.clicked || touchShot) shoot();
   w.touch.shot = false;
   w.mouse.clicked = false;
   updateBullets(dt);
@@ -160,11 +170,27 @@ function loop(timestamp) {
   let dt = (timestamp - lastTime) / 1000;
   lastTime = timestamp;
 
-  // Omejimo premik ob daljšem premoru med sličicami.
-  dt = Math.min(dt, 0.05);
-
-  update(dt);
-  draw();
+  const mobile = touchMode();
+  if (mobile !== previousMobile) {
+    accumulated=0; lastDraw=-Infinity; previousMobile=mobile;
+  }
+  if (mobile) {
+    const next=mobileSteps(accumulated,dt);
+    accumulated=next.remainder;
+    for(let i=0;i<next.count;i++) {
+      update(1/60);
+      if(lastTime===null) { accumulated=0; break; }
+    }
+    const interval=mobileFrameInterval();
+    if(timestamp-lastDraw>=interval-1) {
+      draw();
+      // Ne izgubimo vsake druge sličice zaradi malih nihanj časovnega žiga.
+      lastDraw=timestamp-(Math.max(0,timestamp-lastDraw-interval)%interval||0);
+    }
+  } else {
+    update(Math.min(dt,0.05));
+    draw();
+  }
 
   requestAnimationFrame(loop);
 }

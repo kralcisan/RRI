@@ -1,7 +1,7 @@
 import {world as w} from "../js/world.js";
-import {update,resetGame} from "../js/game.js";
+import {update,resetGame,mobileSteps} from "../js/game.js";
 import {draw} from "../js/render.js";
-import {fitSize,stickVector,touchMode} from "../js/mobile.js";
+import {fitSize,stickVector,touchMode,fastMobile,nearestVisibleEnemy,mobileFrameInterval} from "../js/mobile.js";
 import {offerPerks} from "../js/upgrades.js";
 const el=id=>document.getElementById(id);
 function check(ok,msg){if(!ok)throw Error(msg);parent.report("PASS "+msg);}
@@ -13,6 +13,21 @@ function pointer(id,type,pointerId,dx=0,dy=0){
 try {
   if(!touchMode())el("touch-mode").click();
   check(touchMode(),"ročni vklop dotika");
+  check(fastMobile()&&w.canvas.width===640&&w.canvas.height===360&&w.W===960&&w.H===540,"nižja ločljivost brez spremembe logične arene");
+  check(near(mobileFrameInterval(),1000/30),"ciljni izris 30 FPS");
+  el("quality").click();
+  check(!fastMobile()&&w.canvas.width===960&&w.canvas.height===540&&near(mobileFrameInterval(),1000/60),"preklop na polni izris");
+  el("quality").click();
+  let remainder=0,total=0;
+  for(let i=0;i<30;i++){const s=mobileSteps(remainder,1/30);total+=s.count;remainder=s.remainder;}
+  check(total===60&&near(remainder,0),"60 simulacijskih korakov pri 30 FPS");
+  check(mobileSteps(0,5).count===6,"omejeno dohitevanje po dolgem zastoju");
+  const weak=stickVector(20,0,40);
+  check(weak.strength>0&&weak.strength<1&&weak.x===1,"analogna jakost palice");
+  const sample={x:100,y:100,w:32,h:32},blocked={x:170,y:100,w:28,h:28,hp:1},visible={x:100,y:220,w:28,h:28,hp:1};
+  check(nearestVisibleEnemy(sample,[blocked,visible],[])===blocked,"AUTO izbere najbližjo tarčo");
+  check(nearestVisibleEnemy(sample,[blocked,visible],[{x:140,y:90,w:20,h:65}])===visible,"AUTO preskoči zakrito tarčo");
+  check(nearestVisibleEnemy(sample,[blocked],[{x:140,y:90,w:20,h:65}])===null,"AUTO ne strelja skozi zid");
   const a=fitSize(390,800),b=fitSize(850,260);
   check(near(a.width/a.height,16/9)&&a.width<=390&&a.height<=800&&near(b.width/b.height,16/9)&&b.width<=850&&b.height<=260,"razmerje 16:9 v obeh orientacijah");
   check(stickVector(1,1,40).x===0&&near(Math.hypot(stickVector(40,-40,40).x,stickVector(40,-40,40).y),1),"mrtva cona in normalizacija");
@@ -57,6 +72,12 @@ try {
   check(w.touch.shot&&!w.touch.firing,"kratek dotik med frejmoma");
   update(.01);
   check(!w.touch.shot&&w.bullets.length===1,"kratek dotik ustvari en strel");
+  resetGame();w.enemies=[{x:520,y:254,w:28,h:28,hp:2,maxHp:2,speed:0,kind:"walker",phase:0,flash:0,color:"#fff"}];
+  el("auto-fire").click();update(.01);
+  check(w.touch.auto&&w.bullets.length===1&&w.bullets[0].vx>0,"AUTO strel z običajnim cooldownom");
+  el("action").click();
+  check(!w.touch.auto&&w.state==="PAUSED","AUTO se izklopi ob pavzi");
+  el("action").click();
   w.state="UPGRADE";offerPerks();draw();
   check(!el("touch-upgrades").hidden&&w.choices.length===3,"nadgradnje na dotik");
   el("perk-0").click();
@@ -67,5 +88,6 @@ try {
   check(w.state==="PLAYING"&&w.level===0&&w.perks.length===0,"ponovni začetek na dotik");
   el("touch-mode").click();
   check(!touchMode()&&!w.touch.x&&!w.touch.firing,"izklop dotika");
+  check(w.canvas.width===960&&w.canvas.height===540,"izklop dotika obnovi polni izris");
   parent.report("DONE");
 }catch(e){parent.report("FAIL "+e.stack);}

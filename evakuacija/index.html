@@ -7,14 +7,15 @@
   <meta name="theme-color" content="#08141d">
   <title>Last One Alive · Evakuacija</title>
   <link rel="icon" href="assets/cell.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?mobile=2">
 </head>
 <body>
-<main id="app" data-touch="false" data-state="MENU">
+<main id="app" data-touch="false" data-state="MENU" data-quality="fast">
   <header><h1><i></i><span class="brand">LAST ONE ALIVE</span><span id="sector">/ EVAKUACIJA</span></h1>
     <div class="mix">
       <button id="action" type="button">Začni</button>
       <button id="fullscreen" type="button" aria-pressed="false" title="Celozaslonski način (F)">⛶ Fullscreen</button>
+      <button id="quality" type="button" aria-pressed="false" title="Kakovost mobilnega izrisa">30 FPS · Hitro</button>
       <button id="touch-mode" type="button" aria-pressed="false">Dotik</button>
       <button id="music" type="button" aria-pressed="true" aria-label="Glasba">B · Glasba vključena</button>
       <button id="audio" type="button" aria-pressed="true" aria-label="Zvok">M · Zvok vključen</button>
@@ -38,7 +39,7 @@
     <div class="touch-panel aim-panel" aria-label="Upravljanje streljanja">
       <div id="aim-stick" class="stick" aria-label="Virtualna palica za merjenje in streljanje"><span class="stick-knob"></span></div>
       <small>MERI / STRELJAJ</small>
-      <button id="interact" type="button">E · Uporabi</button>
+      <div class="action-pair"><button id="interact" type="button">UPORABI</button><button id="auto-fire" type="button" aria-pressed="false" title="Samodejno merjenje na vidno tarčo">AUTO</button></div>
     </div>
   </div>
   <div id="hint" role="status"></div>
@@ -48,7 +49,7 @@
   <p id="fullscreen-status" role="status" hidden></p>
   <footer>
     <div class="keyboard-note"><span><kbd>WASD</kbd> Premik</span><span><kbd>Shift</kbd> Sprint</span><span><kbd>E</kbd> Uporabi</span><span><kbd>Levi klik</kbd> Strel</span><span><kbd>P</kbd> Premor</span><span><kbd>R</kbd> Nov poskus</span><span><kbd>F</kbd> Fullscreen</span></div>
-    <div class="touch-note">Leva palica · gibanje | Desna palica · meri in streljaj | Sprint · preklop | E · uporabi <span class="rotate-note">· Za večjo areno obrni telefon vodoravno.</span></div>
+    <div class="touch-note">Leva: premik · desna: strel · AUTO: pomoč pri merjenju · UPORABI: predmet <span class="rotate-note">· Obrni telefon vodoravno za večjo areno.</span></div>
   </footer>
 </main>
 <script type="module" src="js/game.js"></script>

@@ -4,9 +4,12 @@ import { world as w } from "./world.js";
 import { KINDS, walls, EXIT, ARRIVAL, sectors } from "./config.js";
 import { nearbyCell } from "./mission.js";
 import { aabbOverlap } from "./collision.js";
-import { syncControlUI, touchMode } from "./mobile.js";
+import { syncControlUI, touchMode, fastMobile } from "./mobile.js";
 
-const ctx = w.ctx;
+let ctx = w.ctx;
+let floorCache=null, floorKey="", menuCache=null, menuKey="";
+const darkMasks=new Map();
+let hudTime=-Infinity, hudState="";
 const mint = "#6ef5d0";
 const gold = "#ffc459";
 const white = "#edf8f7";
@@ -25,7 +28,7 @@ function label(text, x, y, size, color, align = "center") {
   ctx.fillText(text, x, y);
 }
 
-function floor() {
+function floorGeometry() {
   box(0, 0, w.W, w.H, w.sector.floor);
   for (let x = 0; x < w.W; x += 48) box(x, 0, 1, w.H, "#1a303d");
   for (let y = 0; y < w.H; y += 48) box(0, y, w.W, 1, "#1a303d");
@@ -48,6 +51,22 @@ function floor() {
   }
 }
 
+// Statično ozadje arene izrišemo enkrat, ne stokrat na sekundo.
+function cachedLayer(key, cache, painter) {
+  if(cache && cache.key===key) return cache;
+  const layer=document.createElement("canvas");
+  layer.width=w.canvas.width; layer.height=w.canvas.height;
+  const previous=ctx;
+  ctx=layer.getContext("2d");
+  try { ctx.setTransform(layer.width/w.W,0,0,layer.height/w.H,0,0); painter(); }
+  finally { ctx=previous; }
+  return {key,layer};
+}
+function floor() {
+  const key=[w.level,w.canvas.width,w.canvas.height,walls.map(a=>[a.x,a.y,a.w,a.h].join(",")).join(";"),w.level===3?w.cells.map(c=>[c.x,c.y].join(",")).join(";"):""].join("|");
+  floorCache=cachedLayer(key,floorCache,floorGeometry);
+  ctx.drawImage(floorCache.layer,0,0,w.W,w.H);
+}
 function arc(x,y,r,color) {
   ctx.strokeStyle = color;
   ctx.lineWidth = 3;
@@ -140,10 +159,31 @@ function machine(c) {
 
 function dark() {
   const x=w.player.x+16, y=w.player.y+16;
-  const light=ctx.createRadialGradient(x,y,74,x,y,185+w.delivered*35);
-  light.addColorStop(0,"#04031400");
-  light.addColorStop(1,"#040314ef");
-  box(0,0,960,540,light);
+  const radius=185+w.delivered*35;
+  if(fastMobile()) {
+    // Maska s fiksnim polmerom, predizrisana samo enkrat za vsak rele.
+    if(!darkMasks.has(radius)){
+      const mask=document.createElement("canvas"),size=Math.ceil(radius*2/2);
+      mask.width=mask.height=size;
+      const pen=mask.getContext("2d"),r=size/2;
+      const g=pen.createRadialGradient(r,r,74*r/radius,r,r,r);
+      g.addColorStop(0,"#04031400");g.addColorStop(1,"#040314ef");
+      pen.fillStyle=g;pen.fillRect(0,0,size,size);
+      darkMasks.set(radius,mask);
+    }
+    const left=x-radius,top=y-radius,right=x+radius,bottom=y+radius;
+    const shade="#040314ef";
+    box(0,0,w.W,Math.max(0,top),shade);
+    box(0,Math.min(w.H,bottom),w.W,Math.max(0,w.H-bottom),shade);
+    box(0,Math.max(0,top),Math.max(0,left),Math.max(0,Math.min(w.H,bottom)-Math.max(0,top)),shade);
+    box(Math.min(w.W,right),Math.max(0,top),Math.max(0,w.W-right),Math.max(0,Math.min(w.H,bottom)-Math.max(0,top)),shade);
+    ctx.drawImage(darkMasks.get(radius),left,top,radius*2,radius*2);
+  } else {
+    const light=ctx.createRadialGradient(x,y,74,x,y,radius);
+    light.addColorStop(0,"#04031400");
+    light.addColorStop(1,"#040314ef");
+    box(0,0,960,540,light);
+  }
   if(w.cells.length) {
     const c=w.cells[0];
     arc(c.x+32,c.y+32,36+3*Math.sin(fx.time*4),gold);
@@ -196,10 +236,14 @@ function drawItems() {
     }
     if (w.level>=2) { machine(c); continue; }
     const radius = 25 + Math.sin(fx.time*3)*4;
-    const light = ctx.createRadialGradient(c.x+14,c.y+14,4,c.x+14,c.y+14,radius);
-    light.addColorStop(0, "#ffc75080");
-    light.addColorStop(1, "#ffc75000");
-    box(c.x - 16, c.y - 16, 60, 60, light);
+    if(!fastMobile()) {
+      const light = ctx.createRadialGradient(c.x+14,c.y+14,4,c.x+14,c.y+14,radius);
+      light.addColorStop(0, "#ffc75080");
+      light.addColorStop(1, "#ffc75000");
+      box(c.x - 16, c.y - 16, 60, 60, light);
+    } else {
+      box(c.x-3,c.y-3,34,34,"#ffc75055");
+    }
     if (cell.naturalWidth) ctx.drawImage(cell, c.x, c.y);
     else box(c.x, c.y, 28, 28, gold);
     label("E", c.x + 14, c.y < 21 ? c.y + 44 : c.y - 9, 14, gold);
@@ -245,7 +289,7 @@ function drawCharacters() {
     ctx.drawImage(cell, p.x + 5, p.y < 26 ? p.y + 34 : p.y - 25, 22, 22);
   }
   for (const b of w.bullets) {
-    for (let i = 3; i > 0; i--) {
+    for (let i = fastMobile()?1:3; i > 0; i--) {
       box(b.x+2-b.vx*i*5, b.y+2-b.vy*i*5, 4, 4, "#ffaf4e88");
     }
     box(b.x, b.y, b.w, b.h, "#fff3ad");
@@ -358,9 +402,20 @@ function overlay() {
 }
 
 export function draw() {
-  hud();
+  ctx=w.ctx;
+  ctx.setTransform(w.canvas.width/w.W,0,0,w.canvas.height/w.H,0,0);
+  ctx.imageSmoothingEnabled=false;
+  // HUD največ 10-krat/s v mobilnem načinu; ob spremembi stanja takoj.
+  const now=fx.time;
+  if(!touchMode() || w.state!==hudState || now<hudTime || now-hudTime>=.1-1e-9){
+    hud();hudTime=now;hudState=w.state;
+  }
   syncControlUI();
-  if (w.state === "MENU") return menu();
+  if (w.state === "MENU") {
+    const key=w.canvas.width+"x"+w.canvas.height;
+    menuCache=cachedLayer(key,menuCache,menu);
+    return ctx.drawImage(menuCache.layer,0,0,w.W,w.H);
+  }
   floor();
   drawExit();
   drawItems();
