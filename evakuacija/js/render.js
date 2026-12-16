@@ -502,6 +502,13 @@ export function draw(){
     return ctx.drawImage(menuCache.layer,0,0,w.W,w.H);
   }
   worldScene();
+  // Enaka kratka navodila kot na telefonu, samo v namizni veji izrisa.
+  if(w.state==="PLAYING"){
+    const message=mobileHint();
+    const width=Math.min(w.W-24,Math.max(230,message.length*9+30));
+    box((w.W-width)/2,w.H-34,width,28,"#07141ddd");
+    label(message,w.W/2,w.H-14,17,mint);
+  }
   if(w.state==="UPGRADE")return upgradeScreen();
   if(["PAUSED","WON","GAME_OVER"].includes(w.state))overlay();
   if(w.fade>0&&["PLAYING","TRANSITION"].includes(w.state)){
