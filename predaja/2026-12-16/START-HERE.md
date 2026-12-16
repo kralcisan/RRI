@@ -1,3 +1,11 @@
+# Aktualizacija – vsebinska revizija GDD
+
+16. 12. 2026 · Oddajni commit ac8019f051d8fefe707a3907d467fd1410bc614e.
+
+Na izrecno zahtevo uporabnika so dokončani vsi GDD LAB03–08 in projektni GDD po 14 poglavjih P16. Vsak laboratorijski ZIP ima samostojni docs/moj-GDD.md, repozitorijske kopije so oddaje/teden_N/docs/moj-GDD.md, korenski docs/moj-GDD.md je enak LAB08. Projektni evakuacija/GDD.md opisuje dejanske sektorje in končno namizno/mobilno izvedbo. Datum LAB03 28. 10. 2026 (df5de41), LAB04–08 dokumentirani skupni izvoz 15. 12. 2026 (c7321c2); posamični datumi izvedbe niso potrjeni, datum revizije 16. 12. 2026. Nobeno osebno delo ni izmišljeno. LAB01 in LAB02 nespremenjena. V sedmih ZIP-ih spremenjen le GDD, ostali lokalni zapisi identični. Ponovno prebranih vseh devet ZIP-ov: SHA256 9/9 PASS, GDD v sedmih arhivih je identičen repozitorijski kopiji in ima vseh 14 poglavij. Celotna igralna koda, testi, zaganjalnik in sredstva nespremenjeni. Vsi zagovori zaključeni po potrditvi študenta. Oddaja Arnes še ni potrjena. Uporabi aktualni manifest ucilnica/SHA256.txt in nove ZIP-e; starejši podatki pod črto so zgodovina.
+
+---
+
 # Aktualni status predaje – končna administrativna priprava
 
 16. 12. 2026 · Oddajni commit c0d458e15f270eb1662411f740f3c23ec7bd3d1a.

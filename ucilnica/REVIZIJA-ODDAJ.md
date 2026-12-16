@@ -108,3 +108,20 @@ Za oddajo v učilnico uporabi devet aktualnih datotek iz ucilnica/, ne starega p
 ### Zaključno preverjanje pred objavo
 
 Ponovno prebranih vseh devet arhivov iz pripravljenega Git commita 329628c; SHA256 9/9 PASS, celoten CRC32 204/204 vnosov (200 datotek, štiri mape), vključno s 15 deflate vnosi projekta, varne relativne poti brez podvojitev, vsi zahtevani tedenski zapisi/odgovori/refleksije in projektni razvojni dnevnik prisotni. Primerjava celotnih Git dreves s 3ee7727 potrjuje brez izbrisov, samo dovoljene dokumentacijske spremembe in devet ZIP-ov; nobena igralna, testna, zagonska ali medijska datoteka ni spremenjena. Prvotni refleksiji LAB01/LAB02 in odgovori LAB02 so ohranjeni identično. Ni nove igralne simulacije ali osebnega preizkusa.
+
+
+## Končna vsebinska revizija GDD – 16. 12. 2026
+
+Na zahtevo študenta so LAB03–08 in projektni GDD izpolnjeni po vseh 14 poglavjih P16. Za LAB03 je datum commita 28. 10. 2026 (df5de41); za LAB04–08 je dokumentiran skupni izvoz 15. 12. 2026 (c7321c2), ne posamezni datum izvedbe. Datum revizije je 16. 12. 2026. Vsak tedenski GDD je samostojen in loči dejanske funkcije od načrta. Projektni GDD vsebuje aktualne sektorje, kamero, HUD, AUTO in Web Audio. Prvotna LAB01–02 sta nespremenjena. V vseh sedmih arhivih je zamenjan samo GDD, število vnosov ostane enako; novi dokumenti preverjeni po bajtih in CRC32, vsi ostali lokalni zapisi identični. Pred obnovo je bila preverjena SHA256 vseh sedmih izhodiščnih arhivov. Nove SHA256:
+
+| Paket | Datoteke | Bajti | SHA256 |
+|---|---:|---:|---|
+| RRI-LAB03.zip | 17 | 22830 | `b39a020c726a0360c90c6c2024269f8e02e5d493cd12695fa3ec47699eb51464` |
+| RRI-LAB04.zip | 19 | 26350 | `bdc0231799eaf1f422632bd85c82e00aab5141d0e1a7d1da64ccd74f2caf38d8` |
+| RRI-LAB05.zip | 20 | 30766 | `92e5a10fd629bd7c937498f0d16deaee114ccf73642a12eb1367c186514bdf73` |
+| RRI-LAB06.zip | 20 | 34306 | `4afd7d36c95472b74ca7f9a0d1ef1996e94abe90351190dd677da2113f3929ad` |
+| RRI-LAB07.zip | 20 | 37948 | `4877a52a841205bdf96ebf7a88a728c047f1bb093bec848a865242a80ee4828b` |
+| RRI-LAB08.zip | 27 | 65123 | `7228449daad8c6645ed2a1ca10cf8b2c35104980ad48b62e9f5bb3efeb0d5a0d` |
+| RRI-PROJEKT-Evakuacija.zip | 47 | 674441 | `642f9adb1461384be614b029a11c044313e721adafc607fbf94c34cdf6cc505a` |
+
+Ne gre za novo igralno testiranje ali osebne preizkuse. Devet ZIP-ov je pripravljenih, oddaja Arnes ni potrjena.
