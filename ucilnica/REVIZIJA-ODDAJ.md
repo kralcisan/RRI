@@ -56,3 +56,8 @@ Za vsak ZIP odpri lokalni README, preveri zagon v pravem brskalniku in konzolo, 
 ## Naknadna sprememba projekta – fullscreen in telefon (16. 12. 2026)
 
 Prejšnja tabela je zgodovinski posnetek revizije commita 0545d6c. Aktualni projektni ZIP ima 46 datotek (50 vnosov z mapami), 630137 bajtov in SHA256 `4a630f40baa566e2326e903d41b8cbab1583d9b267fee83fd23bc1fce3d86b98`. Vključen je mobile.js in dva mobilna testa. Vsi spremenjeni vnosi se ujemajo z izvornimi datotekami in CRC32; 33 nespremenjenih vnosov je ohranjenih bajtno identično, vključno s stisnjenimi podatki. Osem laboratorijskih ZIP-ov ni spremenjenih. Skupaj je zdaj 187 datotek v devetih paketih. Po spremembi: 870/870 obstoječih preverjanj, 22/22 mobilnih preverjanj, štiri kampanje (seme 1) WON v izoliranem JS okolju. Pravi mobilni brskalnik, fullscreen, fizični dotik in zvok še niso preizkušeni. Zgodovinski rezultati 44/48 niso nova serija testov. Uporabnik potrjuje zaključene zagovore; oddaja Arnes še ni potrjena.
+
+
+## Optimizacija mobilnega izrisa (po uporabnikovem preizkusu)
+
+Aktualni projektni ZIP: 46 datotek, 50 vnosov z mapami, 648341 bajtov, SHA256 `2808a581f356c1d7420a5c5def7dc3a1ad48e97e353dd19727a45a84ba9ed501`. Štirinajst posodobljenih vnosov je primerjanih z izvornimi bajti in CRC32; 36 nespremenjenih vnosov je ohranjenih bajtno identično. Osem laboratorijskih ZIP-ov ostane nespremenjenih. Ponovljeni simulirani testi: 870/870 obstoječih, 34/34 mobilnih, 4/4 kampanje (seme 1), nadzorovana mobilna zanka s pravilnim simulacijskim časom. Zmanjšanje izrisnih pikslov ni meritev dejanskega FPS. Fizični preizkus optimizacije na telefonu ostaja odprt. Oddaja Arnes še ni potrjena.
